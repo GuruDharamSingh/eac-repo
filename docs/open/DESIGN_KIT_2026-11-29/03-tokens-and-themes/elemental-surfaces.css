@@ -1,0 +1,92 @@
+/* Elemental surfaces: the Network page mash, rounds 2-4 (2026-11-28).
+   elkdonis-arts.org (Brothers / Venture / Basteleur, the six board colours)
+   over the offer-surface layer model (packages/cms-ui/src/offer-surface/look.css).
+   Values as drawn on the canvas https://claude.ai/artifact/13RKNQnCdS7yD27buUtzYV;
+   not yet in any app. Names follow the offer surface's --os-* roles so the two
+   can be compared line by line. */
+
+@font-face { font-family: "Brothers"; src: url("../07-fonts/BrothersTypeface-Regular.otf") format("opentype"); }
+@font-face { font-family: "Venture"; src: url("../07-fonts/Venture-nRqOR.otf") format("opentype"); }
+@font-face { font-family: "Basteleur"; src: url("../07-fonts/Basteleur-Moonlight.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Basteleur"; src: url("../07-fonts/Basteleur-Bold.woff2") format("woff2"); font-weight: 700; }
+
+:root {
+  /* Grounds, smallest layer last: page > stage > surface > face > row */
+  --el-canvas: #0a0c10;     /* page ground */
+  --el-band: #11151b;       /* bands, stage, masthead */
+  --el-face: #171c24;       /* card / face */
+  --el-surface: #1d2430;    /* frame (popup, sheet) */
+  --el-foot: #151a22;       /* frame foot */
+
+  /* Lines */
+  --el-line-soft: #2b323d;
+  --el-line-mid: #3a4352;   /* also dotted row rules */
+  --el-line-strong: #4a5566;
+
+  /* Ink */
+  --el-ink-bone: #ece6da;   /* titles */
+  --el-ink-body: #d8d1c4;
+  --el-ink-2: #c7c0b3;
+  --el-ink-muted: #a39d92;  /* mono labels */
+
+  /* Primary (gold replaces the offer surface's bronze) */
+  --el-primary: #d5a42e;
+  --el-on-primary: #11151b;
+  --el-link: #e0ba52;
+  --el-link-hover: #f0dda8;
+
+  /* Kinds: the elkdonis-arts.org board colours replace the surface kind tints */
+  --el-kind-gold: #e0ba52;      /* posts, quotes */
+  --el-kind-orange: #e08152;    /* events */
+  --el-kind-green: #74be88;     /* services, places */
+  --el-kind-blue: #7ea3dc;      /* headlines, series */
+  --el-kind-turquoise: #5ed4d2; /* weather, talk */
+  --el-kind-red: #e48b8b;       /* video */
+  --el-kind-pink: #c48fa6;      /* questions, artwork */
+  --el-kind-bone: #d9cfbf;      /* people */
+
+  /* Bands that break the page */
+  --el-support-band: #3f2d00;
+  --el-sky-band: #071226;
+
+  /* Masthead fill */
+  --el-mast-gradient: linear-gradient(160deg, #f0dda8 0%, #e0ba52 45%, #d45a1f 100%);
+
+  /* Picture placeholder and shadows */
+  --el-placeholder: repeating-linear-gradient(135deg, #1a2029 0 7px, #212833 7px 8px);
+  --el-shadow-popup: 0 30px 60px -24px rgba(0, 0, 0, 0.85);
+
+  /* Type roles */
+  --el-font-mast: "Brothers", Georgia, serif;          /* masthead only, capitals */
+  --el-font-head: "Venture", Georgia, serif;           /* small heads, labels, nav, buttons; uppercase, .14em */
+  --el-font-body: "Basteleur", Georgia, serif;         /* rounds 2-3 body */
+  --el-font-record: "JetBrains Mono", ui-monospace, monospace; /* 10px uppercase .12em meta */
+  /* Round 4 pairing A for thread titles and running text (not yet chosen):
+     titles Fraunces 600, text Spectral. Alternatives drawn: Libre Caslon,
+     Newsreader, Cormorant + EB Garamond. */
+  --el-font-thread-title: "Fraunces", Georgia, serif;
+  --el-font-text: "Spectral", Georgia, serif;
+
+  --el-radius: 3px;  /* faces, buttons */
+  --el-radius-frame: 4px;
+}
+
+/* Face: kind wash from the top-left, 2px kind edge, medallion (from cms-ui surface.css .eac-face) */
+.el-face {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--k) 5%, transparent), transparent 60%), var(--el-face);
+  border: 1px solid var(--el-line-soft);
+  border-top: 2px solid var(--k);
+  border-radius: var(--el-radius);
+}
+.el-row { padding: 8px 0; border-bottom: 1px dotted var(--el-line-mid); }
+
+/* Masthead: ELKDONIS ARTS over COLLECTIVE, whole name in the gradient.
+   Brothers has no L-K ligature in capitals; a manual kern was tried and dropped (2026-11-29). */
+.el-mast {
+  display: inline-flex; flex-direction: column; line-height: 1; white-space: nowrap;
+  font-family: var(--el-font-mast);
+  background-image: var(--el-mast-gradient);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.el-mast .l1 { font-size: 64px; letter-spacing: .05em; }
+.el-mast .l2 { display: flex; justify-content: space-between; font-size: 31px; margin-top: 10px; } /* one span per letter */

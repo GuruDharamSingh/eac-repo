@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a work, pictures from your files</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#f1ece2;background:#15171b}
+a{color:#dcc08a}a:hover{color:#f1ece2}
+</style>
+</helmet>
+<div style="width: 1280px; height: 920px; box-sizing: border-box; background: rgba(10,11,13,0.72); padding: 30px 50px; font-family: Inter, system-ui, sans-serif; color: #f1ece2">
+  <section aria-label="Add a work" style="height: 100%; background: #2f333a; border: 1px solid #474d57; border-radius: 8px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45)">
+    <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px 18px; border-bottom: 2px solid #c9a25c">
+      <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 36px; line-height: 1.05">Add a work</h2>
+      <button aria-label="Close" style="width: 44px; height: 44px; border: 1px solid #474d57; background: transparent; border-radius: 6px; color: #f1ece2; font-size: 18px; cursor: pointer">✕</button>
+    </header>
+
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 300px; min-height: 0">
+      <div style="padding: 22px 26px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; min-width: 0">
+        <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600">Pictures</h3>
+
+        <div style="display: flex; gap: 12px; align-items: stretch; min-height: 112px">
+          <sc-for list="{{chosen}}" as="c" hint-placeholder-count="2">
+            <div style="position: relative; width: 112px; flex: none">
+              <span aria-hidden="true" style="display: block; width: 112px; height: 112px; border-radius: 6px; background: {{c.tone}}; border: 1px solid #474d57"></span>
+              <span style="position: absolute; left: 6px; top: 6px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: #c9a25c; color: #1b1e23; font: 600 13px Inter, sans-serif; display: grid; place-items: center">{{c.label}}</span>
+            </div>
+          </sc-for>
+          <div style="flex: 1; min-width: 200px; border: 1.5px dashed #6b7380; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 12px">
+            <button style="height: 44px; padding: 0 16px; border: 1px solid #6b7380; background: transparent; border-radius: 6px; font: 500 15px Inter, sans-serif; color: #f1ece2; cursor: pointer">Upload pictures</button>
+            <button aria-expanded="{{openStr}}" onClick="{{togglePanel}}" style="height: 44px; padding: 0 16px; border: 1px solid #c9a25c; background: {{panelBtnBg}}; border-radius: 6px; font: 500 15px Inter, sans-serif; color: {{panelBtnFg}}; cursor: pointer">Choose from your files</button>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 15px; color: #b9b2a5">The first picture is the cover. {{chosenLine}}</p>
+
+        <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+          <div style="border: 1px solid #474d57; border-radius: 8px; background: #2a2e34; display: grid; grid-template-rows: auto 1fr; min-height: 0; overflow: hidden">
+            <div role="toolbar" aria-label="Your files" style="display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-bottom: 1px solid #474d57">
+              <div role="group" aria-label="Where" style="display: grid; grid-template-columns: repeat(2, 160px); border: 1px solid #6b7380; border-radius: 6px; overflow: hidden; height: 44px">
+                <button aria-pressed="true" style="border: 0; font: 500 15px Inter, sans-serif; background: #c9a25c; color: #1b1e23; cursor: pointer">My files</button>
+                <button aria-pressed="false" style="border: 0; border-left: 1px solid #6b7380; font: 500 15px Inter, sans-serif; background: transparent; color: #f1ece2; cursor: pointer">Store folder</button>
+              </div>
+              <nav aria-label="Folder" style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #b9b2a5; min-width: 0"><button aria-label="Up one folder" style="width: 44px; height: 44px; border: 1px solid #474d57; background: transparent; border-radius: 6px; color: #f1ece2; cursor: pointer">↑</button>My files / Media / <strong style="color: #f1ece2; font-weight: 600">Images</strong></nav>
+              <label style="display: flex; align-items: center; gap: 8px; border: 1px solid #474d57; background: #23262c; border-radius: 6px; padding: 0 12px; height: 44px; width: 220px; font-size: 15px; color: #b9b2a5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+                <input type="search" placeholder="Search names" style="border: 0; background: transparent; font: inherit; color: #f1ece2; flex: 1; outline: none; min-width: 0">
+              </label>
+            </div>
+            <div style="padding: 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; align-content: start; overflow: hidden">
+              <sc-for list="{{files}}" as="f" hint-placeholder-count="10">
+                <button aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="position: relative; display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: transparent; color: #f1ece2; text-align: left; cursor: pointer; min-width: 0">
+                  <span aria-hidden="true" style="display: block; width: 100%; aspect-ratio: 1; border-radius: 6px; background: {{f.tone}}; outline: {{f.ring}}; outline-offset: 2px"></span>
+                  <span style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">{{f.name}}</span>
+                  <span style="position: absolute; right: 6px; top: 6px; min-width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font: 600 13px Inter, sans-serif; background: {{f.badgeBg}}; color: #1b1e23; border: {{f.badgeLine}}">{{f.badge}}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <aside aria-label="Details" style="background: #2a2e34; border-left: 1px solid #474d57; padding: 22px 20px; display: flex; flex-direction: column; gap: 16px">
+        <h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 600">Details</h3>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">Title<input type="text" placeholder="[Title]" style="height: 44px; border: 1px solid #474d57; border-radius: 6px; background: #23262c; color: #f1ece2; font: 15px Inter, sans-serif; padding: 0 12px"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">Price<input type="text" placeholder="[Price]" style="height: 44px; border: 1px solid #474d57; border-radius: 6px; background: #23262c; color: #f1ece2; font: 15px Inter, sans-serif; padding: 0 12px"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">Size<input type="text" placeholder="[Height × width, cm]" style="height: 44px; border: 1px solid #474d57; border-radius: 6px; background: #23262c; color: #f1ece2; font: 15px Inter, sans-serif; padding: 0 12px"></label>
+        <p style="margin: 0; font-size: 15px; color: #b9b2a5">The rest of today's form follows here, unchanged.</p>
+      </aside>
+    </div>
+
+    <footer style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 14px 26px; border-top: 1px solid #474d57; background: #2a2e34">
+      <button style="height: 44px; padding: 0 16px; border: 1px solid #6b7380; background: transparent; border-radius: 6px; font: 500 15px Inter, sans-serif; color: #f1ece2; cursor: pointer">Save as draft</button>
+      <button style="height: 44px; padding: 0 18px; border: 0; background: #c9a25c; border-radius: 6px; font: 600 15px Inter, sans-serif; color: #1b1e23; cursor: pointer">Publish</button>
+    </footer>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":920}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: true, picked: ['a', 'c'] };
+  }
+  renderVals() {
+    const all = [
+      { id: 'a', name: 'moonstone-front.jpg', tone: '#15171b' },
+      { id: 'b', name: 'moonstone-back.jpg', tone: '#1d2026' },
+      { id: 'c', name: 'moonstone-on-hand.jpg', tone: '#3a2c24' },
+      { id: 'd', name: 'jade-detail.jpg', tone: '#24302a' },
+      { id: 'e', name: 'lapis-on-linen.jpg', tone: '#1f2433' },
+      { id: 'f', name: 'studio-light-01.jpg', tone: '#c9c1ae' },
+      { id: 'g', name: 'studio-light-02.jpg', tone: '#a89f8c' },
+      { id: 'h', name: 'market-table.jpg', tone: '#8f98ab' },
+      { id: 'i', name: 'coral-glow.jpg', tone: '#4b3f33' },
+      { id: 'j', name: 'kiln-day.jpg', tone: '#2a2622' }
+    ];
+    const picked = this.state.picked;
+    const toggle = (id) => {
+      const has = picked.includes(id);
+      this.setState({ picked: has ? picked.filter((x) => x !== id) : picked.concat([id]) });
+    };
+    const files = all.map((f) => {
+      const i = picked.indexOf(f.id);
+      const on = i >= 0;
+      return {
+        name: f.name, tone: f.tone,
+        pick: () => toggle(f.id),
+        pressed: on ? 'true' : 'false',
+        ring: on ? '3px solid #c9a25c' : '1px solid #474d57',
+        badge: on ? String(i + 1) : '',
+        badgeBg: on ? '#c9a25c' : 'rgba(35,38,44,0.7)',
+        badgeLine: on ? '0' : '1.5px solid #b9b2a5'
+      };
+    });
+    const chosen = picked.map((id, i) => {
+      const f = all.find((x) => x.id === id);
+      return { tone: f ? f.tone : '#2a2e34', label: i === 0 ? 'Cover' : String(i + 1) };
+    });
+    const open = this.state.open;
+    return {
+      files, chosen, open, openStr: open ? 'true' : 'false',
+      togglePanel: () => this.setState({ open: !open }),
+      panelBtnBg: open ? '#c9a25c' : 'transparent',
+      panelBtnFg: open ? '#1b1e23' : '#f1ece2',
+      chosenLine: picked.length ? picked.length + ' chosen. Pick again to remove.' : 'Nothing chosen yet.'
+    };
+  }
+}
+</script>
+</body>
+</html>

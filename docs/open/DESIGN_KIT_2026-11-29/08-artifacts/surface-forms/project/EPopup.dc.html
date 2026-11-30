@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>E in the desktop popup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141618}
+*{box-sizing:border-box}
+a{color:#C9AE79}a:hover{color:#E9E5DD}
+.st{--panel:#24282A;--p2:#2C3134;--line:#373C3F;--ink:#E9E5DD;--muted:#A3A09A;--ctl:#6B7478;--acc:#C9AE79;--accink:#1B1E20;--accsoft:#3A372E;color:var(--ink);font:15px/1.4 'Spectral',Georgia,serif}
+.pop{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#1B1E20;border:1px solid var(--line);border-radius:2px;box-shadow:0 24px 60px -20px rgba(0,0,0,.7);overflow:hidden}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px 14px 20px;border-bottom:2px solid var(--acc);background:var(--panel)}
+.glyph{display:grid;place-items:center;width:36px;height:36px;border-radius:2px;background:var(--accsoft);color:var(--acc);font-size:17px}
+.crumbs{font-size:12.5px;color:var(--muted)}
+.htitle{margin:1px 0 0;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:500}
+.ctl{display:flex;gap:6px}
+.ib{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);font-size:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding:20px 22px 22px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.tin{width:100%;min-height:54px;padding:10px 14px;background:var(--panel);border:1px solid #454A4D;border-bottom-color:var(--ctl);border-radius:2px;color:var(--ink);font-family:'Fraunces',Georgia,serif;font-size:23px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.ghead{font-size:13px;font-weight:500;color:var(--muted);padding:0 4px 6px}
+.r{display:grid;grid-template-columns:120px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 14px;background:transparent;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;text-align:left}
+.grp > .r:first-child{border-top:0}
+.r .v{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .v.m{color:var(--muted)}
+.r i{font-style:normal;color:var(--muted);width:14px;text-align:center}
+.r.open{background:#2C3134}
+.r.open i{color:var(--acc)}
+.what{display:block;width:100%;padding:12px 14px 14px;background:transparent;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;text-align:left}
+.what .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.what .top span{font-size:12.5px;color:var(--muted)}
+.what p{margin:0;font-family:'Spectral',Georgia,serif;font-size:17px;line-height:1.6;min-height:150px}
+.opts{background:#1F2224;border-top:1px solid var(--line)}
+.o{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;min-height:40px;padding:0 14px 0 146px;border:0;border-top:1px solid #2E3336;background:transparent;color:#D6D2CA;font:inherit;text-align:left}
+.opts > .o:first-child{border-top:0}
+.o.on{color:var(--ink);font-weight:500}
+.o.on::after{content:"✓";color:var(--acc);font-weight:600}
+.sub{padding:8px 14px 12px 146px;border-top:1px solid #2E3336;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13.5px}
+.in{min-height:40px;padding:8px 12px;background:var(--p2);border:1px solid #454A4D;border-bottom-color:var(--ctl);border-radius:2px;color:var(--ink);font:inherit;width:90px}
+.foot{display:flex;align-items:center;gap:8px;padding:14px 20px;border-top:1px solid var(--line);background:#24282A}
+.foot .status{margin-right:auto;font-size:13px;color:var(--muted)}
+.b{font:inherit;font-size:14px;font-weight:500;padding:9px 16px;border:1px solid var(--ctl);border-radius:2px;background:transparent;color:var(--ink)}
+.b.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.b.q{border-color:transparent;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+<div class="st" style="position: relative; width: 1020px; height: 860px; background: #141618; overflow: hidden">
+<section class="pop" aria-label="Edit meeting" style="position: absolute; left: 40px; top: 30px; width: 940px">
+<header class="head">
+<div class="glyph" aria-hidden="true">◎</div>
+<div style="min-width: 0"><div class="crumbs">Lab work › Meeting</div><h2 class="htitle">Qi Gong and Alchemical Yogas</h2></div>
+<div class="ctl"><button class="ib" aria-label="Back">←</button><button class="ib" aria-label="Close">×</button></div>
+</header>
+<div class="cols">
+<div class="col">
+<div><label class="vh" for="ep-t">Title</label><input id="ep-t" class="tin" value="Qi Gong and Alchemical Yogas"></div>
+<div class="grp">
+<button class="r">Why come?<span class="v m">Add a line</span><i>›</i></button>
+<button class="what"><span class="top"><b style="font-weight: 400">What</b><span>Text · 14 words ›</span></span><p>We meet daily at 11am est to practise alchemical yogas. All are welcome.</p></button>
+</div>
+<div class="grp">
+<button class="r">Cover<span class="v m">None</span><i>›</i></button>
+</div>
+</div>
+<div class="col">
+<div class="grp">
+<button class="r">Date<span class="v">Sun, Nov 15</span><i>›</i></button>
+<button class="r">Starts<span class="v">11:00 AM</span><i>›</i></button>
+<button class="r open" aria-expanded="true">Length<span class="v">15 min</span><i>˅</i></button>
+<div class="opts" role="radiogroup" aria-label="Length">
+<button class="o" role="radio" aria-checked="false">1 hour</button>
+<button class="o" role="radio" aria-checked="false">1½ hours</button>
+<button class="o" role="radio" aria-checked="false">2 hours</button>
+<button class="o" role="radio" aria-checked="false">3 hours</button>
+<button class="o on" role="radio" aria-checked="true">Other</button>
+<div class="sub"><input class="in" aria-label="Minutes" value="15">minutes</div>
+</div>
+<button class="r">Repeats<span class="v">Every day</span><i>›</i></button>
+<button class="r">Where<span class="v">Talk room</span><i>›</i></button>
+</div>
+<div>
+<div class="ghead">More</div>
+<div class="grp">
+<button class="r">Hosts<span class="v">Jason Ford aka sunjye</span><i>›</i></button>
+<button class="r">Places &amp; RSVP<span class="v">No cap</span><i>›</i></button>
+<button class="r">Emails<span class="v">1 day before</span><i>›</i></button>
+<button class="r">Materials<span class="v m">None</span><i>›</i></button>
+<button class="r">Shown to<span class="v">Public</span><i>›</i></button>
+</div>
+</div>
+</div>
+</div>
+<footer class="foot">
+<span class="status">Published · unsaved changes</span>
+<button class="b q">Cancel</button>
+<button class="b">View page</button>
+<button class="b p">Save changes</button>
+</footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1020,"height":860}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

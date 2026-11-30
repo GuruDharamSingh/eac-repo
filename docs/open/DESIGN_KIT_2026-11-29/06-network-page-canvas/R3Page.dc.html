@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Network page, round 3: the newsroom layout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+@font-face{font-family:"Brothers";src:url("../07-fonts/BrothersTypeface-Regular.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Venture";src:url("../07-fonts/Venture-nRqOR.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Basteleur";src:url("../07-fonts/Basteleur-Moonlight.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Basteleur";src:url("../07-fonts/Basteleur-Bold.woff2") format("woff2");font-weight:700}
+body{margin:0;background:#0a0c10}
+a{color:#e0ba52;text-decoration:none}a:hover{color:#f0dda8;text-decoration:underline}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a39d92}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px;box-sizing:border-box}
+.cols{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,220px);gap:14px;align-items:start}
+.face{position:relative;background:#171c24;border:1px solid #2b323d;border-radius:4px;box-shadow:0 10px 22px -18px rgba(0,0,0,.6);margin-bottom:14px}
+.face::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,var(--k),transparent 66%)}
+.fh{display:flex;align-items:center;gap:9px;padding:12px 14px 9px}
+.fh h3{margin:0;flex:1;font-family:"Venture",Georgia,serif;font-weight:400;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#ece6da}
+.med{width:26px;height:26px;flex:0 0 26px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;border:1px solid}
+.fb{padding:0 14px 14px;font-size:14px;line-height:1.45;color:#d8d1c4}
+.row{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px dotted #3a4352;color:#d8d1c4;text-decoration:none}
+.row:hover{color:#ece6da;text-decoration:none}
+.row .mono{margin-left:auto;white-space:nowrap}
+.ph{color:#a39d92;font-style:italic}
+.stripe{background:repeating-linear-gradient(135deg,#1a2029 0 7px,#212833 7px 8px);border:1px solid #2b323d;border-radius:3px}
+.btn{display:inline-block;font-family:"Venture",Georgia,serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;border-radius:3px;text-decoration:none;text-align:center}
+.btn-p{background:#d5a42e;color:#11151b}
+.btn-g{border:1px solid #4a5566;color:#ece6da}
+.rail{background:#11151b;border:1px solid #2b323d;border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.rail .cap{padding:9px 12px;border-top:1px solid #2b323d}
+.title{font-family:"Venture",Georgia,serif;color:#ece6da;line-height:1.15}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr) !important}}
+</style>
+</helmet>
+<div style="width:100%;min-height:3300px;background:#0a0c10;color:#d8d1c4;font-family:'Basteleur',Georgia,serif;padding-bottom:0">
+
+  <div style="height:30px;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid #2b323d;overflow:hidden;white-space:nowrap">
+    <span class="mono" style="background:#b42a2a;color:#ece6da;padding:3px 8px">● Network</span>
+    <span class="mono" style="color:#c7c0b3">Elkdonis Arts Collective · A network of independent artist and community sites · Para Theater: Ritual Theatre Lab, Dec 07 · Elastrocal: Natal chart reading</span>
+  </div>
+
+  <header style="background:#11151b;border-bottom:3px double #4a5566">
+    <div class="wrap cols" style="padding-top:18px;padding-bottom:18px;align-items:stretch">
+      <section class="face" style="--k:#d9cfbf;margin:0;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+        <div><div class="mono" style="border-bottom:1px dotted #3a4352;padding-bottom:6px;margin-bottom:8px">The network</div>
+        <div class="title" style="font-size:20px">[n] organisations</div>
+        <div style="font-size:13px;color:#a39d92;margin-top:4px">[n] members. Each org on its own subdomain, sharing one network.</div></div>
+        <a href="#" class="btn btn-g" style="align-self:flex-start;padding:8px 12px;font-size:11px">Browse directory →</a>
+      </section>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0">
+        <div class="mono" style="width:100%;display:flex;justify-content:space-between;border-bottom:1px solid #2b323d;padding-bottom:6px"><span>Saturday, November 28, 2026</span><span>Network edition</span></div>
+        <a href="#" aria-label="Elkdonis Arts Collective" style="display:inline-flex;flex-direction:column;font-family:'Brothers',Georgia,serif;line-height:1;white-space:nowrap;text-decoration:none;margin-top:6px;background-image:linear-gradient(160deg,#f0dda8 0%,#e0ba52 45%,#d45a1f 100%);-webkit-background-clip:text;background-clip:text;color:transparent">
+          <span style="font-size:58px;letter-spacing:.05em">ELKDONIS ARTS</span>
+          <span aria-hidden="true" style="display:flex;justify-content:space-between;font-size:28px;margin-top:9px"><span>C</span><span>O</span><span>L</span><span>L</span><span>E</span><span>C</span><span>T</span><span>I</span><span>V</span><span>E</span></span>
+        </a>
+        <div style="font-family:'Venture',Georgia,serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#c7c0b3">Arts · Community · Every city · One collective</div>
+        <div style="width:100%;height:1px;background:linear-gradient(90deg,transparent,#7e5d00,transparent)"></div>
+      </div>
+      <section class="face" style="--k:#e0ba52;margin:0;padding:14px;display:flex;flex-direction:column;gap:8px">
+        <div class="mono" style="border-bottom:1px dotted #3a4352;padding-bottom:6px">Join the network</div>
+        <div style="font-size:13px;color:#c7c0b3">One account, every collective site.</div>
+        <a href="#" class="btn btn-p" style="padding:9px 12px">Create account</a>
+        <a href="#" class="btn btn-g" style="padding:8px 12px">Sign in</a>
+      </section>
+    </div>
+  </header>
+
+  <nav style="background:#11151b;border-bottom:1px solid #2b323d">
+    <div class="wrap" style="display:flex;flex-wrap:wrap">
+      <a href="#" style="font-family:'Venture',Georgia,serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ece6da;padding:12px 16px;border-right:1px solid #2b323d;border-bottom:2px solid #d5a42e">Network</a>
+      <a href="#" style="font-family:'Venture',Georgia,serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a39d92;padding:12px 16px;border-right:1px solid #2b323d">Hub</a>
+      <a href="#" style="font-family:'Venture',Georgia,serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a39d92;padding:12px 16px;border-right:1px solid #2b323d">Directory</a>
+      <a href="#" style="font-family:'Venture',Georgia,serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a39d92;padding:12px 16px;border-right:1px solid #2b323d">Events</a>
+      <a href="#" style="font-family:'Venture',Georgia,serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a39d92;padding:12px 16px;border-right:1px solid #2b323d">Network feed</a>
+      <a href="#" style="font-family:'Venture',Georgia,serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a39d92;padding:12px 16px">Join</a>
+    </div>
+  </nav>
+
+  <div class="wrap cols" style="padding-top:18px">
+    <aside>
+      <section class="face" style="--k:#e0ba52;background:radial-gradient(124% 96% at 0% 0%,rgba(224,186,82,.10),transparent 64%),#171c24">
+        <div class="fh"><span class="med" style="border-color:rgba(224,186,82,.35);background:#2a2618"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e0ba52" stroke-width="2"><path d="M12 3l2.6 6 6.4.6-4.8 4.3 1.4 6.3L12 17l-5.6 3.2 1.4-6.3L3 9.6 9.4 9z"/></svg></span><h3>Artists wanted</h3></div>
+        <div class="fb">
+          <div class="title" style="font-size:22px;margin-bottom:8px">Join as an artist</div>
+          <div class="row" style="border-top:1px dotted #3a4352">Your own site at you.arts-collective.com</div>
+          <div class="row">A listing in ArtDirect</div>
+          <div class="row" style="margin-bottom:10px">Get paid through Stripe</div>
+          <a href="#" class="btn btn-p" style="display:block">Join, it’s free</a>
+          <div style="font-size:12px;color:#a39d92;margin-top:8px;text-align:center">Group or business? <a href="#">Other plans</a></div>
+        </div>
+      </section>
+      <section class="face" style="--k:#d9cfbf">
+        <div class="fh"><span class="med" style="border-color:rgba(217,207,191,.3);background:#22242a"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#d9cfbf" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><h3>Members</h3><span class="mono">[n]</span></div>
+        <div class="fb">
+          <a href="#" class="row">Andre Pace<span class="mono">artist</span></a>
+          <a href="#" class="row">Berni Laplante<span class="mono">dealer</span></a>
+          <a href="#" class="row">Carla Woody<span class="mono">artist</span></a>
+          <a href="#" class="row">Cathleen Clapper<span class="mono">artist</span></a>
+          <a href="#" class="row">Dana McCool<span class="mono">artist</span></a>
+          <a href="#" class="row">E.J. Gold<span class="mono">artist</span></a>
+        </div>
+      </section>
+      <section class="face" style="--k:#e0ba52">
+        <div class="fh"><span class="med" style="border-color:rgba(224,186,82,.35);background:#2a2618"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e0ba52" stroke-width="2"><path d="M7 7h4v4c0 3-2 5-4 5M14 7h4v4c0 3-2 5-4 5"/></svg></span><h3>Quote of the day</h3></div>
+        <div class="fb"><div style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:18px;line-height:1.35;color:#ece6da">“[Quote chosen by the editors]”</div><div class="mono" style="margin-top:8px">— [Author]</div></div>
+      </section>
+      <section class="face" style="--k:#d9cfbf">
+        <div class="fh"><h3>About Elkdonis</h3></div>
+        <div class="fb" style="font-size:13px;color:#c7c0b3">Elkdonis Arts Collective is the not-for-profit behind this network.</div>
+      </section>
+    </aside>
+
+    <main style="min-width:0">
+      <section class="face" style="--k:#e08152;background:radial-gradient(124% 96% at 0% 0%,rgba(224,129,82,.09),transparent 64%),#171c24">
+        <div class="fh"><span class="med" style="border-color:rgba(224,129,82,.35);background:#2a2019"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e08152" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Leading the network</h3><span class="mono" style="color:#e08152">Tour</span></div>
+        <div class="fb">
+          <div class="stripe" style="height:250px"></div>
+          <div class="title" style="font-size:30px;margin:14px 0 8px">Parisian Food Tour: Rue Montorgueil</div>
+          <p style="margin:0 0 10px;font-size:15px;line-height:1.6;color:#c7c0b3;font-style:italic">[Standfirst: two or three lines from the tour’s page.]</p>
+          <div class="mono" style="border-top:1px dotted #3a4352;padding-top:8px">Elkdonis Tours &amp; Experiences · tour</div>
+        </div>
+      </section>
+      <section class="face" style="--k:#e0ba52">
+        <div class="fh"><span class="med" style="border-color:rgba(224,186,82,.35);background:#2a2618"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e0ba52" stroke-width="2"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><h3>Latest from the network</h3><a href="#" class="mono" style="color:#e0ba52">All</a></div>
+        <div class="fb" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <a href="#" style="background:#1d2430;border:1px solid #2b323d;border-radius:4px;padding:12px;color:inherit;text-decoration:none"><div class="mono" style="color:#e0ba52">Post · Elastrocal</div><div class="title" style="font-size:17px;margin-top:4px">We are all stars</div></a>
+          <a href="#" style="background:#1d2430;border:1px solid #2b323d;border-radius:4px;padding:12px;color:inherit;text-decoration:none"><div class="mono" style="color:#e0ba52">Post · 4th Way Book Readers</div><div class="title" style="font-size:17px;margin-top:4px">Taphiritsa</div></a>
+          <a href="#" style="background:#1d2430;border:1px solid #2b323d;border-radius:4px;padding:12px;color:inherit;text-decoration:none"><div class="mono" style="color:#74be88">Service · Elastrocal</div><div class="title" style="font-size:17px;margin-top:4px">Natal chart reading</div></a>
+          <a href="#" style="background:#1d2430;border:1px solid #2b323d;border-radius:4px;padding:12px;color:inherit;text-decoration:none"><div class="mono" style="color:#7ea3dc">Series · Para Theater</div><div class="title" style="font-size:17px;margin-top:4px">Are you running the script, or is the script running you?</div></a>
+        </div>
+      </section>
+      <section class="face" style="--k:#7ea3dc">
+        <div class="fh"><span class="med" style="border-color:rgba(126,163,220,.35);background:#1b2232"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7ea3dc" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></span><h3>Headlines</h3><span class="mono">news desk</span></div>
+        <div class="fb" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px">
+          <a href="#" class="row" style="flex-direction:column;gap:2px"><span class="mono" style="margin:0;color:#7ea3dc">[Region]</span><span class="ph">[Headline]</span></a>
+          <a href="#" class="row" style="flex-direction:column;gap:2px"><span class="mono" style="margin:0;color:#7ea3dc">[Region]</span><span class="ph">[Headline]</span></a>
+          <a href="#" class="row" style="flex-direction:column;gap:2px"><span class="mono" style="margin:0;color:#7ea3dc">[Region]</span><span class="ph">[Headline]</span></a>
+          <a href="#" class="row" style="flex-direction:column;gap:2px"><span class="mono" style="margin:0;color:#7ea3dc">[Region]</span><span class="ph">[Headline]</span></a>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section class="face" style="--k:#5ed4d2">
+        <div class="fh"><span class="med" style="border-color:rgba(94,212,210,.3);background:#162628"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5ed4d2" stroke-width="2"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 18z"/></svg></span><h3>Weather</h3></div>
+        <div class="fb"><div class="title" style="font-size:24px">[temp]</div><div class="ph" style="font-size:13px">[City] · [conditions]</div></div>
+      </section>
+      <section class="face" style="--k:#e08152">
+        <div class="fh"><span class="med" style="border-color:rgba(224,129,82,.35);background:#2a2019"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e08152" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><h3>Upcoming, by city</h3></div>
+        <div class="fb">
+          <div class="mono" style="color:#e08152;margin-bottom:2px">[City]</div>
+          <a href="#" class="row" style="flex-direction:column;align-items:flex-start;gap:2px"><span>Are you running the script…</span><span class="mono" style="margin:0">Dec 5 · Para Theater</span></a>
+          <a href="#" class="row" style="flex-direction:column;align-items:flex-start;gap:2px"><span>Ritual Theatre Lab</span><span class="mono" style="margin:0">Dec 7 · Para Theater</span></a>
+        </div>
+      </section>
+      <section class="face" style="--k:#c48fa6">
+        <div class="fh"><span class="med" style="border-color:rgba(196,143,166,.35);background:#261e24"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c48fa6" stroke-width="2"><path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1 1-1 1.7M12 17h.01"/></svg></span><h3>Question of the week</h3></div>
+        <div class="fb"><p class="ph" style="margin:0 0 10px">[This week’s question]</p><a href="#" class="btn btn-g" style="display:block;padding:9px;border-color:#c48fa6;color:#c48fa6">Answer</a></div>
+      </section>
+      <section class="face" style="--k:#74be88">
+        <div class="fh"><span class="med" style="border-color:rgba(116,190,136,.3);background:#18241c"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#74be88" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>Get involved</h3></div>
+        <div class="fb"><a href="#" class="row">Join the network</a><a href="#" class="row">Discover artists</a><a href="#" class="row">Your hub</a></div>
+      </section>
+      <section class="face" style="--k:#e48b8b">
+        <div class="fh"><h3>Arcade</h3><span class="mono">a little romp</span></div>
+        <div class="fb"><div class="stripe" style="height:150px;display:flex;align-items:center;justify-content:center"><span class="mono">[game]</span></div></div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="wrap" style="margin-top:22px">
+    <div class="cols" style="grid-template-columns:minmax(0,210px) minmax(0,1fr) minmax(0,210px)">
+      <aside class="rail" aria-label="Loop animation, left">
+        <svg aria-hidden="true" viewBox="0 0 200 560" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:560px" fill="none" stroke-width="1.5">
+          <circle cx="100" cy="120" r="40" stroke="#e0ba52"/><circle cx="100" cy="120" r="64" stroke="#7e5d00"/><circle cx="100" cy="120" r="88" stroke="#3f2d00"/>
+          <path d="M0 250c50-30 80 30 130 0s60-20 70 0" stroke="#5ed4d2"/><path d="M0 270c50-30 80 30 130 0s60-20 70 0" stroke="#2f605f"/><path d="M0 290c50-30 80 30 130 0s60-20 70 0" stroke="#5ed4d2"/>
+          <path d="M100 340v170M60 370v140M140 370v140M20 410v100M180 410v100" stroke="#e08152" stroke-width="3"/>
+        </svg>
+        <div class="cap"><div class="mono" style="color:#e0ba52">Loop · left rail</div><div class="ph" style="font-size:13px;margin-top:3px">[Animation, a few seconds, repeating]</div></div>
+      </aside>
+
+      <section aria-label="Video stage" style="background:#11151b;border:1px solid #2b323d;border-radius:4px;padding:14px;min-width:0">
+        <div style="background:#1d2430;border:1px solid #3a4352;border-radius:4px;position:relative">
+          <span style="position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#e48b8b,transparent 66%)"></span>
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #2b323d">
+            <span class="med" style="border-color:rgba(228,139,139,.35);background:#2a1d20"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#e48b8b" stroke-width="2"><path d="M8 5l11 7-11 7z"/></svg></span>
+            <div style="flex:1"><div class="mono" style="color:#e48b8b">Video · [org]</div><div class="title" style="font-size:20px;margin-top:2px">[Reel title]</div></div>
+            <button type="button" aria-label="Previous" style="width:36px;height:36px;border:1px solid #3a4352;border-radius:3px;background:transparent;color:#ece6da">‹</button>
+            <span class="mono" style="color:#ece6da">2 / 5</span>
+            <button type="button" aria-label="Next" style="width:36px;height:36px;border:1px solid #3a4352;border-radius:3px;background:transparent;color:#ece6da">›</button>
+          </div>
+          <div style="aspect-ratio:16/9;background:#0b1a33;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#d6e6ff" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px;align-items:end">
+          <a href="#" aria-label="Reel 1" class="stripe" style="height:64px"></a>
+          <a href="#" aria-label="Reel 2" class="stripe" style="height:64px;transform:translateY(-8px);border-color:#e48b8b;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)"></a>
+          <a href="#" aria-label="Reel 3" class="stripe" style="height:64px"></a>
+          <a href="#" aria-label="Reel 4" class="stripe" style="height:64px"></a>
+          <a href="#" aria-label="Reel 5" class="stripe" style="height:64px"></a>
+        </div>
+      </section>
+
+      <aside class="rail" aria-label="Loop animation, right">
+        <svg aria-hidden="true" viewBox="0 0 200 560" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:560px" fill="none" stroke-width="1.5">
+          <path d="M100 40l60 104H40z" stroke="#e48b8b"/><path d="M100 80l37 64H63z" stroke="#622d2d"/>
+          <circle cx="100" cy="280" r="70" stroke="#7ea3dc"/><circle cx="100" cy="280" r="46" stroke="#3a5074"/><circle cx="100" cy="280" r="22" stroke="#7ea3dc"/>
+          <path d="M20 430h160M20 460h160M20 490h160" stroke="#74be88"/><path d="M40 410v100M100 410v100M160 410v100" stroke="#385740"/>
+        </svg>
+        <div class="cap"><div class="mono" style="color:#e0ba52">Loop · right rail</div><div class="ph" style="font-size:13px;margin-top:3px">[Animation, a few seconds, repeating]</div></div>
+      </aside>
+    </div>
+  </div>
+
+  <section aria-label="Support the collective" style="margin-top:28px;background:#3f2d00;border-top:1px solid #7e5d00;border-bottom:1px solid #7e5d00">
+    <div class="wrap" style="padding:34px 20px;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between">
+      <div style="flex:1 1 420px">
+        <div class="mono" style="color:#f0dda8">Support the collective</div>
+        <h2 class="title" style="font-size:34px;margin:6px 0 8px;font-weight:400">Keep the network open to every artist</h2>
+        <p style="margin:0;font-size:15px;color:#f2e3c4;line-height:1.5">Elkdonis Arts Collective is a not-for-profit. Gifts support the shared sites, the directory and the gatherings.</p>
+      </div>
+      <div style="flex:0 1 auto;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:8px">
+          <button type="button" style="min-width:64px;min-height:44px;border:1px solid #8b6f23;border-radius:3px;background:transparent;color:#f2e3c4;font-family:'Venture',Georgia,serif">[amount]</button>
+          <button type="button" style="min-width:64px;min-height:44px;border:1px solid #e0ba52;border-radius:3px;background:#725b1d;color:#ece6da;font-family:'Venture',Georgia,serif">[amount]</button>
+          <button type="button" style="min-width:64px;min-height:44px;border:1px solid #8b6f23;border-radius:3px;background:transparent;color:#f2e3c4;font-family:'Venture',Georgia,serif">[amount]</button>
+          <button type="button" style="min-width:64px;min-height:44px;border:1px solid #8b6f23;border-radius:3px;background:transparent;color:#f2e3c4;font-family:'Venture',Georgia,serif">Other</button>
+        </div>
+        <div style="display:flex;gap:8px"><a href="#" class="btn btn-p">Give once</a><a href="#" class="btn" style="border:1px solid #e0ba52;color:#f2e3c4">Give monthly</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="margin-top:28px">
+    <div class="cols" style="grid-template-columns:minmax(0,210px) minmax(0,1fr) minmax(0,210px)">
+      <aside class="rail" aria-label="Loop animation, left, second">
+        <svg aria-hidden="true" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:420px" fill="none" stroke-width="1.5">
+          <path d="M0 60q50-40 100 0t100 0M0 100q50-40 100 0t100 0M0 140q50-40 100 0t100 0" stroke="#c48fa6"/>
+          <circle cx="60" cy="260" r="34" stroke="#e0ba52"/><circle cx="140" cy="260" r="34" stroke="#5ed4d2"/><circle cx="100" cy="320" r="34" stroke="#e08152"/>
+        </svg>
+        <div class="cap"><div class="mono" style="color:#e0ba52">Loop</div><div class="ph" style="font-size:13px;margin-top:3px">[Animation]</div></div>
+      </aside>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);gap:14px;min-width:0">
+        <article class="face" style="--k:#e0ba52;margin:0">
+          <div class="fh"><h3>Essay</h3></div>
+          <div class="fb">
+            <div class="title" style="font-size:22px;margin-bottom:4px">[Essay title]</div>
+            <div class="mono" style="margin-bottom:10px">By [author] · [org] · [n] min</div>
+            <p style="margin:0 0 10px;font-size:14px;line-height:1.6"><span style="float:left;font-family:'Brothers',Georgia,serif;font-size:46px;line-height:.9;margin:4px 8px 0 0;color:#e0ba52">T</span>he opening paragraph of the chosen essay appears here, set in the body face with a drop cap in the masthead face.</p>
+            <div style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:18px;line-height:1.35;color:#ece6da;border-top:1px dotted #3a4352;border-bottom:1px dotted #3a4352;padding:10px 0;margin:10px 0">“[A pull quote from the essay.]”</div>
+            <a href="#" class="btn btn-g" style="padding:8px 12px;font-size:11px">Continue reading</a>
+          </div>
+        </article>
+        <aside class="face" style="--k:#d9cfbf;margin:0">
+          <div class="fh"><h3>Index</h3></div>
+          <div class="fb" style="font-size:13px">
+            <a href="#" class="row" style="flex-direction:column;align-items:flex-start;gap:1px"><span class="mono" style="margin:0">[date]</span>[Meeting] · AstroMonarch</a>
+            <a href="#" class="row" style="flex-direction:column;align-items:flex-start;gap:1px"><span class="mono" style="margin:0">[date]</span>[Series session] · IFAC</a>
+            <a href="#" class="row" style="flex-direction:column;align-items:flex-start;gap:1px"><span class="mono" style="margin:0">[date]</span>[Reading] · 4th Way Book Readers</a>
+            <a href="#" class="row" style="flex-direction:column;align-items:flex-start;gap:1px"><span class="mono" style="margin:0">[date]</span>[Notice] · Bonpo</a>
+          </div>
+        </aside>
+        <article class="face" style="--k:#7ea3dc;margin:0">
+          <div class="fh"><h3>Interview</h3></div>
+          <div class="fb">
+            <div class="title" style="font-size:22px;margin-bottom:4px">[Interview title]</div>
+            <div class="mono" style="margin-bottom:10px">By [author] · [org] · [n] min</div>
+            <p style="margin:0 0 10px;font-size:14px;line-height:1.6"><span style="float:left;font-family:'Brothers',Georgia,serif;font-size:46px;line-height:.9;margin:4px 8px 0 0;color:#7ea3dc">T</span>he second column opens with its own drop cap and the first lines of a longer piece.</p>
+            <div style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:18px;line-height:1.35;color:#ece6da;border-top:1px dotted #3a4352;border-bottom:1px dotted #3a4352;padding:10px 0;margin:10px 0">“[Second pull quote.]”</div>
+            <a href="#" class="btn btn-g" style="padding:8px 12px;font-size:11px">Continue reading</a>
+          </div>
+        </article>
+      </div>
+
+      <aside class="rail" aria-label="Loop animation, right, second">
+        <svg aria-hidden="true" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:420px" fill="none" stroke-width="1.5">
+          <rect x="40" y="40" width="120" height="120" stroke="#74be88"/><rect x="60" y="60" width="80" height="80" stroke="#385740"/><rect x="80" y="80" width="40" height="40" stroke="#74be88"/>
+          <path d="M20 240l40 40 40-40 40 40 40-40M20 300l40 40 40-40 40 40 40-40" stroke="#e48b8b"/>
+        </svg>
+        <div class="cap"><div class="mono" style="color:#e0ba52">Loop</div><div class="ph" style="font-size:13px;margin-top:3px">[Animation]</div></div>
+      </aside>
+    </div>
+  </div>
+
+  <section aria-label="The sky now" style="margin-top:28px;background:#071226;border-top:1px solid #172f57;border-bottom:1px solid #172f57">
+    <div class="wrap" style="padding:28px 20px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center">
+      <svg aria-hidden="true" width="150" height="150" viewBox="0 0 150 150" fill="none" stroke-width="1.2"><circle cx="75" cy="75" r="70" stroke="#3a5074"/><circle cx="75" cy="75" r="52" stroke="#172f57"/><path d="M75 5v140M5 75h140M25 25l100 100M125 25L25 125" stroke="#172f57"/><circle cx="118" cy="52" r="5" fill="#e0ba52" stroke="none"/><circle cx="40" cy="96" r="4" fill="#d6e6ff" stroke="none"/></svg>
+      <div style="flex:1 1 360px"><div class="mono" style="color:#7ea3dc">The sky now</div><div class="title" style="font-size:26px;margin:4px 0 6px">Sun in [sign] · Moon in [sign]</div><div class="ph">[Aspect of the day]</div></div>
+      <a href="#" class="btn btn-g">Open the sky</a>
+    </div>
+  </section>
+
+  <footer style="background:#11151b;border-top:1px solid #2b323d">
+    <div class="wrap" style="padding:28px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;font-size:14px">
+      <div><div class="mono" style="color:#e0ba52;margin-bottom:8px">The network</div><a href="#" style="display:block;color:#c7c0b3;padding:3px 0">Directory</a><a href="#" style="display:block;color:#c7c0b3;padding:3px 0">Events</a><a href="#" style="display:block;color:#c7c0b3;padding:3px 0">Network feed</a></div>
+      <div><div class="mono" style="color:#e0ba52;margin-bottom:8px">Join</div><a href="#" style="display:block;color:#c7c0b3;padding:3px 0">Create account</a><a href="#" style="display:block;color:#c7c0b3;padding:3px 0">Join as an artist</a><a href="#" style="display:block;color:#c7c0b3;padding:3px 0">Other plans</a></div>
+      <div><div class="mono" style="color:#e0ba52;margin-bottom:8px">About</div><a href="#" style="display:block;color:#c7c0b3;padding:3px 0">Elkdonis Arts Collective</a><a href="#" style="display:block;color:#c7c0b3;padding:3px 0">Terms</a><a href="#" style="display:block;color:#c7c0b3;padding:3px 0">Data policy</a></div>
+      <div><div class="mono" style="color:#e0ba52;margin-bottom:8px">Associated places</div><a href="#" style="display:block;color:#c7c0b3;padding:3px 0">Elkdonis Tours &amp; Experiences</a><a href="#" style="display:block;color:#c7c0b3;padding:3px 0">ArtDirect</a><a href="#" style="display:block;color:#c7c0b3;padding:3px 0">The Market</a></div>
+    </div>
+    <div class="wrap mono" style="padding:12px 20px 20px;border-top:1px solid #2b323d">Elkdonis Arts Collective · 2026 · a not-for-profit</div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

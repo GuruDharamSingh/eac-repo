@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What layer, blocks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141618}
+*{box-sizing:border-box}
+a{color:#C9AE79}a:hover{color:#E9E5DD}
+.st{--panel:#24282A;--p2:#2C3134;--line:#373C3F;--ink:#E9E5DD;--muted:#A3A09A;--ctl:#6B7478;--acc:#C9AE79;--accink:#1B1E20;--accsoft:#3A372E;color:var(--ink);font:16px/1.4 'Spectral',Georgia,serif}
+.under{position:absolute;left:10px;right:10px;top:40px;height:40px;background:#1B1E20;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;opacity:.7}
+.layer{position:absolute;left:0;right:0;top:56px;bottom:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#1B1E20;border-top:1px solid var(--line);border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 -12px 30px rgba(0,0,0,.45)}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;border-bottom:2px solid var(--acc);background:var(--panel)}
+.ib{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);font-size:18px}
+.crumbs{font-size:12.5px;color:var(--muted)}
+.htitle{margin:0;font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:500}
+.body{overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:16px}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:2px}
+.ghead{font-size:13px;font-weight:500;color:var(--muted);padding:0 4px 6px}
+.r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:50px;padding:0 14px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:left}
+.grp .r:last-child{border-bottom:0}
+.r .v{text-align:right;color:var(--ink)}
+.r i{font-style:normal;color:var(--muted)}
+.blk{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:58px;padding:10px 14px 10px 8px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:left}
+.grp .blk:last-child{border-bottom:0}
+.hd{color:#66635E;font-size:16px;text-align:center;letter-spacing:-2px}
+.bk{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bk small{font-size:12px;color:var(--muted)}
+.bk span{font-family:'Spectral',Georgia,serif;font-size:16.5px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bk span.ph{color:#8E8B85}
+.thumb{display:flex;align-items:center;gap:10px}
+.thumb b{width:56px;height:40px;border:1px dashed var(--ctl);border-radius:2px;display:grid;place-items:center;font-weight:400;font-size:11px;color:var(--muted)}
+.blk i{font-style:normal;color:var(--muted)}
+.blk.drag{background:#2C3134;box-shadow:0 8px 20px rgba(0,0,0,.45);border:1px solid var(--acc);transform:translateX(4px)}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;background:transparent;border:1px dashed var(--ctl);border-radius:2px;color:var(--acc);font:inherit;font-weight:500}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 18px;border-top:1px solid var(--line);background:#24282A}
+.b{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:9px 16px;border:1px solid var(--ctl);border-radius:2px;background:transparent;color:var(--ink)}
+.b.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+</style>
+</helmet>
+<div class="st" style="position: relative; width: 390px; height: 844px; background: #141618; overflow: hidden">
+<div class="under" aria-hidden="true"></div>
+<section class="layer" aria-label="What, blocks">
+<header class="head">
+<button class="ib" aria-label="Back to the meeting">←</button>
+<div style="min-width: 0"><div class="crumbs">New meeting ›</div><h2 class="htitle">What</h2></div>
+<span style="width: 44px" aria-hidden="true"></span>
+</header>
+<div class="body">
+<div class="grp"><button class="r">Write as<span class="v">Blocks</span><i>›</i></button></div>
+<div>
+<div class="ghead">4 blocks · hold ⠿ to move</div>
+<div class="grp">
+<button class="blk"><span class="hd" aria-hidden="true">⠿</span><span class="bk"><small>Heading</small><span class="ph">[Heading]</span></span><i>›</i></button>
+<button class="blk drag"><span class="hd" aria-hidden="true">⠿</span><span class="bk"><small>Words</small><span>We meet daily at 11am est to practise alchemical yogas. All are welcome.</span></span><i>›</i></button>
+<button class="blk"><span class="hd" aria-hidden="true">⠿</span><span class="bk thumb"><b>Picture</b><span class="ph" style="font-family: 'Spectral', Georgia, serif; font-size: 14.5px">None chosen</span></span><i>›</i></button>
+<button class="blk"><span class="hd" aria-hidden="true">⠿</span><span class="bk"><small>Quote</small><span class="ph">[A line you want to stand out]</span></span><i>›</i></button>
+</div>
+</div>
+<button class="add">+ Add block</button>
+<div class="grp">
+<button class="r">Preview as it shows<i>›</i></button>
+</div>
+</div>
+<footer class="foot">
+<button class="b">Back</button>
+<button class="b p">Done</button>
+</footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

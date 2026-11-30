@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio boxes 1</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="explore2.css">
+<link rel="stylesheet" href="explore3.css">
+<link rel="stylesheet" href="heads.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="x3" style="width:1400px;height:1400px">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20"></polygon></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"></path></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"></path><path d="M4 4v5h5"></path></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3"></path></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></symbol>
+</defs></svg>
+<div class="x3-sheet">
+
+<div>
+<div class="x3-cap"><span class="x3-tag">W1</span>Five minutes of making <i>look 1: ink, dial (idle, running) · look 2: green, flip digits (idle, running)</i></div>
+<div class="x3-grid4">
+
+<div>
+<div class="x3-state">Look 1 · idle</div>
+<div class="wb pal-ink">
+<div class="hd hd-in"><b>Five minutes of making</b><a href="#">How it works</a></div>
+<div class="wb__b">
+<div class="dial"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="50" fill="none" stroke-width="8" style="stroke:var(--rule)"></circle><circle cx="70" cy="70" r="50" fill="none" stroke-width="8" stroke-dasharray="314.16 314.16" transform="rotate(-90 70 70)" style="stroke:var(--hi)"></circle><g stroke-width="2" style="stroke:var(--ink)"><line x1="70" y1="4" x2="70" y2="10"></line><line x1="132.8" y1="49.6" x2="127.1" y2="51.5"></line><line x1="108.8" y1="123.4" x2="105.3" y2="118.5"></line><line x1="31.2" y1="123.4" x2="34.7" y2="118.5"></line><line x1="7.2" y1="49.6" x2="12.9" y2="51.5"></line></g></svg><div class="dial__t">5:00<small>minutes</small></div></div>
+<div><label class="lab" for="w1a-what">What are you working on?</label><input id="w1a-what" type="text" placeholder="[A line about what you will make]"></div>
+<div class="w-row"><button type="button" class="w-btn w-btn--p"><svg class="ic" aria-hidden="true"><use href="#i-play"></use></svg>Start</button><button type="button" class="w-btn"><svg class="ic" aria-hidden="true"><use href="#i-reset"></use></svg>Reset</button></div>
+<fieldset><legend>When time is up</legend>
+<label class="w-opt"><input type="radio" name="w1a-end" checked>Post what I made</label>
+<label class="w-opt"><input type="radio" name="w1a-end">Share to the network</label>
+<label class="w-opt"><input type="radio" name="w1a-end">Keep it in my Studio</label>
+</fieldset>
+</div>
+<span class="t__n">W1a</span>
+</div>
+</div>
+
+<div>
+<div class="x3-state">Look 1 · running</div>
+<div class="wb pal-ink">
+<div class="hd hd-in"><b>Five minutes of making</b><a href="#">How it works</a></div>
+<div class="wb__b">
+<div class="dial"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="50" fill="none" stroke-width="8" style="stroke:var(--rule)"></circle><circle cx="70" cy="70" r="50" fill="none" stroke-width="8" stroke-dasharray="201 314.16" transform="rotate(-90 70 70)" style="stroke:var(--hi)"></circle><g stroke-width="2" style="stroke:var(--ink)"><line x1="70" y1="4" x2="70" y2="10"></line><line x1="132.8" y1="49.6" x2="127.1" y2="51.5"></line><line x1="108.8" y1="123.4" x2="105.3" y2="118.5"></line><line x1="31.2" y1="123.4" x2="34.7" y2="118.5"></line><line x1="7.2" y1="49.6" x2="12.9" y2="51.5"></line></g></svg><div class="dial__t">3:12<small>left</small></div></div>
+<div><label class="lab" for="w1b-what">What are you working on?</label><input id="w1b-what" type="text" value="[What I am making]"></div>
+<div class="w-row"><button type="button" class="w-btn w-btn--p"><svg class="ic" aria-hidden="true"><use href="#i-pause"></use></svg>Pause</button><button type="button" class="w-btn"><svg class="ic" aria-hidden="true"><use href="#i-reset"></use></svg>Reset</button></div>
+<fieldset><legend>When time is up</legend>
+<label class="w-opt"><input type="radio" name="w1b-end" checked>Post what I made</label>
+<label class="w-opt"><input type="radio" name="w1b-end">Share to the network</label>
+<label class="w-opt"><input type="radio" name="w1b-end">Keep it in my Studio</label>
+</fieldset>
+</div>
+<span class="t__n">W1b</span>
+</div>
+</div>
+
+<div>
+<div class="x3-state">Look 2 · idle</div>
+<div class="wb pal-green">
+<div class="hd hd-tab"><b>Making</b><a href="#">How it works</a></div>
+<div class="wb__b">
+<div class="flip" role="img" aria-label="5 minutes, 0 seconds"><span class="flip__d">0</span><span class="flip__d">5</span><span class="flip__c">:</span><span class="flip__d">0</span><span class="flip__d">0</span></div>
+<div><div class="mins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="mins__l"><span>Five minutes</span><span>Ready</span></div></div>
+<div><label class="lab" for="w1c-what">Working on</label><input id="w1c-what" type="text" placeholder="[A line about what you will make]"></div>
+<div class="w-row"><button type="button" class="w-btn w-btn--p"><svg class="ic" aria-hidden="true"><use href="#i-play"></use></svg>Start</button><button type="button" class="w-btn"><svg class="ic" aria-hidden="true"><use href="#i-reset"></use></svg>Reset</button></div>
+<div class="cpn"><div class="xb__k">When the bell rings</div><button type="button" class="w-btn w-btn--p w-btn--b">Post what I made</button><button type="button" class="w-btn w-btn--b">Share to the network</button><a class="w-link" href="#">Keep it in my Studio</a></div>
+</div>
+<span class="t__n">W1c</span>
+</div>
+</div>
+
+<div>
+<div class="x3-state">Look 2 · running</div>
+<div class="wb pal-green">
+<div class="hd hd-tab"><b>Making</b><a href="#">How it works</a></div>
+<div class="wb__b">
+<div class="flip" role="img" aria-label="3 minutes, 12 seconds left"><span class="flip__d">0</span><span class="flip__d">3</span><span class="flip__c">:</span><span class="flip__d">1</span><span class="flip__d">2</span></div>
+<div><div class="mins" aria-hidden="true"><i class="on"></i><i class="now"></i><i></i><i></i><i></i></div><div class="mins__l"><span>Minute 2 of 5</span><span>Running</span></div></div>
+<div><label class="lab" for="w1d-what">Working on</label><input id="w1d-what" type="text" value="[What I am making]"></div>
+<div class="w-row"><button type="button" class="w-btn w-btn--p"><svg class="ic" aria-hidden="true"><use href="#i-pause"></use></svg>Pause</button><button type="button" class="w-btn"><svg class="ic" aria-hidden="true"><use href="#i-reset"></use></svg>Reset</button></div>
+<div class="cpn"><div class="xb__k">When the bell rings</div><button type="button" class="w-btn w-btn--p w-btn--b">Post what I made</button><button type="button" class="w-btn w-btn--b">Share to the network</button><a class="w-link" href="#">Keep it in my Studio</a></div>
+</div>
+<span class="t__n">W1d</span>
+</div>
+</div>
+
+</div>
+<p class="x3-note"><b>Hand-off.</b> The timer is new (no countdown for people exists in Studio; <code>packages/commerce/src/components/CountdownTimer.tsx</code> is the shop's). "Post what I made" opens the Studio Post kind with the line as its text (<code>packages/studio/src/post/PostKind.tsx</code>, "Post to" at line 360); "Share to the network" uses the same Post to row. Readings shown (5:00, 3:12) are sample states.</p>
+</div>
+
+<div>
+<div class="x3-cap"><span class="x3-tag">W2</span>Record <i>look 1: green, in-page recorder (idle, recording) · look 2: ink, hand-off to the phone by code (waiting, phone recording)</i></div>
+<div class="x3-grid4">
+
+<div>
+<div class="x3-state">Look 1 · idle</div>
+<div class="wb pal-green">
+<div class="hd hd-boxed"><b>Record</b><a href="#">My recordings</a></div>
+<div class="wb__b">
+<div class="seg2"><button type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-mic"></use></svg>Audio</button><button type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-cam"></use></svg>Video</button></div>
+<div class="vid"><svg class="ic" aria-hidden="true"><use href="#i-cam"></use></svg>Camera ready</div>
+<div class="rctl"><button type="button" class="rbtn" aria-label="Start recording"><i></i></button><div><div class="time">00:00<small>Elapsed</small></div><div class="lv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="dev"><span>[Microphone name]</span><span>Change</span></div>
+<fieldset><legend>When you stop</legend>
+<label class="w-opt"><input type="radio" name="w2a-end" checked>Save to my Studio</label>
+<label class="w-opt"><input type="radio" name="w2a-end">Send to the network</label>
+</fieldset>
+<a class="w-link" href="#">Record on my phone instead</a>
+</div>
+<span class="t__n">W2a</span>
+</div>
+</div>
+
+<div>
+<div class="x3-state">Look 1 · recording</div>
+<div class="wb pal-green">
+<div class="hd hd-boxed"><b>Record</b><a href="#">My recordings</a></div>
+<div class="wb__b">
+<div class="seg2"><button type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-mic"></use></svg>Audio</button><button type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-cam"></use></svg>Video</button></div>
+<div class="vid"><span class="vid__rec"><i></i>REC</span><svg class="ic" aria-hidden="true"><use href="#i-cam"></use></svg>[Your camera]</div>
+<div class="rctl"><button type="button" class="rbtn rbtn--stop" aria-label="Stop recording"><i></i></button><div><div class="time">00:42<small>Elapsed</small></div><div class="lv" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="hot"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="dev"><span>[Microphone name]</span><span>Change</span></div>
+<fieldset><legend>When you stop</legend>
+<label class="w-opt"><input type="radio" name="w2b-end" checked>Save to my Studio</label>
+<label class="w-opt"><input type="radio" name="w2b-end">Send to the network</label>
+</fieldset>
+<a class="w-link" href="#">Record on my phone instead</a>
+</div>
+<span class="t__n">W2b</span>
+</div>
+</div>
+
+<div>
+<div class="x3-state">Look 2 · waiting for the phone</div>
+<div class="wb pal-ink">
+<div class="hd hd-in"><b>Record on your phone</b></div>
+<div class="wb__b">
+<ol class="steps"><li>Open <b>[host]/c/[CODE]</b> on your phone.</li><li>Press record, then stop.</li><li>The recording appears in your Studio.</li></ol>
+<div class="code">[CODE]</div>
+<div class="stat"><i></i>Waiting for the phone</div>
+<div class="xb__m">The code works for 30 minutes and takes one recording.</div>
+<div class="w-row"><button type="button" class="w-btn w-btn--p">New code</button><button type="button" class="w-btn">Cancel</button></div>
+</div>
+<span class="t__n">W2c</span>
+</div>
+</div>
+
+<div>
+<div class="x3-state">Look 2 · phone recording</div>
+<div class="wb pal-ink">
+<div class="hd hd-in"><b>Record on your phone</b></div>
+<div class="wb__b">
+<div class="stat"><i class="live"></i>Phone is recording</div>
+<div><div class="time">00:42<small>Elapsed on the phone</small></div><div class="lv" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="hot"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="xb__m">Stop on the phone. The file lands in your Studio when it ends.</div>
+<fieldset><legend>When it arrives</legend>
+<label class="w-opt"><input type="radio" name="w2d-end" checked>Save to my Studio</label>
+<label class="w-opt"><input type="radio" name="w2d-end">Send to the network</label>
+</fieldset>
+<div class="w-row"><button type="button" class="w-btn">New code</button><button type="button" class="w-btn">Cancel</button></div>
+</div>
+<span class="t__n">W2d</span>
+</div>
+</div>
+
+</div>
+<p class="x3-note"><b>Hand-off.</b> Look 1 is the Studio <code>Capture</code> component (this computer's camera and microphone, device picker, Phone option; <code>packages/studio/src/capture/Capture.tsx</code>) writing to <code>users/&lt;folder&gt;/Private/Video/Recordings</code>; "Save to my Studio" ends in the Recordings kind. Look 2 is <code>PhoneHandoff</code> (shows the address, polls) and the public phone page <code>/c/&lt;code&gt;</code> (<code>apps/arts-collective/src/app/c/[code]/page.tsx</code>, <code>PhoneCapture.tsx</code>); code lifetime and one-recording rule are from <code>docs/reference/nextcloud.md:684-700</code>. "Send to the network" would open the Post kind with the file; that link is new. Readings shown (00:42, meter level) are sample states.</p>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1400}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

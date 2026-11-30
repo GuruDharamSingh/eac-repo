@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Network page, round 2: a module opens as a surface</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+@font-face{font-family:"Brothers";src:url("../07-fonts/BrothersTypeface-Regular.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Venture";src:url("../07-fonts/Venture-nRqOR.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Basteleur";src:url("../07-fonts/Basteleur-Moonlight.woff2") format("woff2");font-weight:400}
+body{margin:0}
+a{color:#e0ba52;text-decoration:none}a:hover{color:#f0dda8;text-decoration:underline}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a39d92}
+.ghost{background:#171c24;border:1px solid #2b323d;border-radius:3px}
+.stripe{background:repeating-linear-gradient(135deg,#1a2029 0 7px,#212833 7px 8px);border:1px solid #2b323d}
+.fact{display:flex;gap:14px;padding:8px 0;border-bottom:1px dotted #3a4352;font-size:14px}
+.fact .mono{flex:0 0 70px;padding-top:2px}
+.btn{font-family:"Venture",Georgia,serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;border-radius:3px;text-decoration:none;cursor:pointer}
+</style>
+</helmet>
+<div style="width:1280px;height:860px;position:relative;overflow:hidden;background:#0a0c10;font-family:'Basteleur',Georgia,serif;color:#d8d1c4">
+
+  <div aria-hidden="true" style="position:absolute;inset:0;padding:0 20px">
+    <div style="height:46px;background:#11151b;margin:30px -20px 0"></div>
+    <div style="background:#11151b;margin:0 -20px;height:250px;display:flex;align-items:center;justify-content:center;font-family:'Brothers',Georgia,serif;font-size:60px;letter-spacing:.05em;background-image:linear-gradient(160deg,#f0dda8 0%,#e0ba52 45%,#d45a1f 100%);-webkit-background-clip:text;background-clip:text;color:transparent">ELKDONIS ARTS</div>
+    <div style="display:flex;gap:14px;margin-top:20px;padding:0 20px">
+      <div style="flex:2;display:flex;flex-direction:column;gap:14px"><div class="ghost" style="height:240px"></div><div class="ghost" style="height:160px"></div></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:14px"><div class="ghost" style="height:150px"></div><div class="ghost" style="height:250px"></div></div>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(5,7,10,.74)"></div>
+
+  <div aria-hidden="true" style="position:absolute;left:50%;top:40px;width:560px;margin-left:-280px;height:120px;background:#1d2430;border:1px solid #3a4352;border-radius:4px;border-top:2px solid #e08152;opacity:.85;padding:14px 18px;box-sizing:border-box;transform:scale(.94)">
+    <div class="mono" style="color:#e08152">Events by city</div>
+    <div style="font-family:'Venture',Georgia,serif;font-size:20px;color:#ece6da;margin-top:6px">[City] · 2 coming up</div>
+  </div>
+
+  <section role="dialog" aria-label="Ritual Theatre Lab" style="position:absolute;left:50%;top:84px;width:620px;margin-left:-310px;background:#1d2430;border:1px solid #4a5566;border-radius:4px;box-shadow:0 30px 60px -24px rgba(0,0,0,.85);display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid #2b323d" class="mono">
+      <a href="#" class="mono" style="color:#c7c0b3">Network</a><span>›</span><a href="#" class="mono" style="color:#c7c0b3">Events by city</a><span>›</span><span style="color:#ece6da">Ritual Theatre Lab</span>
+      <button type="button" aria-label="Close" style="margin-left:auto;width:32px;height:32px;border:1px solid #3a4352;border-radius:3px;background:transparent;color:#ece6da;font-size:16px;line-height:1;cursor:pointer">×</button>
+    </div>
+    <div style="display:flex;gap:14px;align-items:flex-start;padding:18px 18px 12px">
+      <span style="width:44px;height:44px;flex:0 0 44px;border:1px solid #e08152;border-radius:3px;display:inline-flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e08152" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+      <div style="flex:1">
+        <div class="mono" style="color:#e08152">Event · Para Theater</div>
+        <h2 style="margin:4px 0 4px;font-family:'Venture',Georgia,serif;font-weight:400;font-size:32px;line-height:1.05;color:#ece6da">Ritual Theatre Lab</h2>
+        <div style="font-size:14px;color:#c7c0b3">Mon 7 Dec · [time]</div>
+      </div>
+      <a href="#" class="btn" style="border:1px solid #3a4352;color:#ece6da;padding:9px 12px;font-size:11px">Share</a>
+    </div>
+    <div style="padding:0 18px 16px">
+      <div class="stripe" style="height:170px;border-radius:3px"></div>
+      <p class="ph" style="margin:14px 0 8px;font-style:italic;color:#a39d92">[What the event is, from its page]</p>
+      <div class="fact"><span class="mono">When</span><span>Monday 7 December · [time]</span></div>
+      <div class="fact"><span class="mono">Where</span><span style="font-style:italic;color:#a39d92">[Venue or online]</span></div>
+      <div class="fact" style="border-bottom:0"><span class="mono">Host</span><a href="#">Para Theater</a></div>
+    </div>
+    <div style="background:#151a22;border-top:1px solid #2b323d;padding:14px 18px;display:flex;justify-content:flex-end;gap:10px;border-radius:0 0 4px 4px">
+      <a href="#" class="btn" style="border:1px solid #4a5566;color:#ece6da">Add to calendar</a>
+      <a href="#" class="btn" style="background:#d5a42e;color:#11151b">I’m coming</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

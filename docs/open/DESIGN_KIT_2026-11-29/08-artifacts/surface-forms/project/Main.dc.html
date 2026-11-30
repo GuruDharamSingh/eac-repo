@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meeting popup, edit state</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#111315}
+*{box-sizing:border-box}
+a{color:#C9AE79}a:hover{color:#E9E5DD}
+.sf{--bg:#24282A;--soft:#2C3134;--ground:#1B1E20;--fg:#E9E5DD;--muted:#A3A09A;--line:#373C3F;--input:#6B7478;--rule:#8E8B85;--kind:#C9AE79;--kind14:#3A372E;--on:#1B1E20;color:var(--fg);font-family:'Spectral',Georgia,serif}
+.panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg);border:1px solid var(--rule);border-radius:2px;overflow:hidden;box-shadow:0 28px 70px -24px rgba(0,0,0,.6)}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px 14px 18px;border-bottom:2px solid var(--kind)}
+.glyph{display:grid;place-items:center;width:38px;height:38px;border-radius:2px;background:var(--kind14);color:var(--kind);font-size:18px}
+.kick{display:flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.kick .sep{color:var(--muted)}
+.crumb{text-decoration:underline;text-decoration-color:rgba(233,229,221,.3);text-underline-offset:3px}
+.pick{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--kind);background:transparent;border:0;border-bottom:1px dashed var(--input);padding:0 2px 1px;-webkit-appearance:none;appearance:none}
+.tin{display:block;width:100%;margin-top:3px;background:transparent;border:0;border-bottom:1px dashed var(--input);color:var(--fg);font-family:'Fraunces',Georgia,serif;font-size:19.5px;font-weight:500;padding:1px 0 3px;letter-spacing:-.01em}
+.ctl{display:flex;gap:6px}
+.ib{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--fg);font-size:16px}
+.bd{display:grid;grid-template-columns:minmax(0,1fr) 272px;min-height:0;overflow:hidden}
+.main{padding:20px 22px 22px;min-width:0}
+.rail{padding:20px 20px 22px;border-left:1px solid var(--line);background:var(--soft);min-width:0}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:14px;row-gap:10px;margin:0;font-size:14px;align-items:start}
+.facts dt,.lab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding-top:9px;color:var(--fg)}
+.facts dd{margin:0;min-width:0;display:flex;flex-wrap:wrap;gap:6px}
+.in{width:100%;background:var(--ground);border:1px solid var(--line);border-bottom-color:var(--input);border-radius:2px;color:var(--fg);font:inherit;font-size:14px;padding:6px 8px;min-height:32px}
+.in::placeholder{color:var(--muted)}
+.in.half{width:auto;flex:1 1 90px;min-width:0}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{font:inherit;font-size:13px;padding:5px 9px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:2px}
+.seg button.on{background:var(--kind14);border-color:var(--kind);color:var(--fg)}
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:170px;border:1px dashed var(--input);border-radius:2px;background:var(--ground);color:var(--muted);font-size:14px}
+.rec{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);margin:12px 0 6px}
+.lede{display:block;width:100%;background:transparent;border:0;border-bottom:1px dashed var(--input);color:var(--fg);font-family:'Spectral',Georgia,serif;font-size:16.5px;padding:4px 0 6px}
+.lede::placeholder{color:var(--muted)}
+.ed{margin-top:14px;border:1px solid var(--line);border-bottom-color:var(--input);background:var(--ground);border-radius:2px}
+.tb{display:flex;align-items:center;gap:2px;padding:4px 6px;border-bottom:1px solid var(--line);font-size:13px}
+.tb button{font:inherit;background:transparent;border:0;color:var(--muted);padding:3px 7px}
+.tb .sp{flex:1}
+.mode{display:flex;border:1px solid var(--line);border-radius:2px}
+.mode button{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;color:var(--muted)}
+.mode button.on{background:var(--kind14);color:var(--fg)}
+.prose{padding:12px 14px;min-height:120px;font-size:16px;line-height:1.6;color:var(--fg)}
+.more{margin-top:18px;border-top:1px solid var(--rule)}
+.mrow{display:flex;align-items:baseline;gap:10px;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--fg);text-align:left;font:inherit}
+.mrow b{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.mrow span{color:var(--muted);font-size:13px}
+.mrow i{margin-left:auto;font-style:normal;color:var(--kind)}
+.ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid var(--rule);background:var(--soft)}
+.st{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.b{font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--fg)}
+.b.p{background:var(--kind);border-color:var(--kind);color:var(--on)}
+.b.q{border-color:transparent;color:var(--muted);background:transparent}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--fg);background:transparent;border:0;padding:6px 0;font-family:inherit}
+.knob{position:relative;width:28px;height:16px;border-radius:8px;background:var(--kind)}
+.knob::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--on)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hub{position:absolute;inset:0;padding:40px 60px;color:#3d4144;font-family:'Fraunces',Georgia,serif;font-size:44px}
+</style>
+</helmet>
+<div style="position: relative; width: 1020px; height: 800px; background: #111315; overflow: hidden">
+<div class="hub" aria-hidden="true">Hub</div>
+<section class="sf panel" data-kind="meeting" aria-label="Edit meeting" style="position: absolute; left: 40px; top: 36px; width: 940px; height: 728px">
+<header class="head">
+<div class="glyph" aria-hidden="true">◎</div>
+<div style="min-width: 0">
+<div class="kick"><span class="crumb">‹ November 2026</span><span class="sep">·</span><span>Meeting</span><span class="sep">·</span><label class="vh" for="m-sec">Section</label><select id="m-sec" class="pick"><option>Lab work ▾</option></select></div>
+<label class="vh" for="m-title">Title</label>
+<input id="m-title" class="tin" value="Qi Gong and Alchemical Yogas">
+</div>
+<div class="ctl"><button class="ib" aria-label="Back">←</button><button class="ib" aria-label="Close">×</button></div>
+</header>
+<div class="bd">
+<div class="main">
+<div class="cover">
+<span>Cover — drop a picture here</span>
+<div style="display: flex; gap: 8px"><button class="b">Choose from files</button><button class="b q">Frame it</button></div>
+</div>
+<p class="rec">Jason Ford aka sunjye · draft</p>
+<label class="vh" for="m-why">Why</label>
+<input id="m-why" class="lede" placeholder="Why come? One line for listings and captions">
+<div class="ed">
+<div class="tb"><button aria-label="Bold"><b>B</b></button><button aria-label="Italic"><i>I</i></button><button>• List</button><button>Link</button><span class="sp"></span><div class="mode"><button class="on">Text</button><button>Blocks</button></div></div>
+<div class="prose" role="textbox" aria-label="What" aria-multiline="true">We meet daily at 11am est to practise alchemical yogas. All are welcome.</div>
+</div>
+</div>
+<aside class="rail" aria-label="Facts">
+<dl class="facts">
+<dt><label for="m-date">Next</label></dt>
+<dd><input id="m-date" class="in half" value="Sun, Nov 15"><input class="in half" aria-label="Start time" value="11:00 AM" style="flex: 0 1 88px"></dd>
+<dt>Runs</dt>
+<dd><div class="seg"><button class="on">15m</button><button>30m</button><button>1h</button><button>1½h</button><button>Other</button></div></dd>
+<dt><label for="m-rep">Repeats</label></dt>
+<dd><select id="m-rep" class="in"><option>Daily</option></select></dd>
+<dt>Where</dt>
+<dd><div class="seg"><button>Place</button><button>Link</button><button class="on">Talk room</button></div><input class="in" aria-label="Where detail" value="A Talk room opens with the meeting" readonly=""></dd>
+<dt><label for="m-host">Hosts</label></dt>
+<dd><select id="m-host" class="in"><option>Jason Ford aka sunjye</option></select></dd>
+<dt><label for="m-cap">Places</label></dt>
+<dd><input id="m-cap" class="in half" placeholder="No cap"><button class="sw"><span class="knob" aria-hidden="true"></span>RSVPs</button></dd>
+</dl>
+<div class="more">
+<button class="mrow"><b>Shown to</b><span>Public</span><i>+</i></button>
+<button class="mrow"><b>Emails</b><span>A reminder a day before</span><i>+</i></button>
+<button class="mrow"><b>Materials</b><span>None yet</span><i>+</i></button>
+<button class="mrow"><b>Network</b><span>Not shared</span><i>+</i></button>
+</div>
+</aside>
+</div>
+<footer class="ft">
+<span class="st">Draft · saved 1:52 AM</span>
+<div class="bt"><button class="b q">Cancel</button><button class="b">Save draft</button><button class="b p">Publish</button></div>
+</footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1020,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

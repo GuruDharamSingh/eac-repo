@@ -1,0 +1,13 @@
+import { TEMPLATES } from "/app/packages/cms-ui/src/offer-surface/templates/types";
+import { meta as event } from "/app/packages/cms-ui/src/offer-surface/templates/event.meta";
+import { meta as announcement } from "/app/packages/cms-ui/src/offer-surface/templates/announcement.meta";
+import { meta as note } from "/app/packages/cms-ui/src/offer-surface/templates/note.meta";
+import { meta as service } from "/app/packages/cms-ui/src/offer-surface/templates/service.meta";
+import { meta as artwork } from "/app/packages/cms-ui/src/offer-surface/templates/artwork.meta";
+import { meta as series } from "/app/packages/cms-ui/src/offer-surface/templates/series.meta";
+import { meta as essay } from "/app/packages/cms-ui/src/offer-surface/templates/essay.meta";
+import { meta as feature } from "/app/packages/cms-ui/src/offer-surface/templates/feature.meta";
+import { meta as documentMeta } from "/app/packages/cms-ui/src/offer-surface/templates/document.meta";
+import { meta as gazette } from "/app/packages/cms-ui/src/offer-surface/templates/gazette.meta";
+import { meta as profile } from "/app/packages/cms-ui/src/offer-surface/templates/profile.meta";
+export const out = { TEMPLATES, metas: [event, announcement, note, service, artwork, series, essay, feature, documentMeta, gazette, profile] };

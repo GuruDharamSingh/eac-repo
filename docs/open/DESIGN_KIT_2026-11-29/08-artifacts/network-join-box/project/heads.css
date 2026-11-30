@@ -1,0 +1,52 @@
+/* Box heads, round 4: varied treatments after the classifieds header catalogue (NOTES-DESIGN-2, items 1-10).
+   Palette variables come from the box (.pal-ink, .pal-green, .pal-navy). The reversed full-width strip stays as .xb__h (explore.css), once per artboard at most. */
+.hd{font-family:Arial,Helvetica,sans-serif;color:var(--ink);display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.hd b{font-weight:700}
+.hd>a,.hd>span{font:700 10px Arial,Helvetica,sans-serif;letter-spacing:.04em;color:var(--ink2)}
+.hd>a{text-decoration:underline;text-underline-offset:2px}
+/* 1 rule: small caps on a hairline */
+.hd-rule{padding:7px 10px 4px;border-bottom:1px solid var(--ink)}
+.hd-rule b{font:700 11px 'EB Garamond',Georgia,serif;font-variant:small-caps;text-transform:lowercase;letter-spacing:.2em;font-size:15px}
+/* 2 dbl: heavy caps over a double rule */
+.hd-dbl{padding:7px 10px 5px;border-bottom:4px double var(--ink)}
+.hd-dbl b{font:700 12px Arial,Helvetica,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+/* 3 kick: red kicker caps over a short heavy rule, then a hairline */
+.hd-kick{padding:8px 10px 5px;border-bottom:1px solid var(--rule);position:relative}
+.hd-kick b{font:700 10px Arial,Helvetica,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--hi)}
+.hd-kick::after{content:"";position:absolute;left:10px;bottom:-1px;width:34px;height:3px;background:var(--hi)}
+/* 4 num: classification number beside the label */
+.hd-num{padding:6px 10px 5px;border-bottom:1px solid var(--ink);justify-content:flex-start;gap:9px}
+.hd-num em{font:italic 700 20px/1 'EB Garamond',Georgia,serif;color:var(--hi);font-style:normal}
+.hd-num b{font:700 11px Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.hd-num>a,.hd-num>span{margin-left:auto}
+/* 5 tab: outlined tab sitting on the rule (not reversed) */
+.hd-tab{align-items:flex-end;padding:8px 10px 0;border-bottom:1px solid var(--ink)}
+.hd-tab b{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);border-bottom:0;background:var(--panel);padding:4px 10px 3px;margin-bottom:-1px}
+.hd-tab>a,.hd-tab>span{margin-bottom:4px}
+/* 6 stamp: small boxed label in the top corner, no strip */
+.hd-stamp{padding:8px 10px 0;align-items:center}
+.hd-stamp b{order:2;font:700 10px Arial,Helvetica,sans-serif;letter-spacing:.18em;text-transform:uppercase;border:2px solid var(--hi);color:var(--hi);padding:3px 8px 2px}
+.hd-stamp>a,.hd-stamp>span{order:1}
+/* 7 ital: italic serif title with a short rule */
+.hd-ital2{padding:8px 10px 0;flex-wrap:wrap;position:relative;padding-bottom:7px}
+.hd-ital2 b{font:italic 700 19px/1.1 'EB Garamond',Georgia,serif}
+.hd-ital2::after{content:"";position:absolute;left:10px;bottom:0;width:40px;border-top:3px solid var(--ink)}
+/* 8 boxed: title in a small bordered box inside the content */
+.hd-boxed{padding:9px 10px 0;justify-content:space-between;align-items:center}
+.hd-boxed b{font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid var(--ink);padding:3px 8px 2px}
+/* 9 side: vertical label down the left edge */
+.hd-sidebox{display:grid;grid-template-columns:28px minmax(0,1fr)}
+.hd-sidebox>.hd-side{grid-column:1;grid-row:1/span 40}
+.hd-sidebox>*:not(.hd-side){grid-column:2}
+.hd-side{writing-mode:vertical-rl;transform:rotate(180deg);flex-direction:row-reverse;justify-content:space-between;align-items:center;padding:8px 0;border-right:1px solid var(--ink);background:var(--tint)}
+.hd-side b{font:700 10px Arial,Helvetica,sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.hd-side>a,.hd-side>span{white-space:nowrap}
+/* 10 folio: the head as a line at the foot of the box */
+.hd-foliobox{display:flex;flex-direction:column}
+.hd-folio{order:99;padding:5px 10px 6px;border-top:1px solid var(--ink);align-items:center}
+.hd-folio b{font:italic 700 13px 'EB Garamond',Georgia,serif;letter-spacing:.02em}
+/* 11 in: kicker set in the content, no strip, no rule */
+.hd-in{padding:9px 10px 0;align-items:baseline}
+.hd-in b{font:700 9.5px Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--hi)}
+.hd-in>a,.hd-in>span{font-size:10px}
+.t>.hd-in{padding:0 0 6px}

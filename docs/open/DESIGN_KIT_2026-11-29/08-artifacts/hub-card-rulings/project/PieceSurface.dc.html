@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A piece pushed on the stack</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1c1c21}
+a{color:#2d55c8}a:hover{color:#1f3f99}
+</style>
+</helmet>
+<div style="width: 760px; height: 860px; box-sizing: border-box; background: rgba(28,28,33,0.46); position: relative; font-family: Inter, system-ui, sans-serif; color: #1c1c21; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; left: 24px; top: 24px; right: -200px; bottom: 60px; background: #ffffff; border: 1px solid #c9c6bd; border-radius: 6px; opacity: 0.55">
+    <div style="height: 70px; border-bottom: 2px solid #2d55c8"></div>
+  </div>
+
+  <section aria-label="Alien Goddess Moonstone Necklace" style="position: absolute; left: 60px; top: 56px; width: 640px; bottom: 28px; background: #ffffff; border: 1px solid #c9c6bd; border-radius: 6px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; box-shadow: 0 18px 50px rgba(20,18,16,0.25)">
+    <header style="display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 14px 18px 12px; border-bottom: 2px solid {{kind}}">
+      <span aria-hidden="true" style="width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(138,109,31,0.35); background: rgba(138,109,31,0.10); color: {{kind}}; border-radius: 4px; font-size: 17px">▣</span>
+      <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <a href="LibraryPopup.dc.html" style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6d1f; text-decoration: none">‹ Library · Dana McCool</a>
+        <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.2">Alien Goddess Moonstone Necklace</h2>
+      </div>
+      <button aria-label="Close" style="width: 36px; height: 36px; border: 1px solid #e2e0da; background: #ffffff; border-radius: 4px; color: #55555f; font-size: 16px; cursor: pointer">✕</button>
+    </header>
+
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 210px; min-height: 0">
+      <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+        <span aria-hidden="true" style="height: 300px; border-radius: 4px; background: #1d1f24; display: grid; place-items: center; color: #85858c; font-size: 12px">[artwork image]</span>
+        <div style="display: flex; gap: 6px">
+          <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 3px; background: #1d1f24; outline: 2px solid #2d55c8; outline-offset: 1px"></span>
+          <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 3px; background: #23252b"></span>
+          <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 3px; background: #2a2c33"></span>
+        </div>
+        <section style="display: flex; flex-direction: column; gap: 8px">
+          <h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #55555f">Where it has gone</h3>
+          <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-left: 2px solid #e2e0da">
+            <li style="display: flex; gap: 10px; align-items: baseline; padding: 4px 0 8px 12px; font-size: 13px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #55555f; width: 48px">Sep 8</span><span>Listed on the market</span></li>
+            <li style="display: flex; gap: 10px; align-items: baseline; padding: 4px 0 8px 12px; font-size: 13px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #55555f; width: 48px">[date]</span><span>Entered in an auction series</span></li>
+            <li style="display: flex; gap: 10px; align-items: baseline; padding: 4px 0 8px 12px; font-size: 13px; color: #55555f"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; width: 48px">Next</span><span>A post on Instagram (suggested)</span></li>
+          </ol>
+        </section>
+      </div>
+      <aside aria-label="Facts" style="background: #faf9f6; border-left: 1px solid #e2e0da; padding: 16px 16px; display: flex; flex-direction: column; gap: 14px">
+        <dl style="margin: 0; display: grid; gap: 10px">
+          <div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #55555f">Store</dt><dd style="margin: 2px 0 0; font-size: 13.5px">Dana McCool</dd></div>
+          <div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #55555f">Sale</dt><dd style="margin: 2px 0 0"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; border: 1px solid #b9c7ee; color: #2d55c8; border-radius: 999px; padding: 2px 8px">In auction</span></dd></div>
+          <div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #55555f">Price</dt><dd style="margin: 2px 0 0; font-size: 13.5px">[price]</dd></div>
+          <div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #55555f">Status</dt><dd style="margin: 2px 0 0; font-size: 13.5px">Published</dd></div>
+          <div><dt style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #55555f">Views</dt><dd style="margin: 2px 0 0; font-size: 13.5px">[views]</dd></div>
+        </dl>
+        <a href="#" style="font-size: 13px">Write about it</a>
+        <a href="#" style="font-size: 13px">Use in a post</a>
+      </aside>
+    </div>
+
+    <footer style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 18px; border-top: 1px solid #c9c6bd; background: #faf9f6">
+      <button style="height: 38px; padding: 0 12px; border: 1px solid #e2c3bf; background: #ffffff; border-radius: 4px; font: 500 13px Inter, sans-serif; color: #ae3a31; cursor: pointer">Hide from the site</button>
+      <div style="display: flex; gap: 8px">
+        <button style="height: 38px; padding: 0 14px; border: 1px solid #c9c6bd; background: #ffffff; border-radius: 4px; font: 500 13px Inter, sans-serif; color: #1c1c21; cursor: pointer">Edit</button>
+        <button style="height: 38px; padding: 0 16px; border: 0; background: #2d55c8; border-radius: 4px; font: 500 13px Inter, sans-serif; color: #ffffff; cursor: pointer">Open on the site</button>
+      </div>
+    </footer>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"color","default":"#8a6d1f","options":["#8a6d1f","#2d55c8","#a35a00"]},"$preview":{"width":760,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { kind: this.props.kind ?? '#8a6d1f' };
+  }
+}
+</script>
+</body>
+</html>

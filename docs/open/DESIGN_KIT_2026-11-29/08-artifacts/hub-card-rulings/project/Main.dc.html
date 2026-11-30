@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hub band, surface faces</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1c1c21}
+a{color:#2d55c8}a:hover{color:#1f3f99}
+</style>
+</helmet>
+<div style="width: 1280px; height: 560px; box-sizing: border-box; background: #f4f3ef; padding: 40px 48px; display: flex; flex-direction: column; gap: 24px; font-family: Inter, system-ui, sans-serif; color: #1c1c21">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a6d1f">Collect Art · Hub</p>
+      <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.1">Publishing and people</h1>
+    </div>
+    <p style="margin: 0; font-size: 13px; color: #55555f; max-width: 420px">Each face opens the same frame as every other hub card on the network. The popups stack in one dialog.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+
+    <article style="position: relative; min-height: 380px; background: #ffffff; border: 1px solid #c9c6bd; border-radius: 6px; padding: 56px 20px 18px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box">
+      <div style="position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, {{libraryKind}}, rgba(45,85,200,0) 66%); border-radius: 6px 6px 0 0"></div>
+      
+      
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        
+        <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 24px">Library</h2>
+      </div>
+      <label style="display: flex; align-items: center; gap: 8px; border: 1px solid #e2e0da; background: #faf9f6; border-radius: 4px; padding: 0 10px; height: 36px; font-size: 13px; color: #55555f">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input type="search" placeholder="Search the library" style="border: 0; background: transparent; font: inherit; color: #1c1c21; flex: 1; outline: none; min-width: 0">
+      </label>
+      
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #e2e0da">
+        <li style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e2e0da"><span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 3px; background: #e9e2d2; flex: none"></span><span style="flex: 1; min-width: 0; font-size: 13px">Alien Goddess Moonstone Necklace</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #55555f">Artwork</span></li>
+        <li style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e2e0da"><span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 3px; background: #dfe4ee; flex: none"></span><span style="flex: 1; min-width: 0; font-size: 13px">Breaking Through</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #55555f">Artwork</span></li>
+        <li style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e2e0da"><span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 3px; background: #ece9e1; flex: none"></span><span style="flex: 1; min-width: 0; font-size: 13px">Welcome to our circle of seers.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #55555f">Writing</span></li>
+      </ul>
+    </article>
+
+    <article style="position: relative; min-height: 380px; background: #ffffff; border: 1px solid #c9c6bd; border-radius: 6px; padding: 56px 20px 18px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box">
+      <div style="position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, {{artworkKind}}, rgba(138,109,31,0) 66%); border-radius: 6px 6px 0 0"></div>
+      
+      <button aria-label="Open Artworks" style="position: absolute; top: 16px; right: 16px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #c9c6bd; background: #ffffff; color: #55555f; font-size: 16px; line-height: 1; cursor: pointer">+</button>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        
+        <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 24px">Artworks</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <span aria-hidden="true" style="aspect-ratio: 1; border-radius: 3px; background: #1d1f24"></span>
+        <span aria-hidden="true" style="aspect-ratio: 1; border-radius: 3px; background: #e9e2d2"></span>
+        <span aria-hidden="true" style="aspect-ratio: 1; border-radius: 3px; background: #dfe4ee"></span>
+        <span aria-hidden="true" style="aspect-ratio: 1; border-radius: 3px; background: #2a2622"></span>
+      </div>
+      <p style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1">14 <span style="font-family: Inter, sans-serif; font-size: 13px; font-weight: 400; color: #55555f">pieces across the stores</span></p>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 11px">
+        <span style="border: 1px solid #b9c7ee; color: #2d55c8; border-radius: 999px; padding: 2px 8px">For sale</span>
+        <span style="border: 1px solid #b9c7ee; color: #2d55c8; border-radius: 999px; padding: 2px 8px">In auction</span>
+        <span style="border: 1px solid #e2e0da; color: #55555f; border-radius: 999px; padding: 2px 8px">Hidden</span>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #55555f">Dana McCool · Katie the Potter · Guru Dharam Singh · Eric Brummel</p>
+    </article>
+
+    <article style="position: relative; min-height: 380px; background: #ffffff; border: 1px solid #c9c6bd; border-radius: 6px; padding: 56px 20px 18px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box">
+      <div style="position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, {{channelKind}}, rgba(46,125,79,0) 66%); border-radius: 6px 6px 0 0"></div>
+      
+      <button aria-label="Open Channel" style="position: absolute; top: 16px; right: 16px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #c9c6bd; background: #ffffff; color: #55555f; font-size: 16px; line-height: 1; cursor: pointer">+</button>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        
+        <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 24px">Channel</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr repeat(5, 22px); gap: 6px 8px; align-items: center; font-size: 12.5px">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #55555f">Piece</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #55555f">Site</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #55555f">IG</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #55555f">FB</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #55555f">Vid</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #55555f">Ltr</span>
+        <span>Breaking Through</span><i style="width: 10px; height: 10px; border-radius: 50%; background: #2e7d4f"></i><i style="width: 10px; height: 10px; border-radius: 50%; background: #2e7d4f"></i><i style="width: 10px; height: 10px; border-radius: 50%; border: 1.5px dashed #85858c"></i><i style="width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #c9c6bd"></i><i style="width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #c9c6bd"></i>
+        <span>Alien Goddess Necklace</span><i style="width: 10px; height: 10px; border-radius: 50%; background: #2e7d4f"></i><i style="width: 10px; height: 10px; border-radius: 50%; border: 1.5px dashed #85858c"></i><i style="width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #c9c6bd"></i><i style="width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #c9c6bd"></i><i style="width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #c9c6bd"></i>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #55555f">Next: a post for Breaking Through on Facebook.</p>
+    </article>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"libraryKind":{"editor":"color","default":"#2d55c8","options":["#2d55c8","#5b45a8","#3c7fa6"]},"artworkKind":{"editor":"color","default":"#8a6d1f","options":["#8a6d1f","#a35a00","#2d55c8"]},"channelKind":{"editor":"color","default":"#2e7d4f","options":["#2e7d4f","#3c7fa6","#5b45a8"]},"$preview":{"width":1280,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      libraryKind: this.props.libraryKind ?? '#2d55c8',
+      artworkKind: this.props.artworkKind ?? '#8a6d1f',
+      channelKind: this.props.channelKind ?? '#2e7d4f'
+    };
+  }
+}
+</script>
+</body>
+</html>

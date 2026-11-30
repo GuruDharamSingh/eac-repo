@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Surface cards on the network</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="explore2.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="x2" style="width:1400px;height:1250px">
+<div class="x2-sheet">
+<div class="xp-h2">Surface card faces in a column, and the surface they open</div>
+<div class="x2-row" style="grid-template-columns:780px 1fr">
+
+<div>
+<div class="x2-cap"><span class="x2-tag">S1</span>Faces in a three-column strip <i>face = kind-coloured top edge, kicker, title, blurb, one hit target</i></div>
+<div class="col3">
+<div>
+<div class="seg"><span>Writing</span><span>3</span></div>
+<div class="face kd"><button class="face__hit" type="button" aria-label="Open [post title]"></button><div class="face__k"><span>Writing · Elastrocal</span><span class="face__cue" aria-hidden="true">+</span></div><div class="face__t">[Post title]</div><div class="face__b">[Blurb of one or two lines from the post.]</div></div>
+<div class="face kd"><button class="face__hit" type="button" aria-label="Open [post title]"></button><div class="face__k"><span>Writing · 4th Way Book Readers</span><span class="face__cue" aria-hidden="true">+</span></div><div class="face__t">[Post title]</div><div class="face__b">[Blurb.]</div></div>
+<div class="face kd"><button class="face__hit" type="button" aria-label="Open [post title]"></button><div class="face__k"><span>Writing · AstroMonarch</span><span class="face__cue" aria-hidden="true">+</span></div><div class="face__t">[Post title]</div></div>
+</div>
+<div>
+<div class="seg"><span>Meetings</span><span>[n]</span></div>
+<div class="face kd kd-meeting face--sel"><button class="face__hit" type="button" aria-label="Open [meeting title]"></button><div class="face__k"><span>Meeting · Bonpo</span><span class="face__live"><button class="btn2 btn2--p" type="button" style="min-height:44px">RSVP</button></span></div><div class="face__t">[Meeting title]</div><div class="face__b">[weekday] [date] · [time]</div></div>
+<div class="face kd kd-series"><button class="face__hit" type="button" aria-label="Open [series title]"></button><div class="face__k"><span>Series · IFAC</span><span class="face__cue" aria-hidden="true">+</span></div><div class="face__t">[Series title]</div><div class="face__b">[n] sessions · next [date]</div></div>
+<div class="face kd kd-meeting"><button class="face__hit" type="button" aria-label="Open [meeting title]"></button><div class="face__k"><span>Meeting · [org]</span><span class="face__cue" aria-hidden="true">+</span></div><div class="face__t">[Meeting title]</div><div class="face__b">[weekday] [date] · [time]</div></div>
+</div>
+<div>
+<div class="seg"><span>Board &amp; people</span><span>[n]</span></div>
+<div class="face kd kd-board"><button class="face__hit" type="button" aria-label="Open the bulletin board"></button><div class="face__k"><span>Board</span><span class="face__cue" aria-hidden="true">+</span></div><div class="face__t">Bulletin board</div><div class="face__b">[n] notices pinned; newest: [notice title].</div></div>
+<div class="face kd kd-user"><button class="face__hit" type="button" aria-label="Open Dana McCool"></button><div class="face__k"><span>Member</span><span class="face__cue" aria-hidden="true">+</span></div><div class="face__t">Dana McCool</div><div class="face__b">[One line about the work.]</div></div>
+<div class="face kd kd-user"><button class="face__hit" type="button" aria-label="Open Carla Woody"></button><div class="face__k"><span>Member</span><span class="face__cue" aria-hidden="true">+</span></div><div class="face__t">Carla Woody</div></div>
+</div>
+</div>
+<p class="x2-note" style="margin-top:8px">The outlined face (Meetings, first) is the one open on the right. It carries a live RSVP in the corner where the other faces show a "+"; the rest of the face is one button that opens the surface.</p>
+</div>
+
+<div>
+<div class="x2-cap"><span class="x2-tag">S2</span>Opened state, wide popup <i>meeting kind, over a dimmed page</i></div>
+<div class="scrim pal-ink kd kd-meeting">
+<div class="dlg">
+<div class="dlg__m"><div><div class="crumb">Meetings / [Meeting title]</div><div class="face__k" style="margin-top:6px"><span>Meeting · Bonpo</span></div><div class="face__t" style="font-size:26px">[Meeting title]</div></div><button class="dlg__x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+<div class="dlg__b">
+<div style="display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:start">
+<div class="dt"><b>[mon]</b><span>[dd]</span></div>
+<div><div class="xb__t" style="font-size:15px">[weekday] [date] · [time] to [time]</div><div class="xb__m" style="font-size:12px;color:#444">[place or link] · [n] places left</div></div>
+</div>
+<div class="ph" style="height:120px;background:#f1f1f1;color:#444">[map tile]</div>
+<div class="face__b">[Two or three lines of the meeting description, as the surface body.]</div>
+<div class="crumb">Coming: Andre Pace, Carla Woody, [n] others</div>
+</div>
+<div class="dlg__f"><button class="btn2" type="button">Add to calendar</button><button class="btn2 btn2--p" type="button">RSVP</button></div>
+</div>
+</div>
+<p class="x2-note" style="margin-top:8px">Masthead (crumb, kicker, title, close), body, foot with one primary action. A second layer (the RSVP form) stacks over this one, as in the offer surfaces.</p>
+</div>
+
+</div>
+
+<div class="x2-row" style="grid-template-columns:420px 1fr;gap:32px">
+<div>
+<div class="x2-cap"><span class="x2-tag">S3</span>Same surface on a phone <i>bottom sheet</i></div>
+<div class="kd kd-meeting" style="background:#d9d9d9;border:1px solid #888;padding:26px 40px 0;height:250px;display:flex;align-items:flex-end">
+<div class="sheet" style="width:100%"><div class="sheet__grab"></div><div class="face__k"><span>Meeting · Bonpo</span></div><div class="face__t">[Meeting title]</div><div class="face__b">[weekday] [date] · [time]</div><button class="btn2 btn2--p" type="button" style="justify-content:center">RSVP</button></div>
+</div>
+</div>
+<div>
+<div class="x2-cap"><span class="x2-tag">S4</span>Which face for which network content</div>
+<table class="map2">
+<thead><tr><th>Network content</th><th>Face kind</th><th>Face carries</th><th>Opens as</th></tr></thead>
+<tbody>
+<tr class="kd kd-user"><td><b>Users</b></td><td>member</td><td>name, one line, portrait on the lead</td><td>profile popup (standard)</td></tr>
+<tr class="kd"><td><b>Posts</b></td><td>post</td><td>kicker with org, title, blurb</td><td>reading popup (standard)</td></tr>
+<tr class="kd kd-meeting"><td><b>Meetings</b></td><td>meeting</td><td>date, time, live RSVP in the corner</td><td>offer popup (wide), RSVP stacks over it</td></tr>
+<tr class="kd kd-series"><td><b>Series</b></td><td>series</td><td>session count, next date</td><td>series popup (wide), session layers</td></tr>
+<tr class="kd kd-board"><td><b>Board</b></td><td>board</td><td>count, newest notice</td><td>board popup (wide)</td></tr>
+<tr class="kd"><td><b>Weather</b></td><td>none (plain box)</td><td>cities, temperatures</td><td>outside forecast link, no popup</td></tr>
+<tr class="kd"><td><b>News</b></td><td>post, or plain link</td><td>network items as faces; outside items as links</td><td>reading popup, or outside tab</td></tr>
+<tr class="kd"><td><b>Video</b></td><td>post (or gallery)</td><td>still, title, length</td><td>stage popup with the player</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1250}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

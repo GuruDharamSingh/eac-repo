@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Network page, take B: Portal boxes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap">
+<style>
+@font-face{font-family:"Brothers";src:url("../07-fonts/BrothersTypeface-Regular.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Venture";src:url("../07-fonts/Venture-nRqOR.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Basteleur";src:url("../07-fonts/Basteleur-Moonlight.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Basteleur";src:url("../07-fonts/Basteleur-Bold.woff2") format("woff2");font-weight:700}
+body{margin:0;background:#040b19}
+a{color:#d5a42e;text-decoration:none}a:hover{color:#f2e3c4;text-decoration:underline}
+.box{background:#0b0b0b;border:1px solid #303030;margin-bottom:14px}
+.bar{background:#102343;border-bottom:2px solid #c89500;display:flex;align-items:center;justify-content:space-between;padding:5px 6px 5px 10px}
+.bar h3{margin:0;font-family:"Venture",Georgia,serif;font-weight:400;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#f2e3c4}
+.bar div{display:flex;gap:3px}
+.bb{width:22px;height:20px;padding:0;border:1px solid #3d63a0;background:#0b1a33;color:#d6e6ff;font:12px/1 "VT323",monospace;cursor:pointer}
+.in{padding:10px 12px 12px;font-size:14px;line-height:1.45}
+.ph{color:#ababab;font-style:italic}
+.mono{font-family:"VT323",monospace;font-size:15px;letter-spacing:.04em;color:#ababab;text-transform:uppercase}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;font-family:"VT323",monospace;font-size:15px;text-align:center}
+.cal span{padding:2px 0;color:#ababab}
+.cal b{font-weight:400;padding:2px 0;background:#591312;color:#eeeeee}
+</style>
+</helmet>
+<div style="width:100%;min-height:1260px;background:#040b19;color:#eeeeee;font-family:'Basteleur',Georgia,serif;box-sizing:border-box;padding-bottom:30px">
+
+  <header style="background:#050505;border-bottom:3px solid #b42a2a">
+    <div style="max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between">
+      <div>
+        <a href="#" style="font-family:'Brothers','Venture',Georgia,serif;font-size:32px;letter-spacing:.1em;color:#eeeeee;white-space:nowrap">E<span style="letter-spacing:0;margin-right:.1em">lk</span>donis Arts Collective</a>
+        <div class="mono" style="font-size:14px;margin-top:2px">The network’s front page</div>
+      </div>
+      <form style="flex:1 1 280px;max-width:420px;display:flex;gap:0" onsubmit="return false">
+        <label for="q" style="position:absolute;left:-9999px">Search the network</label>
+        <input id="q" placeholder="Search the network" style="flex:1;min-width:0;font:15px 'Basteleur',Georgia,serif;padding:9px 10px;border:1px solid #3d63a0;background:#0b1a33;color:#eeeeee">
+        <button type="submit" style="font-family:'Venture',Georgia,serif;letter-spacing:.1em;font-size:13px;padding:0 14px;border:1px solid #c89500;background:#c89500;color:#050505;text-transform:uppercase">Go</button>
+      </form>
+      <nav style="display:flex;gap:18px;font-family:'Venture',Georgia,serif;font-size:14px;letter-spacing:.1em;text-transform:uppercase">
+        <a href="#" style="color:#eeeeee">Network</a><a href="#" style="color:#ababab">Join</a><a href="#" style="color:#ababab">Sign in</a>
+      </nav>
+    </div>
+  </header>
+  <div style="background:#0b1a33;border-bottom:1px solid #172f57">
+    <div style="max-width:1240px;margin:0 auto;padding:7px 20px;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:#d6e6ff">
+      <span>Welcome, guest. <a href="#">Sign in</a> to pick your own modules.</span>
+      <span style="margin-left:auto" class="mono">Sat 28 Nov 2026 · <span class="ph" style="text-transform:none">[City] [temp]</span></span>
+    </div>
+  </div>
+
+  <div style="max-width:1240px;margin:16px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start">
+
+    <div style="flex:1 1 220px;max-width:250px;min-width:0">
+      <section class="box"><div class="bar"><h3>Weather</h3><div><button type="button" class="bb" aria-label="Edit module">e</button><button type="button" class="bb" aria-label="Fold module">–</button></div></div>
+        <div class="in">
+          <div style="display:flex;gap:10px;align-items:center"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d6e6ff" stroke-width="1.2"><circle cx="9" cy="9" r="3.5"/><path d="M8 19h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.5 1.2A2.9 2.9 0 0 0 8 19z"/></svg><div><div style="font-family:'Venture',Georgia,serif;font-size:24px">[temp]</div><div class="ph" style="font-size:13px">[City]</div></div></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:10px;text-align:center" class="mono"><div>Sun<br><span class="ph" style="text-transform:none">[°]</span></div><div>Mon<br><span class="ph" style="text-transform:none">[°]</span></div><div>Tue<br><span class="ph" style="text-transform:none">[°]</span></div></div>
+          <a href="#" style="font-size:12px;display:inline-block;margin-top:8px">Change city</a>
+        </div></section>
+      <section class="box"><div class="bar"><h3>Question of the week</h3><div><button type="button" class="bb" aria-label="Edit module">e</button><button type="button" class="bb" aria-label="Fold module">–</button></div></div>
+        <form class="in" onsubmit="return false">
+          <p class="ph" style="margin:0 0 8px">[This week’s question]</p>
+          <label style="display:flex;gap:8px;align-items:center;padding:3px 0"><input type="radio" name="p"> <span class="ph">[Answer one]</span></label>
+          <label style="display:flex;gap:8px;align-items:center;padding:3px 0"><input type="radio" name="p"> <span class="ph">[Answer two]</span></label>
+          <label style="display:flex;gap:8px;align-items:center;padding:3px 0"><input type="radio" name="p"> <span class="ph">[Answer three]</span></label>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:8px"><button type="submit" style="font-family:'Venture',Georgia,serif;letter-spacing:.1em;font-size:12px;padding:7px 12px;border:1px solid #c89500;background:transparent;color:#d5a42e;text-transform:uppercase">Vote</button><a href="#" style="font-size:12px">See results</a></div>
+        </form></section>
+      <section class="box"><div class="bar"><h3>Associated places</h3><div><button type="button" class="bb" aria-label="Edit module">e</button><button type="button" class="bb" aria-label="Fold module">–</button></div></div>
+        <ul class="in" style="list-style:none;margin:0">
+          <li>› <a href="#">Elkdonis Tours &amp; Experiences</a></li>
+          <li>› <a href="#">ArtDirect</a></li>
+          <li>› <a href="#">The Market</a></li>
+          <li class="ph">› [Associated business]</li>
+        </ul></section>
+    </div>
+
+    <div style="flex:999 1 480px;min-width:0">
+      <section class="box" style="border-color:#7e5d00"><div class="bar" style="background:#591312;border-bottom-color:#c89500"><h3>Featured</h3><div><button type="button" class="bb" aria-label="Edit module">e</button></div></div>
+        <div class="in" style="display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;padding:18px 18px 20px">
+          <div style="flex:1 1 300px">
+            <h2 style="font-family:'Venture',Georgia,serif;font-weight:400;font-size:38px;margin:0 0 8px;line-height:1.05">Join as an artist</h2>
+            <div style="font-size:15px;color:#d6e6ff">A free site of your own at yourname.arts-collective.com, a listing in ArtDirect, and Stripe payouts for your work, workshops and bookings.</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px"><a href="#" style="background:#b42a2a;color:#eeeeee;font-family:'Venture',Georgia,serif;letter-spacing:.12em;text-transform:uppercase;font-size:14px;padding:12px 20px;text-decoration:none;border:1px solid #c03f3b">Join as an artist</a><a href="#" style="font-size:13px">Other plans</a></div>
+        </div></section>
+
+      <section class="box"><div class="bar"><h3>Top stories from the network</h3><div><button type="button" class="bb" aria-label="Edit module">e</button><button type="button" class="bb" aria-label="Fold module">–</button></div></div>
+        <div class="in" style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:12px"><div style="flex:0 0 96px;height:66px;background:#102343;border:1px solid #172f57;font-size:11px;color:#3d63a0;display:flex;align-items:center;justify-content:center">[picture]</div><div><a href="#" style="font-family:'Venture',Georgia,serif;font-size:19px">Parisian Food Tour: Rue Montorgueil</a><div class="mono">Tour · Elkdonis Tours &amp; Experiences</div></div></div>
+          <div style="display:flex;gap:12px"><div style="flex:0 0 96px;height:66px;background:#102343;border:1px solid #172f57;font-size:11px;color:#3d63a0;display:flex;align-items:center;justify-content:center">[picture]</div><div><a href="#" style="font-family:'Venture',Georgia,serif;font-size:19px">We are all stars</a><div class="mono">Post · Elastrocal</div></div></div>
+          <div style="font-size:14px;border-top:1px dotted #303030;padding-top:8px">› <a href="#">Taphiritsa</a> <span class="mono">4th Way Book Readers</span> &nbsp; › <a href="#">Natal chart reading</a> <span class="mono">Elastrocal</span></div>
+        </div></section>
+
+      <section class="box"><div class="bar"><h3>Headlines · news desk</h3><div><button type="button" class="bb" aria-label="Edit module">e</button><button type="button" class="bb" aria-label="Fold module">–</button></div></div>
+        <div class="in" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px">
+          <div><span class="mono" style="color:#d5a42e">[Region]</span><br><span class="ph">[Headline]</span></div>
+          <div><span class="mono" style="color:#d5a42e">[Region]</span><br><span class="ph">[Headline]</span></div>
+          <div><span class="mono" style="color:#d5a42e">[Region]</span><br><span class="ph">[Headline]</span></div>
+          <div><span class="mono" style="color:#d5a42e">[Region]</span><br><span class="ph">[Headline]</span></div>
+        </div></section>
+
+      <section class="box"><div class="bar"><h3>Video gallery</h3><div><button type="button" class="bb" aria-label="Edit module">e</button><button type="button" class="bb" aria-label="Fold module">–</button></div></div>
+        <div class="in" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;background:#050505;border-top:6px dashed #1b1b1b;border-bottom:6px dashed #1b1b1b">
+          <div style="aspect-ratio:3/4;background:#0b1a33;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d6e6ff" stroke-width="1.5"><path d="M8 5l11 7-11 7z"/></svg></div>
+          <div style="aspect-ratio:3/4;background:#0b1a33;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d6e6ff" stroke-width="1.5"><path d="M8 5l11 7-11 7z"/></svg></div>
+          <div style="aspect-ratio:3/4;background:#0b1a33;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d6e6ff" stroke-width="1.5"><path d="M8 5l11 7-11 7z"/></svg></div>
+          <div style="aspect-ratio:3/4;background:#0b1a33;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d6e6ff" stroke-width="1.5"><path d="M8 5l11 7-11 7z"/></svg></div>
+          <div style="aspect-ratio:3/4;background:#0b1a33;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d6e6ff" stroke-width="1.5"><path d="M8 5l11 7-11 7z"/></svg></div>
+        </div></section>
+    </div>
+
+    <div style="flex:1 1 220px;max-width:250px;min-width:0">
+      <section class="box"><div class="bar"><h3>Quote of the day</h3><div><button type="button" class="bb" aria-label="Edit module">e</button><button type="button" class="bb" aria-label="Fold module">–</button></div></div>
+        <div class="in"><div style="font-family:'Venture',Georgia,serif;font-size:18px;line-height:1.35;color:#f2e3c4">“[Quote chosen by the editors]”</div><div class="ph" style="font-size:13px;margin-top:6px">— [Author]</div></div></section>
+      <section class="box"><div class="bar"><h3>December</h3><div><button type="button" class="bb" aria-label="Edit module">e</button><button type="button" class="bb" aria-label="Fold module">–</button></div></div>
+        <div class="in">
+          <div class="cal"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><span>1</span><span>2</span><span>3</span><b>4</b><b>5</b><span>6</span><b>7</b><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
+          <div style="font-size:13px;margin-top:8px;line-height:1.4"><span class="mono" style="color:#d5a42e">Dec 7</span> Ritual Theatre Lab · Para Theater</div>
+        </div></section>
+      <section class="box"><div class="bar"><h3>New members</h3><div><button type="button" class="bb" aria-label="Edit module">e</button><button type="button" class="bb" aria-label="Fold module">–</button></div></div>
+        <ul class="in" style="list-style:none;margin:0"><li>› Para Theater</li><li>› Elastrocal</li><li>› 4th Way Book Readers</li><li><a href="#">All [n] members</a></li></ul></section>
+      <section class="box"><div class="bar"><h3>The sky now</h3><div><button type="button" class="bb" aria-label="Edit module">e</button><button type="button" class="bb" aria-label="Fold module">–</button></div></div>
+        <div class="in" style="font-family:'VT323',monospace;font-size:17px;color:#d6e6ff">Sun [sign] · Moon [sign]<br>[aspect of the day]</div></section>
+    </div>
+  </div>
+  <div class="mono" style="max-width:1240px;margin:6px auto 0;padding:0 20px;font-size:14px">Modules: 11 · <a href="#">Add a module</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

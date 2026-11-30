@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Norm-Form meeting</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#d6d8dc}
+a{color:#5b45a8}a:hover{color:#45338a}
+.nf input,.nf select,.nf textarea{font:inherit;font-size:14.5px;color:#16181d;background:#ffffff;border:1px solid #9aa1ab;border-radius:3px;padding:8px 10px;width:100%;box-sizing:border-box}
+.nf label{font-size:14px;font-weight:500}
+.nf summary{list-style:none}
+.nf summary::-webkit-details-marker{display:none}
+</style>
+</helmet>
+<div class="nf" style="width: 640px; height: 1560px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; color: #16181d; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.5; border: 1px solid #7a7e85; border-radius: 6px; overflow: hidden; box-shadow: 0 12px 32px rgba(20,30,40,0.18)">
+
+<header style="display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 14px 16px 14px 18px; border-bottom: 2px solid #5b45a8">
+<span aria-hidden="true" style="display: grid; place-items: center; width: 38px; height: 38px; border-radius: 3px; background: rgba(91,69,168,0.14); color: #5b45a8">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+</span>
+<div style="min-width: 0">
+<div style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase">Compose · Meeting</div>
+<h2 style="margin: 2px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 19.5px; font-weight: 500; line-height: 1.2">New meeting</h2>
+</div>
+<div style="display: flex; gap: 6px">
+<a href="Main.dc.html" aria-label="Back to the quick form" style="display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #cfd4db; border-radius: 3px; color: #16181d">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"></path></svg>
+</a>
+<button type="button" aria-label="Close" style="display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #cfd4db; border-radius: 3px; background: #ffffff; color: #16181d; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+</header>
+
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 22px">
+
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<span style="font-size: 13px; color: #5e667a">As you, on [Site name]</span>
+<a href="#" style="font-size: 13px; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; gap: 5px; align-items: center">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M10 14L21 3M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"></path></svg>
+Open in Studio for layout, themes and more</a>
+</div>
+
+<section style="display: grid; gap: 14px">
+<h3 style="margin: 0; padding-bottom: 6px; border-bottom: 1px solid #7a7e85; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600">The basics</h3>
+<div style="display: grid; gap: 6px"><label for="nf-title">Title</label><input id="nf-title" type="text" value="[Meeting title]"></div>
+<div style="display: grid; gap: 6px"><label for="nf-why">Why</label><input id="nf-why" type="text" value=""></div>
+<fieldset style="display: grid; gap: 8px; border: 0; padding: 0; margin: 0">
+<legend style="font-size: 14px; font-weight: 500; padding: 0; margin-bottom: 6px">When</legend>
+<div style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px">
+<input type="text" aria-label="Date" value="Thu 20 Nov">
+<input type="text" aria-label="Start time" value="7:00 pm">
+<select aria-label="Length"><option>1 h 30</option></select>
+<select aria-label="Time zone"><option>Site time zone</option></select>
+</div>
+</fieldset>
+<summary style="display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; cursor: pointer"><span aria-hidden="true" style="font-family: ui-monospace, Menlo, Consolas, monospace; color: #5b45a8">+</span><span style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600">Hosts</span><span style="font-size: 13px; color: #5e667a">You</span></summary><details style="border: 1px solid #7a7e85; border-radius: 3px; background: #f5f5f6">
+<summary style="display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; cursor: pointer">
+<span aria-hidden="true" style="font-family: ui-monospace, Menlo, Consolas, monospace; color: #5b45a8">+</span>
+<span style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600">Repeats</span>
+<span style="font-size: 13px; color: #5e667a">Does not repeat</span>
+</summary>
+</details>
+<fieldset style="display: grid; gap: 8px; border: 0; padding: 0; margin: 0">
+<legend style="font-size: 14px; font-weight: 500; padding: 0; margin-bottom: 6px">Where</legend>
+<div style="display: flex; gap: 18px; flex-wrap: wrap">
+<label style="display: flex; gap: 8px; align-items: center; font-weight: 400; min-height: 30px"><input type="radio" name="nf-where" checked="" style="width: 16px; height: 16px; accent-color: #5b45a8; margin: 0">A place</label>
+<label style="display: flex; gap: 8px; align-items: center; font-weight: 400; min-height: 30px"><input type="radio" name="nf-where" style="width: 16px; height: 16px; accent-color: #5b45a8; margin: 0">A link</label>
+<label style="display: flex; gap: 8px; align-items: center; font-weight: 400; min-height: 30px"><input type="radio" name="nf-where" style="width: 16px; height: 16px; accent-color: #5b45a8; margin: 0">A Talk room</label>
+</div>
+<input type="text" aria-label="Place" value="[Place or address]">
+</fieldset>
+</section>
+
+<section style="display: grid; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: end; border-bottom: 1px solid #7a7e85; padding-bottom: 6px">
+<h3 style="margin: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600">What</h3>
+<div role="radiogroup" aria-label="Body editor" style="display: flex; border: 1px solid #cfd4db; border-radius: 3px; overflow: hidden">
+<label style="padding: 4px 12px; font-size: 12.5px; font-weight: 500; background: #5b45a8; color: #ffffff; cursor: pointer"><input type="radio" name="nf-body" checked="" style="position: absolute; opacity: 0; width: 1px; height: 1px">Text</label>
+<label style="padding: 4px 12px; font-size: 12.5px; font-weight: 500; color: #16181d; border-left: 1px solid #cfd4db; cursor: pointer"><input type="radio" name="nf-body" style="position: absolute; opacity: 0; width: 1px; height: 1px">Blocks</label>
+</div>
+</div>
+<div style="border: 1px solid #9aa1ab; border-radius: 3px">
+<div role="toolbar" aria-label="Formatting" style="display: flex; gap: 2px; padding: 4px; border-bottom: 1px solid #cfd4db; background: #f5f5f6">
+<button type="button" aria-label="Bold" style="width: 32px; height: 30px; border: 0; background: none; font-weight: 700; color: #16181d; cursor: pointer">B</button>
+<button type="button" aria-label="Italic" style="width: 32px; height: 30px; border: 0; background: none; font-style: italic; font-family: 'Source Serif 4', serif; color: #16181d; cursor: pointer">I</button>
+<button type="button" aria-label="Heading" style="width: 32px; height: 30px; border: 0; background: none; font-size: 12px; font-weight: 600; color: #16181d; cursor: pointer">H2</button>
+<button type="button" aria-label="List" style="width: 32px; height: 30px; border: 0; background: none; color: #16181d; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"></path></svg></button>
+<button type="button" aria-label="Link" style="width: 32px; height: 30px; border: 0; background: none; color: #16181d; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg></button>
+</div>
+<div style="min-height: 150px; padding: 12px 14px; font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.6; color: #5e667a">[What happens at the meeting, who it is for, what to bring.]</div>
+</div>
+<small style="font-size: 12.5px; color: #5e667a">Blocks opens the essay canvas for a longer page; it loads when chosen.</small>
+</section>
+
+<section style="display: grid; gap: 12px">
+<h3 style="margin: 0; padding-bottom: 6px; border-bottom: 1px solid #7a7e85; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600">Cover and type</h3>
+<div role="img" aria-label="Cover picture with framing line" style="position: relative; width: 100%; aspect-ratio: 21 / 8; border: 1px solid #7a7e85; border-radius: 3px; background: repeating-linear-gradient(135deg, #eef0f2 0 8px, #e2e5e9 8px 9px)">
+<div style="position: absolute; left: 0; right: 0; top: 42%; height: 1px; background: #5b45a8; box-shadow: 0 0 0 1px rgba(255,255,255,0.6)"></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; color: #5e667a">
+<input type="range" aria-label="Framing" value="42" style="padding: 0; border: 0; accent-color: #5b45a8">
+<span>Framing 42%</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px">
+<button type="button" style="font: inherit; font-size: 14px; min-height: 40px; border: 1px solid #9aa1ab; border-radius: 3px; background: #ffffff; color: #16181d; cursor: pointer">Replace picture</button>
+<div style="display: grid; gap: 4px"><label for="nf-font" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Title font</label>
+<select id="nf-font"><option>Title font: site default</option><option>Source Serif 4</option><option>Inter</option></select></div>
+</div>
+</section>
+
+<div style="display: grid; gap: 8px">
+<details style="border: 1px solid #7a7e85; border-radius: 3px; background: #f5f5f6"></details>
+<details style="border: 1px solid #7a7e85; border-radius: 3px; background: #f5f5f6"><summary style="display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; cursor: pointer"><span aria-hidden="true" style="font-family: ui-monospace, Menlo, Consolas, monospace; color: #5b45a8">+</span><span style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600">Places and RSVP</span><span style="font-size: 13px; color: #5e667a">RSVP on, no limit</span><span style="margin-left: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #5b45a8">set</span></summary></details>
+<details style="border: 1px solid #7a7e85; border-radius: 3px; background: #f5f5f6"><summary style="display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; cursor: pointer"><span aria-hidden="true" style="font-family: ui-monospace, Menlo, Consolas, monospace; color: #5b45a8">+</span><span style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600">Emails</span><span style="font-size: 13px; color: #5e667a">Confirmation, changes, thanks</span></summary></details>
+<details style="border: 1px solid #7a7e85; border-radius: 3px; background: #f5f5f6"><summary style="display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; cursor: pointer"><span aria-hidden="true" style="font-family: ui-monospace, Menlo, Consolas, monospace; color: #5b45a8">+</span><span style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600">Materials</span><span style="font-size: 13px; color: #5e667a">Files and links for people coming</span></summary></details>
+<details style="border: 1px solid #7a7e85; border-radius: 3px; background: #f5f5f6"><summary style="display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; cursor: pointer"><span aria-hidden="true" style="font-family: ui-monospace, Menlo, Consolas, monospace; color: #5b45a8">+</span><span style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600">Publishing</span><span style="font-size: 13px; color: #5e667a">Everyone · on [Site name] and your profile</span></summary></details>
+</div>
+
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-top: 1px solid #7a7e85; background: #f5f5f6">
+<div style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; color: #5e667a">Draft · saved 7:02 pm</div>
+<div style="display: flex; gap: 8px; margin-left: auto">
+<button type="button" style="font: inherit; font-size: 14px; min-height: 44px; padding: 0 16px; border: 1px solid #7a7e85; border-radius: 3px; background: #ffffff; color: #16181d; cursor: pointer">Save draft</button>
+<button type="button" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; border: 1px solid #5b45a8; border-radius: 3px; background: #5b45a8; color: #ffffff; cursor: pointer">Publish</button>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":640,"height":1560}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

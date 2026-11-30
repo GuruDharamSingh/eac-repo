@@ -1,0 +1,40 @@
+/* ══ Bridge: the offer kit's --os-* names read the design system's su-* roles (README, "Names in the code today").
+   Placed after look.css's own .eac-offer block, so the active theme decides every colour. ══ */
+.eac-offer {
+  --os-page: var(--su-band);
+  --os-canvas: var(--su-canvas);
+  --os-surface: var(--su-surface);
+  --os-foot: var(--su-foot);
+  --os-card: var(--su-face);
+  --os-input: var(--su-input);
+  --os-line-strong: var(--su-line-strong);
+  --os-line-mid: var(--su-line-mid);
+  --os-line-soft: var(--su-line-soft);
+  --os-line-dotted: var(--su-line-dotted);
+  --os-line-faint: var(--su-line-faint);
+  --os-ink-bone: var(--su-ink-bone);
+  --os-ink-body: var(--su-ink-body);
+  --os-ink-2: var(--su-ink-2);
+  --os-ink-muted: var(--su-ink-muted);
+  --os-ink-faint: var(--su-ink-faint);
+  --os-ink-placeholder: var(--su-ink-placeholder);
+  --os-bronze: var(--su-primary);
+  --os-on-bronze: var(--su-on-primary);
+  --os-terracotta: var(--su-kind-event);
+  --os-sage: var(--su-kind-service);
+  --os-kind-event: var(--su-kind-event);
+  --os-kind-service: var(--su-kind-service);
+  --os-kind-series: var(--su-kind-series);
+  --os-kind-artwork: var(--su-kind-artwork);
+  --os-kind-writing: var(--su-kind-writing);
+  --os-kind-talk: var(--su-kind-talk);
+  --os-kind-profile: var(--su-kind-profile);
+  --os-kind-share: var(--su-kind-share);
+  --os-kind-follow: var(--su-kind-follow);
+  --os-kind-done: var(--su-kind-done);
+  --os-placeholder: var(--su-placeholder);
+  --os-shadow-popup: var(--su-shadow-popup);
+  --os-shadow-sheet: var(--su-shadow-sheet);
+  --os-shadow-hover: var(--su-shadow-hover);
+}
+.eac-offer.osf-root { --osf-field-line: var(--su-line-field); }

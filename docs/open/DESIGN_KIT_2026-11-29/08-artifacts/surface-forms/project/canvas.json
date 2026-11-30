@@ -1,0 +1,399 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "CBlocks.dc.html": {
+      "h": 820,
+      "title": "C \u00b7 What \u2192 blocks layer",
+      "w": 1180,
+      "x": 1330,
+      "y": 2984
+    },
+    "CPage.dc.html": {
+      "h": 1560,
+      "title": "C \u00b7 Page, More open",
+      "w": 1280,
+      "x": 0,
+      "y": 4344
+    },
+    "CPhone.dc.html": {
+      "h": 844,
+      "title": "C \u00b7 Phone sheet",
+      "w": 390,
+      "x": 860,
+      "y": 2984
+    },
+    "CPopup.dc.html": {
+      "h": 1240,
+      "title": "C \u00b7 Popup, one column, content first",
+      "w": 780,
+      "x": 0,
+      "y": 2984
+    },
+    "DCard.dc.html": {
+      "h": 900,
+      "title": "D \u00b7 Form + live card",
+      "w": 1100,
+      "x": 0,
+      "y": 6324
+    },
+    "EArtwork.dc.html": {
+      "h": 1000,
+      "title": "E \u00b7 Artwork (full scroll)",
+      "w": 390,
+      "x": 1170,
+      "y": 7468
+    },
+    "ECover.dc.html": {
+      "h": 844,
+      "title": "E \u00b7 Pictures layer (artwork)",
+      "w": 390,
+      "x": 2170,
+      "y": 12468
+    },
+    "EDate.dc.html": {
+      "h": 844,
+      "title": "E \u00b7 When layer (date and time)",
+      "w": 390,
+      "x": 1700,
+      "y": 12468
+    },
+    "EMissing.dc.html": {
+      "h": 844,
+      "title": "E \u00b7 Publish refused, 2 to go",
+      "w": 390,
+      "x": 2640,
+      "y": 12468
+    },
+    "EOffering.dc.html": {
+      "h": 1100,
+      "title": "E \u00b7 Offering (full scroll)",
+      "w": 390,
+      "x": 1640,
+      "y": 7468
+    },
+    "EPopup.dc.html": {
+      "h": 860,
+      "title": "E \u00b7 Desktop popup (wide)",
+      "w": 1020,
+      "x": 0,
+      "y": 12468
+    },
+    "EPost.dc.html": {
+      "h": 1000,
+      "title": "E \u00b7 Writing (full scroll)",
+      "w": 390,
+      "x": 700,
+      "y": 7468
+    },
+    "EQuick.dc.html": {
+      "h": 800,
+      "title": "E \u00b7 Quick add from the calendar",
+      "w": 520,
+      "x": 1100,
+      "y": 12468
+    },
+    "ERows.dc.html": {
+      "h": 844,
+      "title": "E \u00b7 Grouped rows (phone)",
+      "w": 390,
+      "x": 1180,
+      "y": 6324
+    },
+    "EWhat.dc.html": {
+      "h": 844,
+      "title": "E \u00b7 What layer open, text",
+      "w": 390,
+      "x": 1650,
+      "y": 6324
+    },
+    "EWhatBlocks.dc.html": {
+      "h": 844,
+      "title": "E \u00b7 What layer open, blocks",
+      "w": 390,
+      "x": 2120,
+      "y": 6324
+    },
+    "Main.dc.html": {
+      "h": 800,
+      "title": "A \u00b7 Meeting popup, edit state (wide)",
+      "w": 1020,
+      "x": 0,
+      "y": 0
+    },
+    "Page.dc.html": {
+      "h": 1320,
+      "title": "A \u00b7 The meeting page, edit state",
+      "w": 1280,
+      "x": 0,
+      "y": 1264
+    },
+    "Phone.dc.html": {
+      "h": 844,
+      "title": "A \u00b7 Phone, bottom sheet",
+      "w": 390,
+      "x": 1700,
+      "y": 0
+    },
+    "Quick.dc.html": {
+      "h": 800,
+      "title": "A \u00b7 Quick add from the calendar (compact)",
+      "w": 520,
+      "x": 1100,
+      "y": 0
+    },
+    "XArtwork.dc.html": {
+      "h": 1900,
+      "title": "E expanded \u00b7 Artwork",
+      "w": 390,
+      "x": 940,
+      "y": 9068
+    },
+    "XDrop.dc.html": {
+      "h": 1000,
+      "title": "E \u00b7 Dropdowns over the form: Repeats, Where, Starts",
+      "w": 3032,
+      "x": 0,
+      "y": 13928
+    },
+    "XMeeting.dc.html": {
+      "h": 2800,
+      "title": "E expanded \u00b7 Meeting",
+      "w": 390,
+      "x": 0,
+      "y": 9068
+    },
+    "XOffering.dc.html": {
+      "h": 2300,
+      "title": "E expanded \u00b7 Offering",
+      "w": 390,
+      "x": 1410,
+      "y": 9068
+    },
+    "XPost.dc.html": {
+      "h": 1400,
+      "title": "E expanded \u00b7 Writing",
+      "w": 390,
+      "x": 470,
+      "y": 9068
+    },
+    "WPage.dc.html": {
+      "title": "Wide \u00b7 Meeting page, edit state, rows in the rail",
+      "x": 0,
+      "y": 15528,
+      "w": 1280,
+      "h": 1460
+    },
+    "WWrite.dc.html": {
+      "title": "Wide \u00b7 Writing edited in the popup, Focus",
+      "x": 1360,
+      "y": 15528,
+      "w": 1100,
+      "h": 900
+    },
+    "WDrop.dc.html": {
+      "title": "Phone \u00b7 Thin dropdowns from anywhere on the row",
+      "x": 1360,
+      "y": 16548,
+      "w": 1728,
+      "h": 1000
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-15T07:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t1",
+    "s1",
+    "t2",
+    "t3",
+    "s3",
+    "t4",
+    "s5",
+    "s4",
+    "s6",
+    "t5",
+    "s7",
+    "t6",
+    "s8",
+    "t7",
+    "s9",
+    "t8",
+    "s10"
+  ],
+  "notes": {
+    "s1": {
+      "fill": "orange",
+      "size": 24,
+      "text": "Rules (direction A)\n\n1. A field sits where its value is read: title in the head, cover at the top of the main column, Why under it, What as the prose, facts in the rail.\n\n2. Rail labels are the read view's labels (NEXT, RUNS, REPEATS, WHERE, HOSTS, PLACES), in the record font, in the same order.\n\n3. Quick, full and page are one layout at three widths. Compact: one column, essentials only. Wide: main + rail. Page: main + rail, More panels below.\n\n4. Fields use the surface tokens: ground fill, --input bottom edge, kind-coloured focus. No paper sheet inside a dark surface.\n\n5. Foot = the read view's foot: status left; Cancel \u00b7 Save draft \u00b7 Publish right.\n\n6. Phones: bottom sheet, rail first (surface.css already orders it so at \u2264760px).\n\n7. FORMAT is not asked: it follows from WHERE. The live Qi Gong record reads Format \"In person\" with Where \"online\"; one Where row prevents that.",
+      "w": 440,
+      "x": 2170,
+      "y": 0
+    },
+    "s3": {
+      "fill": "teal",
+      "size": 24,
+      "text": "Direction C (from the 2026-11-15 answers)\n\nLook: Studio dark tokens inside the surface frame. Labels above fields in IBM Plex Sans; titles in Newsreader. No mono caps, no ruled lines.\n\nRoom: fields run the full column width, 46px tall, 24px between groups, 28px side padding. The column stops at 600px on the page.\n\nOrder: Title \u2192 Why \u2192 What \u2192 When \u2192 Where, then More (Cover, Hosts, Places & RSVP, Emails, Materials, Shown to).\n\nOne control per value: Length is one button (menu: 15 min \u2026 3 h, Other); Repeats and Where likewise. No rows of option buttons.\n\nSame order at every width: popup, phone sheet and page differ only in width and in whether More starts open.\n\nBlocks: What shows a preview with Edit; Edit opens the Canvas as the next layer; \u2190 returns to the form.",
+      "w": 420,
+      "x": 2590,
+      "y": 2984
+    },
+    "s4": {
+      "fill": "purple",
+      "size": 24,
+      "text": "D \u00b7 Form + live card: the C column on the left, the hub card it becomes on the right, updating as you type. Ties the form to the hub card \u2192 popup \u2192 page sequence. Phone: the card shrinks to a strip above Title.\n\nE \u00b7 Grouped rows: settings-style groups, label left and value right; tapping a row opens a small sheet for that value. Most phone-native; least room for long text, so What always opens its own layer.",
+      "w": 600,
+      "x": 0,
+      "y": 7268
+    },
+    "s5": {
+      "fill": "teal",
+      "size": 24,
+      "text": "E \u00b7 What layer\n\nTapping What on the E sheet opens a layer over it (the sheet's edge stays visible behind). \u2190 returns to the rows; Done saves and returns.\n\nWrite as is one row (Text \u203a  /  Blocks \u203a), the same one-control-per-value rule.\n\nText: the whole layer is the writing area; the format bar and Done sit just above the keyboard.\n\nBlocks: each block is a row in a group, with a drag handle; tapping a row opens that block in its own layer. + Add block lists the block kinds.",
+      "w": 380,
+      "x": 2590,
+      "y": 6324
+    },
+    "s6": {
+      "fill": "teal",
+      "size": 24,
+      "text": "E for other kinds (fields from studio-forms kinds/*/schema.ts)\n\nSame pattern on every kind: Title field on top; a content group (Why, What/Description as a tall row with a three-line preview); a facts group; More.\n\nWriting: Why, What \u2192 Cover \u2192 Goes on, Shown to \u2192 More: Also show on, Share to the network.\n\nArtwork: Pictures strip first (the piece is the picture) \u2192 Title \u2192 Description \u2192 Maker, Price, Availability \u2192 More: Details, Edition. Description moves up from More, against the schema's current tier.\n\nOffering: Title \u2192 Why, Description \u2192 Price, Sliding scale \u2192 How it's held (Booked as, Format, Where, Length, Sessions) \u2192 More: Line under the title, Booking, Picture, Shown to.\n\nYes/no values are a switch on the row; every other row opens its own small layer, as What does.\n\nDecided 2026-11-15, then changed the same day: the long text is called What on every kind, Artwork and Offering included.",
+      "w": 420,
+      "x": 2110,
+      "y": 7468
+    },
+    "s7": {
+      "fill": "teal",
+      "size": 24,
+      "text": "Expanded rows (options taken from studio-forms kinds/*/sections.tsx and When.tsx, 2026-11-15)\n\nA choice row opens in place: the row turns lighter, \u02c5 replaces \u203a, and the options list under it with a check on the chosen one. Choosing closes it and the value shows on the row. One row open at a time; these boards open them all so every option list is visible.\n\nRows that hold more than one value (Repeats, Places & RSVP, Price, Details, Edition) open a short stack of sub-rows and fields in place.\n\nText, pictures and blocks (What, Description, Cover, Pictures) still open their own layer.\n\nMeeting Length offers 1 h, 1\u00bd h, 2 h, 3 h, Other (DURATION_CHOICES); a 15-minute meeting sits under Other. Offering Length offers 30, 45, 60, 90, 120 min (SERVICE_LENGTHS). Currencies: CAD, USD, EUR, GBP.\n\nPeople in Hosts and Artist come from the site; names shown in brackets are placeholders.",
+      "w": 440,
+      "x": 1880,
+      "y": 9068
+    },
+    "s8": {
+      "fill": "teal",
+      "size": 24,
+      "text": "E, round 3 (2026-11-15)\n\nDesktop popup: two columns at wide width. Left: Title, then Why and What with a taller preview. Right: the facts groups and More. Below 760px the right column drops under the left, which gives the phone order unchanged.\n\nQuick add (compact, from a calendar day): Title, Why, What, then Date (the day clicked), Starts, Length, Where. \"All rows\" widens the same layer to the full form; nothing typed is lost.\n\nWhen layer: Date and Starts open one layer together: a month grid, a list of start times, the time zone row.\n\nPictures layer: the artwork's pictures at 4:5, first one tagged On cards; hold to reorder; Frame, Replace, Remove on the chosen one; three sources.\n\nRefused Publish: missing rows are marked only after Publish is pressed (decided 2026-11-11). The button reads \"2 to go\"; a line at the top lists them and each name jumps to its row.",
+      "w": 440,
+      "x": 3110,
+      "y": 12468
+    },
+    "s9": {
+      "fill": "teal",
+      "size": 24,
+      "text": "Dropdowns (from the Repeats comment, 2026-11-15)\n\nA setting row opens a panel under the right side of the row, floating over the rows below; nothing moves. Choosing closes it and the value shows on the row.\n\n1 \u00b7 Narrow panel anchored to the value (Repeats).\n2 \u00b7 Full-width panel, still floating (Repeats).\n3 \u00b7 A choice that needs more fields grows the row itself: Repeats on chosen dates lists the dates in the row, + Add a date.\n4 \u00b7 Where: the panel lists A place, A link, Talk room.\n5 \u00b7 Picking A link closes the panel and the row grows with the link field.\n6 \u00b7 Two targets per row: the value sits in a small field box; tapping it drops a short list (Starts: times).\n7 \u00b7 Tapping the label opens the whole row in place (Starts: a grid of times and the time zone).\n\nHosts keeps the full-row expansion. Rows close once their value is set.\n\nChosen dates: the meeting form's Repeats offers day, week, month today (When.tsx PATTERN_OPTIONS); chosen dates exist for series (CUSTOM, addSeriesSession). Offering them on a meeting would make it a series, or needs a new meeting pattern.\n\nCorrection 2026-11-15 (round 4): frames 6 and 7 are withdrawn: one dropdown, opened from anywhere on the row. Hosts and other multi-field rows use a dropdown too, not a full-row expansion. Panels are thin (board WDrop).",
+      "w": 440,
+      "x": 3112,
+      "y": 13928
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 2090,
+      "text": "1 \u00b7 Direction A: the form is the read view in its edit state",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 1280,
+      "text": "Direction A \u00b7 page",
+      "w": 240,
+      "x": 0,
+      "y": 964
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 2510,
+      "text": "2 \u00b7 Direction C: Studio dark, one column, content first",
+      "w": 240,
+      "x": 0,
+      "y": 2684
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 2000,
+      "text": "3 \u00b7 Other directions (D in Studio tokens; E in the A palette since round 4)",
+      "w": 240,
+      "x": 0,
+      "y": 6024
+    },
+    "t5": {
+      "kind": "title1",
+      "maxW": 2300,
+      "text": "4 \u00b7 E with every row expanded",
+      "w": 240,
+      "x": 0,
+      "y": 8768
+    },
+    "t6": {
+      "kind": "title1",
+      "maxW": 3040,
+      "text": "5 \u00b7 E at other sizes, its layers, and a refused Publish",
+      "w": 240,
+      "x": 0,
+      "y": 12168
+    },
+    "t7": {
+      "kind": "title1",
+      "maxW": 2300,
+      "text": "6 \u00b7 Settings drop down over the form",
+      "w": 240,
+      "x": 0,
+      "y": 13628
+    },
+    "t8": {
+      "kind": "title1",
+      "maxW": 3100,
+      "text": "7 \u00b7 Wide: the read view in its edit state, rows in the rail (A palette)",
+      "w": 240,
+      "x": 0,
+      "y": 15228
+    },
+    "s10": {
+      "fill": "teal",
+      "size": 24,
+      "w": 440,
+      "x": 2540,
+      "y": 15528,
+      "text": "Round 4 (2026-11-15)\n\nColour: direction A's surface palette (grey ground, warm ink, gold) replaces the blue-grey Studio dark of C and E. Titles Fraunces, everything else Spectral; no mono caps.\n\nWide screens: the form is the page in its edit state (A). Main column unchanged: cover, Why line, the What box with its toolbar and Text / Blocks. The rail is E rows: label left, value right, a thin dropdown under the row.\n\nThe More boxes that sat under the page move into the rail as rows.\n\nWriting edited in the surface popup uses the same layout; Focus in the head opens the Studio's focus mode for the same piece.\n\nRow notes: + Add a note sits at the foot of a row's dropdown. A row with a note shows \u270e. Notes are stored as extra copy in the piece's metadata, each with the row it came from (key name not decided; e.g. threads.metadata.extraCopy = [{row, text}]), and read on the page in one standard section, More details, one piece per note.\n\nPhones: every row opens a thin dropdown (about 160\u2013250px) from anywhere on the row, including rows with several fields (Hosts, Places & RSVP). A choice that needs a field (A link, Chosen dates) still grows the row.\n\nLater 2026-11-15: every E board (rows 3\u20136: ERows through XDrop) redrawn in the A palette with Fraunces titles and Spectral text; layouts unchanged. The warning colour moved from amber to terracotta (#D9895A) so it does not read as the gold accent. C and D stay in the Studio tokens."
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Quick.dc.html",
+    "Phone.dc.html",
+    "Page.dc.html",
+    "CPopup.dc.html",
+    "CPhone.dc.html",
+    "CBlocks.dc.html",
+    "CPage.dc.html",
+    "DCard.dc.html",
+    "ERows.dc.html",
+    "EWhat.dc.html",
+    "EWhatBlocks.dc.html",
+    "EPost.dc.html",
+    "EArtwork.dc.html",
+    "EOffering.dc.html",
+    "XMeeting.dc.html",
+    "XPost.dc.html",
+    "XArtwork.dc.html",
+    "XOffering.dc.html",
+    "EPopup.dc.html",
+    "EQuick.dc.html",
+    "EDate.dc.html",
+    "ECover.dc.html",
+    "EMissing.dc.html",
+    "XDrop.dc.html",
+    "WPage.dc.html",
+    "WWrite.dc.html",
+    "WDrop.dc.html"
+  ],
+  "pages": [],
+  "title": "Surface forms"
+}

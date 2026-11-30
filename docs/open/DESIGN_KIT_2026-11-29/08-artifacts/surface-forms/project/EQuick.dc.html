@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>E quick add</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141618}
+*{box-sizing:border-box}
+a{color:#C9AE79}a:hover{color:#E9E5DD}
+.st{--panel:#24282A;--p2:#2C3134;--line:#373C3F;--ink:#E9E5DD;--muted:#A3A09A;--ctl:#6B7478;--acc:#C9AE79;--accink:#1B1E20;--accsoft:#3A372E;color:var(--ink);font:15px/1.4 'Spectral',Georgia,serif}
+.pop{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#1B1E20;border:1px solid var(--line);border-radius:2px;box-shadow:0 24px 60px -20px rgba(0,0,0,.7);overflow:hidden}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 14px 14px 18px;border-bottom:2px solid var(--acc);background:var(--panel)}
+.glyph{display:grid;place-items:center;width:36px;height:36px;border-radius:2px;background:var(--accsoft);color:var(--acc);font-size:17px}
+.crumbs{font-size:12.5px;color:var(--muted)}
+.crumbs u{text-underline-offset:3px;text-decoration-color:#66635E}
+.htitle{margin:1px 0 0;font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:500}
+.ctl{display:flex;gap:6px}
+.ib{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);font-size:16px}
+.body{padding:16px;display:flex;flex-direction:column;gap:14px}
+.tin{width:100%;min-height:52px;padding:10px 14px;background:var(--panel);border:1px solid var(--acc);box-shadow:0 0 0 1px var(--acc);border-radius:2px;color:var(--ink);font-family:'Fraunces',Georgia,serif;font-size:22px}
+.tin::placeholder{color:#8E8B85}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 14px;background:transparent;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;text-align:left}
+.grp > .r:first-child{border-top:0}
+.r .v{text-align:right;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .v.m{color:var(--muted)}
+.r i{font-style:normal;color:var(--muted);width:14px;text-align:center}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:#24282A}
+.b{font:inherit;font-size:14px;font-weight:500;padding:9px 16px;border:1px solid var(--ctl);border-radius:2px;background:transparent;color:var(--ink)}
+.b.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.b.q{border-color:transparent;color:var(--acc);padding-left:0;margin-right:auto}
+.cal{position:absolute;left:0;top:0;width:520px;height:800px;padding:30px 24px;color:#3A3E41;font:14px 'Spectral',Georgia,serif}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
+.cal .g span{height:62px;border:1px solid #202426;padding:4px 6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+<div class="st" style="position: relative; width: 520px; height: 800px; background: #141618; overflow: hidden">
+<div class="cal" aria-hidden="true">November 2026<div class="g"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span></div></div>
+<section class="pop" aria-label="Quick add meeting" style="position: absolute; left: 40px; top: 80px; width: 440px">
+<header class="head">
+<div class="glyph" aria-hidden="true">◎</div>
+<div style="min-width: 0"><div class="crumbs"><u>November 2026</u> › Meeting in Lab work</div><h2 class="htitle">New meeting</h2></div>
+<div class="ctl"><button class="ib" aria-label="Back to the calendar">←</button><button class="ib" aria-label="Close">×</button></div>
+</header>
+<div class="body">
+<div><label class="vh" for="eq-t">Title</label><input id="eq-t" class="tin" placeholder="What is it called?"></div>
+<div class="grp">
+<button class="r">Why come?<span class="v m">Add a line</span><i>›</i></button>
+<button class="r">What<span class="v m">Add</span><i>›</i></button>
+</div>
+<div class="grp">
+<button class="r">Date<span class="v">Sun, Nov 15</span><i>›</i></button>
+<button class="r">Starts<span class="v">10:00 AM</span><i>›</i></button>
+<button class="r">Length<span class="v">1 hour</span><i>›</i></button>
+<button class="r">Where<span class="v m">Choose</span><i>›</i></button>
+</div>
+</div>
+<footer class="foot">
+<button class="b q">All rows →</button>
+<button class="b">Save draft</button>
+<button class="b p">Publish</button>
+</footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":520,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

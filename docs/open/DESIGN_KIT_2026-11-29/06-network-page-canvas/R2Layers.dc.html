@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Layers, colours and type</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+@font-face{font-family:"Brothers";src:url("../07-fonts/BrothersTypeface-Regular.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Venture";src:url("../07-fonts/Venture-nRqOR.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Basteleur";src:url("../07-fonts/Basteleur-Moonlight.woff2") format("woff2");font-weight:400}
+body{margin:0}
+a{color:#e0ba52}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#a39d92}
+.ln{font-family:"Venture",Georgia,serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#ece6da;margin:0 0 4px}
+.ld{font-size:13px;line-height:1.4;color:#c7c0b3;margin:0 0 12px;min-height:54px}
+.k{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dotted #2b323d;font-size:14px;color:#d8d1c4}
+.k i{width:14px;height:14px;border:1px solid;border-radius:3px;flex:0 0 14px}
+.k .mono{margin-left:auto}
+.t{display:flex;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px dotted #2b323d}
+.t .mono{flex:0 0 96px}
+.rw{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px dotted #3a4352;font-size:14px;color:#d8d1c4}
+.med{width:32px;height:32px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center}
+.sf{width:64px;height:64px;flex:0 0 64px;background:#171c24;border:1px solid #2b323d;border-radius:4px;position:relative}
+</style>
+</helmet>
+<div style="width:1280px;height:880px;box-sizing:border-box;padding:30px 36px;background:#0a0c10;color:#d8d1c4;font-family:'Basteleur',Georgia,serif">
+  <div class="mono" style="color:#e0ba52;margin-bottom:14px">The five layers, smallest to largest</div>
+  <div style="display:grid;grid-template-columns:200px 220px 270px 300px 1fr;gap:18px;align-items:start">
+
+    <div>
+      <div class="ln">1 · Row</div>
+      <p class="ld">One line: a member, an event, a headline. Lives inside a face or a surface; unfolds in place.</p>
+      <div style="background:#171c24;border:1px solid #2b323d;border-radius:4px">
+        <div class="rw"><span style="width:8px;height:8px;border-radius:2px;background:#e08152"></span>Ritual Theatre Lab<span class="mono" style="margin-left:auto">Dec 7</span></div>
+        <div class="rw" style="background:#1d2430"><span style="width:8px;height:8px;border-radius:2px;background:#d9cfbf"></span>Para Theater<span class="mono" style="margin-left:auto">›</span></div>
+        <div class="rw" style="border-bottom:0"><span style="width:8px;height:8px;border-radius:2px;background:#7ea3dc"></span><span style="font-style:italic;color:#a39d92">[Headline]</span></div>
+      </div>
+      <div class="mono" style="margin-top:8px;line-height:1.6">no ground of its own · dotted #3a4352 · hover #1d2430</div>
+    </div>
+
+    <div>
+      <div class="ln">2 · Face (card)</div>
+      <p class="ld">A thing at rest. Kind colour as a wash from the corner and an edge that fades from the medallion. One button: it opens.</p>
+      <div style="position:relative;min-height:210px;padding:56px 18px 18px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:radial-gradient(124% 96% at 0% 0%,rgba(224,129,82,.10),transparent 64%),#171c24;border:1px solid #2b323d;border-radius:4px;box-shadow:0 10px 22px -18px rgba(0,0,0,.6)">
+        <span style="position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#e08152,rgba(224,129,82,.34) 40%,transparent 66%);border-radius:4px 4px 0 0"></span>
+        <span class="med" style="position:absolute;top:16px;left:18px;background:#2a2622;border:1px solid rgba(224,129,82,.3)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e08152" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+        <span class="mono" style="position:absolute;top:24px;right:16px">+</span>
+        <div class="mono" style="color:#e08152">Event · Para Theater</div>
+        <div style="font-family:'Venture',Georgia,serif;font-size:20px;color:#ece6da;line-height:1.15">Ritual Theatre Lab</div>
+        <div style="font-size:13px;color:#a39d92">Mon 7 Dec</div>
+      </div>
+      <div class="mono" style="margin-top:8px;line-height:1.6">#171c24 · line #2b323d · wash 10%</div>
+    </div>
+
+    <div>
+      <div class="ln">3 · Surface (frame)</div>
+      <p class="ld">The face opened: masthead repeats the kind edge, then body, then foot. A popup on desktop, a sheet on a phone; layers stack.</p>
+      <div style="background:#1d2430;border:1px solid #4a5566;border-radius:4px;box-shadow:0 30px 60px -24px rgba(0,0,0,.85);position:relative">
+        <span style="position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#e08152,rgba(224,129,82,.34) 40%,transparent 66%)"></span>
+        <div style="padding:12px 14px;border-bottom:1px solid #2b323d;display:flex;justify-content:space-between;align-items:flex-start">
+          <div><div class="mono">Events › Ritual Theatre Lab</div><div style="font-family:'Venture',Georgia,serif;font-size:21px;color:#ece6da;margin-top:5px">Ritual Theatre Lab</div></div>
+          <button type="button" aria-label="Close" style="width:30px;height:30px;border:1px solid #3a4352;border-radius:3px;background:transparent;color:#ece6da">×</button>
+        </div>
+        <div style="padding:12px 14px"><div style="height:60px;background:repeating-linear-gradient(135deg,#1a2029 0 7px,#212833 7px 8px);border:1px solid #2b323d;border-radius:3px"></div><div style="font-size:13px;color:#a39d92;font-style:italic;margin-top:8px">[What the event is]</div></div>
+        <div style="background:#151a22;border-top:1px solid #2b323d;padding:10px 14px;display:flex;justify-content:flex-end;gap:8px;border-radius:0 0 4px 4px"><span class="mono" style="border:1px solid #4a5566;padding:8px 10px;color:#ece6da">Calendar</span><span class="mono" style="background:#d5a42e;color:#11151b;padding:8px 10px">I’m coming</span></div>
+      </div>
+      <div class="mono" style="margin-top:8px;line-height:1.6">#1d2430 · foot #151a22 · scrim rgba(5,7,10,.74)</div>
+    </div>
+
+    <div>
+      <div class="ln">4 · Stage</div>
+      <p class="ld">A surface docked in the page: no scrim, no ×. A strip of faces under it; ‹ › walks between them. The video band is a stage.</p>
+      <div style="background:#11151b;border:1px solid #2b323d;border-radius:4px;padding:10px">
+        <div style="background:#1d2430;border:1px solid #3a4352;border-radius:4px">
+          <div style="padding:9px 12px;border-bottom:1px solid #2b323d;display:flex;justify-content:space-between;align-items:center"><span class="mono" style="color:#e48b8b">Video · reel</span><span class="mono" style="color:#ece6da">‹ 2 / 5 ›</span></div>
+          <div style="height:112px;background:#0b1a33;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d6e6ff" stroke-width="1.5"><path d="M8 5l11 7-11 7z"/></svg></div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:10px;align-items:flex-end">
+          <span class="sf" style="height:48px;flex:1"></span><span class="sf" style="height:48px;flex:1;transform:translateY(-6px);border-color:#e48b8b"></span><span class="sf" style="height:48px;flex:1"></span><span class="sf" style="height:48px;flex:1"></span><span class="sf" style="height:48px;flex:1"></span>
+        </div>
+      </div>
+      <div class="mono" style="margin-top:8px;line-height:1.6">band #11151b · stage #1d2430 · strip faces #171c24</div>
+    </div>
+
+    <div>
+      <div class="ln">5 · Page</div>
+      <p class="ld">Everything sits on it: ticker, masthead, nav, the columns and rails, page-wide banners.</p>
+      <div style="background:#0a0c10;border:1px solid #2b323d;border-radius:4px;padding:8px;display:flex;flex-direction:column;gap:6px;height:220px;box-sizing:border-box">
+        <div style="height:10px;background:#0a0c10;border-bottom:1px solid #2b323d"></div>
+        <div style="height:44px;background:#11151b"></div>
+        <div style="display:flex;gap:6px;flex:1"><div style="flex:1;background:#11151b"></div><div style="flex:2;background:#11151b"></div><div style="flex:1;background:#11151b"></div></div>
+        <div style="height:26px;background:#3f2d00"></div>
+      </div>
+      <div class="mono" style="margin-top:8px;line-height:1.6">ground #0a0c10 · bands #11151b · banner on a board colour</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:34px">
+    <div>
+      <div class="mono" style="color:#e0ba52;margin-bottom:10px">One board colour per kind</div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px">
+        <div class="k"><i style="border-color:#e0ba52"></i>Posts, quotes<span class="mono">gold</span></div>
+        <div class="k"><i style="border-color:#e08152"></i>Events<span class="mono">orange</span></div>
+        <div class="k"><i style="border-color:#74be88"></i>Services, places<span class="mono">green</span></div>
+        <div class="k"><i style="border-color:#7ea3dc"></i>Headlines, series<span class="mono">blue</span></div>
+        <div class="k"><i style="border-color:#5ed4d2"></i>Weather, talk<span class="mono">turquoise</span></div>
+        <div class="k"><i style="border-color:#e48b8b"></i>Video<span class="mono">red</span></div>
+        <div class="k"><i style="border-color:#c48fa6"></i>Questions, artwork<span class="mono">pink</span></div>
+        <div class="k"><i style="border-color:#d9cfbf"></i>People<span class="mono">bone</span></div>
+      </div>
+      <div class="mono" style="margin-top:10px">Primary button gold #d5a42e with #11151b text · every kind colour 4.5:1 or better on the surface</div>
+    </div>
+    <div>
+      <div class="mono" style="color:#e0ba52;margin-bottom:10px">Type</div>
+      <div class="t"><span class="mono">Masthead</span><span style="font-family:'Brothers',Georgia,serif;font-size:28px;letter-spacing:.05em;background-image:linear-gradient(160deg,#f0dda8 0%,#e0ba52 45%,#d45a1f 100%);-webkit-background-clip:text;background-clip:text;color:transparent">ELKDONIS ARTS COLLECTIVE</span></div>
+      <div class="t"><span class="mono">Heads, labels</span><span style="font-family:'Venture',Georgia,serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#ece6da">Events by city</span></div>
+      <div class="t"><span class="mono">Body</span><span style="font-size:15px">A free site of your own on the network.</span></div>
+      <div class="t"><span class="mono">Quotes</span><span style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:18px;color:#ece6da">“[Quote]”</span></div>
+      <div class="t" style="border-bottom:0"><span class="mono">Meta</span><span class="mono" style="color:#c7c0b3">Post · Elastrocal · Dec 07</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

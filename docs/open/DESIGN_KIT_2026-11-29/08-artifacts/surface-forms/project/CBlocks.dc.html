@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What as blocks, direction C</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b1117}
+*{box-sizing:border-box}
+a{color:#d6c38e}a:hover{color:#e8e6df}
+.st{--panel:#16202b;--p2:#1d2936;--line:#2b3947;--ink:#e8e6df;--muted:#9aa7b3;--ctl:#66727f;--acc:#d6c38e;--accink:#1a1608;--accsoft:#2a2f2a;color:var(--ink);font:15px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+.pop{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--panel);border:1px solid var(--line);border-radius:2px;box-shadow:0 24px 60px -20px rgba(0,0,0,.7);overflow:hidden}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px 14px 20px;border-bottom:2px solid var(--acc)}
+.glyph{display:grid;place-items:center;width:36px;height:36px;border-radius:2px;background:var(--accsoft);color:var(--acc);font-size:17px}
+.crumbs{font-size:12.5px;color:var(--muted)}
+.crumbs u{text-decoration-color:#5a6775;text-underline-offset:3px}
+.htitle{margin:1px 0 0;font-family:'Newsreader',Georgia,serif;font-size:21px;font-weight:500}
+.ib{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);font-size:16px}
+.f{display:flex;flex-direction:column;gap:7px}
+.lab{font-size:13px;font-weight:500;color:var(--muted)}
+.in{width:100%;min-height:46px;padding:11px 14px;background:var(--p2);border:1px solid #344456;border-bottom-color:var(--ctl);border-radius:2px;color:var(--ink);font:inherit}
+.what{background:var(--p2);border:1px solid #344456;border-bottom-color:var(--ctl);border-radius:2px;padding:12px 14px}
+.mini{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.mini .h{font-family:'Newsreader',Georgia,serif;font-size:18px}
+.mini .t{height:8px;border-radius:2px;background:#33424f}
+.mini .pic{height:70px;border-radius:2px;background:#26323f;display:grid;place-items:center;color:var(--muted);font-size:12.5px}
+.acts{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.acts span{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.b{font:inherit;font-size:14px;font-weight:500;padding:9px 16px;border:1px solid var(--ctl);border-radius:2px;background:transparent;color:var(--ink)}
+.b.s{padding:6px 12px;font-size:13.5px}
+.b.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.b.q{border-color:transparent;color:var(--muted)}
+.cv{display:grid;grid-template-columns:140px minmax(0,1fr);min-height:0}
+.pal{padding:16px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;background:#131c26}
+.pal .lab{padding:0 6px 6px}
+.pal button{display:block;width:100%;text-align:left;padding:8px 10px;background:transparent;border:1px solid transparent;border-radius:2px;color:var(--ink);font:inherit;font-size:14px}
+.pal button:hover{border-color:var(--line)}
+.sheet{padding:24px 34px;display:flex;flex-direction:column;gap:14px;background:#111a23}
+.blk{position:relative;padding:8px 10px;border:1px solid transparent;border-radius:2px}
+.blk.sel{border-color:var(--acc)}
+.blk .tools{position:absolute;top:-17px;right:8px;display:flex;gap:2px;background:#202d3b;border:1px solid var(--ctl);border-radius:2px;padding:2px}
+.blk .tools button{background:transparent;border:0;color:var(--ink);font:inherit;font-size:12.5px;padding:3px 8px}
+.blk h3{margin:0;font-family:'Newsreader',Georgia,serif;font-size:26px;font-weight:500}
+.blk p{margin:0;font-family:'Newsreader',Georgia,serif;font-size:17px;line-height:1.6}
+.blk .pic{height:170px;border:1px dashed var(--ctl);border-radius:2px;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.blk blockquote{margin:0;padding-left:16px;border-left:2px solid var(--acc);font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:19px;color:#d9d6ce}
+.foot{display:flex;align-items:center;gap:8px;padding:14px 20px;border-top:1px solid var(--line);background:#131c26}
+.foot .status{margin-right:auto;font-size:13px;color:var(--muted)}
+.arrow{position:absolute;top:240px;left:446px;width:56px;text-align:center;color:var(--muted);font:500 13px 'IBM Plex Sans',sans-serif}
+.arrow b{display:block;font-size:30px;color:#d6c38e;font-weight:400}
+</style>
+</helmet>
+<div class="st" style="position: relative; width: 1180px; height: 820px; background: #0b1117; overflow: hidden">
+
+<section class="pop" aria-label="New meeting, What row" style="position: absolute; left: 30px; top: 30px; width: 410px; opacity: 0.92">
+<header class="head">
+<div class="glyph" aria-hidden="true">◎</div>
+<div style="min-width: 0"><div class="crumbs">Meeting in Lab work</div><h2 class="htitle">New meeting</h2></div>
+<button class="ib" aria-label="Close">×</button>
+</header>
+<div style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 22px">
+<div class="f"><span class="lab">Why come?</span><div class="in" style="color: #8592a0">One line for listings and captions</div></div>
+<div class="f"><span class="lab">What</span>
+<div class="what">
+<div class="mini" aria-hidden="true"><div class="h">Daily practice</div><div class="t"></div><div class="t" style="width: 80%"></div><div class="pic">Picture</div><div class="t" style="width: 60%"></div></div>
+<div class="acts"><button class="b s">Edit blocks</button><button class="b s q">Back to text</button><span>Blocks · 4</span></div>
+</div>
+</div>
+<div class="f"><span class="lab">Date</span><div class="in">Sun, Nov 15</div></div>
+</div>
+</section>
+
+<div class="arrow" aria-hidden="true"><b>→</b>Edit blocks opens the next layer</div>
+
+<section class="pop" aria-label="What, blocks" style="position: absolute; left: 510px; top: 30px; width: 640px; height: 760px">
+<header class="head">
+<button class="ib" aria-label="Back to the form">←</button>
+<div style="min-width: 0"><div class="crumbs"><u>New meeting</u> › What</div><h2 class="htitle">What</h2></div>
+<button class="ib" aria-label="Close">×</button>
+</header>
+<div class="cv">
+<div class="pal" aria-label="Add a block">
+<span class="lab">Add</span>
+<button>Words</button><button>Heading</button><button>Picture</button><button>Gallery</button><button>Quote</button><button>Divider</button><button>Card</button>
+</div>
+<div class="sheet">
+<div class="blk"><h3>Daily practice</h3></div>
+<div class="blk sel"><div class="tools"><button>Move</button><button>Style</button><button aria-label="Remove">×</button></div><p>We meet daily at 11am est to practise alchemical yogas. All are welcome.</p></div>
+<div class="blk"><div class="pic">Picture — drop or choose from files</div></div>
+<div class="blk"><blockquote>[A line you want to stand out]</blockquote></div>
+</div>
+</div>
+<footer class="foot">
+<span class="status">4 blocks · kept with the meeting</span>
+<button class="b q">Back to the form</button>
+<button class="b p">Done</button>
+</footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bon Mineral Palette</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a mineral-paint ground; three palette plates, then the recipe and the tokens, in one reading column. */
+:root {
+  color-scheme: dark;
+  --ground: #121110;        /* soot-black paper */
+  --plate: #1A1816;         /* a step up, for plates */
+  --line: #2C2925;
+  --fg: #E8E4D6;            /* bone-white text */
+  --muted: #A49F92;
+  --faint: #7A756B;
+  --accent: #C1AF6E;        /* muted orpiment */
+  --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; margin: 0; line-height: 1.1; }
+h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.45rem; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.lede { color: var(--muted); font-size: 1.08rem; }
+header { display: grid; gap: 14px; }
+.refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; max-width: 520px; }
+.refs figure { margin: 0; display: grid; gap: 6px; }
+.refs img { width: 100%; height: 170px; object-fit: cover; border: 1px solid var(--line); }
+.refs figcaption { font-size: 0.82rem; color: var(--faint); }
+.render img { width: 100%; display: block; border: 1px solid var(--line); }
+.render figcaption { font-size: 0.85rem; color: var(--faint); margin-top: 8px; }
+.render { margin: 0; }
+section { display: grid; gap: 22px; }
+.combo { background: var(--plate); border: 1px solid var(--line); padding: 24px; display: grid; gap: 18px; }
+.combo-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.combo-head .id { font-family: var(--mono); color: var(--faint); font-size: 0.9rem; }
+.strip { display: flex; height: 54px; border: 1px solid var(--line); }
+.strip span { background: var(--c); }
+.sws { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.sw { display: grid; grid-template-columns: 74px 1fr; gap: 12px; min-width: 0; }
+.chip { background: var(--c); aspect-ratio: 1; max-width: 100%; border: 1px solid #00000040; }
+.meta { min-width: 0; display: grid; gap: 4px; }
+.row1 { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.role { font-size: 0.78rem; color: var(--faint); letter-spacing: 0.06em; text-transform: uppercase; }
+.hex { justify-self: start; font: 500 0.95rem var(--mono); color: var(--fg); background: none; border: 1px dashed var(--line); padding: 1px 6px; cursor: copy; }
+.hex:hover, .hex:focus-visible { border-color: var(--accent); outline: none; }
+.hex.done { border-color: var(--accent); color: var(--accent); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 0; font-size: 0.82rem; }
+dt { color: var(--faint); }
+dd { margin: 0; font-family: var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.use { color: var(--muted); font-size: 0.95rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--faint); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+td.num { font-family: var(--mono); white-space: nowrap; }
+.scroll { overflow-x: auto; }
+.pill { font-size: 0.75rem; padding: 1px 8px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pill.ok { border-color: #6A7853; color: #B9C49F; }
+.pill.mid { border-color: #8C7A45; color: var(--accent); }
+.ext { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.ext .pair { display: grid; gap: 6px; font-size: 0.85rem; }
+.ext .bar { display: grid; grid-template-columns: 1fr 2fr; height: 56px; border: 1px solid var(--line); }
+.ext .bar span { background: var(--c); }
+.ext code { font-family: var(--mono); color: var(--muted); font-size: 0.8rem; }
+pre { margin: 0; background: var(--plate); border: 1px solid var(--line); padding: 16px; overflow-x: auto; font: 0.85rem/1.55 var(--mono); color: var(--muted); }
+.codehead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.copybtn { font: 600 0.8rem var(--body); color: var(--fg); background: var(--plate); border: 1px solid var(--line); padding: 6px 12px; cursor: pointer; }
+.copybtn:hover, .copybtn:focus-visible { border-color: var(--accent); outline: none; }
+.files { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
+.note { font-size: 0.88rem; color: var(--faint); }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Elkdonis · Bon mineral pigments</p>
+    <h1>Bon Mineral Palette</h1>
+    <p class="lede">Three combinations of three colours, taken from a Bon mandala and a tsakli initiation card. The mandala gives the hue families. The card sets how muted they are, the bone ground and the surface texture.</p>
+    <div class="refs">
+      <figure><img src="ref-mandala.jpg" alt="Bon mandala, bright poster colours"><figcaption>Mandala: average chroma 46.7, flat print</figcaption></figure>
+      <figure><img src="ref-tsakli.jpg" alt="Tsakli card, muted mineral pigment"><figcaption>Tsakli: average chroma 23.8, worn mineral paint</figcaption></figure>
+    </div>
+  </header>
+
+  <figure class="render">
+    <img src="cards.png" alt="Three tsakli-style cards rendered in Blender, one per combination">
+    <figcaption>Blender render (Cycles, Standard view transform) of each combination in matte mineral paint. Exposure is calibrated so the ground fields land on their hex values.</figcaption>
+  </figure>
+
+  <section>
+    <h2>The three combinations</h2>
+    <p class="note">Percentages are a starting balance: ground, then the light colour, then the mark as the smallest area, the way the card uses them.</p>
+
+    <article class="combo">
+      <div class="combo-head"><span class="id">A</span><h3>Tsakli card</h3></div>
+      <div class="strip"><span style="--c:#2A5A83;flex:60"></span><span style="--c:#C3BFB5;flex:25"></span><span style="--c:#BC5149;flex:15"></span></div>
+      <p class="use">The card itself: a lapis field, a cinnabar vase and the bone paper showing through. The most traditional of the three, and the brightest.</p>
+      <div class="sws">
+      <div class="sw" style="--c:#2A5A83">
+        <div class="chip"></div>
+        <div class="meta">
+          <div class="row1"><b>Tsakli lapis</b><span class="role">Ground · 60%</span></div>
+          <button class="hex" data-copy="#2A5A83" type="button">#2A5A83</button>
+          <dl>
+            <dt>RGB</dt><dd>42, 90, 131</dd>
+            <dt>HSL</dt><dd>208° 51% 34%</dd>
+            <dt>Blender</dt><dd>0.0232, 0.1022, 0.2270</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="sw" style="--c:#C3BFB5">
+        <div class="chip"></div>
+        <div class="meta">
+          <div class="row1"><b>Bone ground</b><span class="role">Light · 25%</span></div>
+          <button class="hex" data-copy="#C3BFB5" type="button">#C3BFB5</button>
+          <dl>
+            <dt>RGB</dt><dd>195, 191, 181</dd>
+            <dt>HSL</dt><dd>43° 10% 74%</dd>
+            <dt>Blender</dt><dd>0.5457, 0.5210, 0.4621</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="sw" style="--c:#BC5149">
+        <div class="chip"></div>
+        <div class="meta">
+          <div class="row1"><b>Cinnabar</b><span class="role">Mark · 15%</span></div>
+          <button class="hex" data-copy="#BC5149" type="button">#BC5149</button>
+          <dl>
+            <dt>RGB</dt><dd>188, 81, 73</dd>
+            <dt>HSL</dt><dd>4° 46% 51%</dd>
+            <dt>Blender</dt><dd>0.5029, 0.0823, 0.0666</dd>
+          </dl>
+        </div>
+      </div>
+      </div>
+      <div class="scroll"><table>
+        <tr><th>Pair</th><th>Contrast</th><th>Good for</th></tr>
+        <tr><td>Light on ground</td><td class="num">3.96 : 1</td><td><span class="pill mid">large text</span></td></tr><tr><td>Mark on ground</td><td class="num">1.53 : 1</td><td><span class="pill ">fields only</span></td></tr><tr><td>Mark on light</td><td class="num">2.59 : 1</td><td><span class="pill ">fields only</span></td></tr>
+      </table></div>
+      <p class="use">Bone on lapis for titles and captions. Cinnabar is a field colour here, not a text colour: on lapis it is only 1.5:1, so it needs the ink contour or a bone edge to separate.</p>
+    </article>
+    <article class="combo">
+      <div class="combo-head"><span class="id">B</span><h3>Moss & orpiment</h3></div>
+      <div class="strip"><span style="--c:#37362D;flex:60"></span><span style="--c:#6A7853;flex:25"></span><span style="--c:#C1AF6E;flex:15"></span></div>
+      <p class="use">The card's dirty moss border and a muted orpiment yellow over soot. Quiet, earthy and the most legible.</p>
+      <div class="sws">
+      <div class="sw" style="--c:#37362D">
+        <div class="chip"></div>
+        <div class="meta">
+          <div class="row1"><b>Soot</b><span class="role">Ground · 60%</span></div>
+          <button class="hex" data-copy="#37362D" type="button">#37362D</button>
+          <dl>
+            <dt>RGB</dt><dd>55, 54, 45</dd>
+            <dt>HSL</dt><dd>54° 10% 20%</dd>
+            <dt>Blender</dt><dd>0.0382, 0.0369, 0.0262</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="sw" style="--c:#6A7853">
+        <div class="chip"></div>
+        <div class="meta">
+          <div class="row1"><b>Moss border</b><span class="role">Light · 25%</span></div>
+          <button class="hex" data-copy="#6A7853" type="button">#6A7853</button>
+          <dl>
+            <dt>RGB</dt><dd>106, 120, 83</dd>
+            <dt>HSL</dt><dd>83° 18% 40%</dd>
+            <dt>Blender</dt><dd>0.1441, 0.1878, 0.0865</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="sw" style="--c:#C1AF6E">
+        <div class="chip"></div>
+        <div class="meta">
+          <div class="row1"><b>Muted orpiment</b><span class="role">Mark · 15%</span></div>
+          <button class="hex" data-copy="#C1AF6E" type="button">#C1AF6E</button>
+          <dl>
+            <dt>RGB</dt><dd>193, 175, 110</dd>
+            <dt>HSL</dt><dd>47° 40% 59%</dd>
+            <dt>Blender</dt><dd>0.5333, 0.4287, 0.1559</dd>
+          </dl>
+        </div>
+      </div>
+      </div>
+      <div class="scroll"><table>
+        <tr><th>Pair</th><th>Contrast</th><th>Good for</th></tr>
+        <tr><td>Light on ground</td><td class="num">2.56 : 1</td><td><span class="pill ">fields only</span></td></tr><tr><td>Mark on ground</td><td class="num">5.57 : 1</td><td><span class="pill ok">body text</span></td></tr><tr><td>Mark on light</td><td class="num">2.18 : 1</td><td><span class="pill ">fields only</span></td></tr>
+      </table></div>
+      <p class="use">Orpiment on soot reads well even for small text (5.6:1). Moss is a frame and secondary surface; keep text off it.</p>
+    </article>
+    <article class="combo">
+      <div class="combo-head"><span class="id">C</span><h3>Mandala dusk</h3></div>
+      <div class="strip"><span style="--c:#2C2B46;flex:60"></span><span style="--c:#7F9364;flex:25"></span><span style="--c:#B77669;flex:15"></span></div>
+      <p class="use">The mandala's coral and malachite, muted to tsakli chroma, on its deep indigo ink. The moodiest, best for night or ritual scenes.</p>
+      <div class="sws">
+      <div class="sw" style="--c:#2C2B46">
+        <div class="chip"></div>
+        <div class="meta">
+          <div class="row1"><b>Indigo ink</b><span class="role">Ground · 60%</span></div>
+          <button class="hex" data-copy="#2C2B46" type="button">#2C2B46</button>
+          <dl>
+            <dt>RGB</dt><dd>44, 43, 70</dd>
+            <dt>HSL</dt><dd>242° 24% 22%</dd>
+            <dt>Blender</dt><dd>0.0252, 0.0242, 0.0612</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="sw" style="--c:#7F9364">
+        <div class="chip"></div>
+        <div class="meta">
+          <div class="row1"><b>Muted malachite</b><span class="role">Light · 25%</span></div>
+          <button class="hex" data-copy="#7F9364" type="button">#7F9364</button>
+          <dl>
+            <dt>RGB</dt><dd>127, 147, 100</dd>
+            <dt>HSL</dt><dd>86° 19% 48%</dd>
+            <dt>Blender</dt><dd>0.2122, 0.2918, 0.1274</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="sw" style="--c:#B77669">
+        <div class="chip"></div>
+        <div class="meta">
+          <div class="row1"><b>Muted coral</b><span class="role">Mark · 15%</span></div>
+          <button class="hex" data-copy="#B77669" type="button">#B77669</button>
+          <dl>
+            <dt>RGB</dt><dd>183, 118, 105</dd>
+            <dt>HSL</dt><dd>10° 35% 56%</dd>
+            <dt>Blender</dt><dd>0.4735, 0.1812, 0.1413</dd>
+          </dl>
+        </div>
+      </div>
+      </div>
+      <div class="scroll"><table>
+        <tr><th>Pair</th><th>Contrast</th><th>Good for</th></tr>
+        <tr><td>Light on ground</td><td class="num">4.06 : 1</td><td><span class="pill mid">large text</span></td></tr><tr><td>Mark on ground</td><td class="num">3.77 : 1</td><td><span class="pill mid">large text</span></td></tr><tr><td>Mark on light</td><td class="num">1.08 : 1</td><td><span class="pill ">fields only</span></td></tr>
+      </table></div>
+      <p class="use">Coral and malachite sit at nearly the same lightness (1.1:1), so they shimmer side by side like the mandala's quadrants. Use them as neighbouring fields; use either for large type on indigo (about 3.9:1).</p>
+    </article>
+  </section>
+
+  <section>
+    <h2>The wider muted palette</h2>
+    <p>Each mandala family, from its measured printed colour (left) to the muted mineral version (right): chroma × 0.52 (the tsakli-to-mandala ratio), lightness pulled 35% toward the card's average, and a slight warm shift for aged binder.</p>
+    <div class="ext">
+      <div class="pair"><div class="bar"><span style="--c:#E42514"></span><span style="--c:#B75E43"></span></div><b>Cinnabar</b><code>#E42514 → #B75E43</code></div>
+      <div class="pair"><div class="bar"><span style="--c:#E3655A"></span><span style="--c:#B77669"></span></div><b>Coral</b><code>#E3655A → #B77669</code></div>
+      <div class="pair"><div class="bar"><span style="--c:#872E25"></span><span style="--c:#7F5045"></span></div><b>Maroon</b><code>#872E25 → #7F5045</code></div>
+      <div class="pair"><div class="bar"><span style="--c:#E0742C"></span><span style="--c:#B57D55"></span></div><b>Saffron</b><code>#E0742C → #B57D55</code></div>
+      <div class="pair"><div class="bar"><span style="--c:#EFCA41"></span><span style="--c:#C1AF6E"></span></div><b>Orpiment</b><code>#EFCA41 → #C1AF6E</code></div>
+      <div class="pair"><div class="bar"><span style="--c:#71A347"></span><span style="--c:#7F9364"></span></div><b>Malachite</b><code>#71A347 → #7F9364</code></div>
+      <div class="pair"><div class="bar"><span style="--c:#445B4F"></span><span style="--c:#51685B"></span></div><b>Juniper</b><code>#445B4F → #51685B</code></div>
+      <div class="pair"><div class="bar"><span style="--c:#254BA2"></span><span style="--c:#525D8B"></span></div><b>Lapis</b><code>#254BA2 → #525D8B</code></div>
+      <div class="pair"><div class="bar"><span style="--c:#6389C4"></span><span style="--c:#7285A2"></span></div><b>Azurite</b><code>#6389C4 → #7285A2</code></div>
+      <div class="pair"><div class="bar"><span style="--c:#352C3F"></span><span style="--c:#4E455A"></span></div><b>Indigo ink</b><code>#352C3F → #4E455A</code></div>
+      <div class="pair"><div class="bar" style="grid-template-columns:1fr"><span style="--c:#C3BFB5"></span></div><b>Bone ground</b><code>#C3BFB5</code><span class="note">tsakli paper, shows through wear</span></div>
+      <div class="pair"><div class="bar" style="grid-template-columns:1fr"><span style="--c:#6A7853"></span></div><b>Moss border</b><code>#6A7853</code><span class="note">tsakli border</span></div>
+      <div class="pair"><div class="bar" style="grid-template-columns:1fr"><span style="--c:#37362D"></span></div><b>Soot</b><code>#37362D</code><span class="note">tsakli grime and shadow</span></div>
+      <div class="pair"><div class="bar" style="grid-template-columns:1fr"><span style="--c:#1E1B17"></span></div><b>Ink contour</b><code>#1E1B17</code><span class="note">outlines every colour field</span></div>
+      <div class="pair"><div class="bar" style="grid-template-columns:1fr"><span style="--c:#A8A392"></span></div><b>Dirty bone (wear)</b><code>#A8A392</code><span class="note">worn-through ground, bone × 0.72/0.70/0.62 in linear light</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Texture recipe</h2>
+    <p>Mineral pigment on card: matte, unevenly ground, finely cracked, worn through to a pale ground, with handling grime. These are the Blender node values used in the render above (<span class="files">swatches.py</span>). They carry over to any shader or compositor.</p>
+    <div class="scroll"><table>
+      <tr><th>Layer</th><th>Setting</th><th>Why</th></tr>
+      <tr><td><b>Mottling</b></td><td class="num" style="white-space:normal">Noise scale 1.6, detail 8, mapped to 0.84–1.12 × base colour</td><td>Pigment ground by hand settles unevenly; the tsakli's flat fields vary about ±1.1 L* at its scan size</td></tr><tr><td><b>Craquelure</b></td><td class="num" style="white-space:normal">Voronoi distance-to-edge, scale 6; edge 0–0.014 darkens to 0.78</td><td>Fine dry-binder cracks, soft, never glassy. Stronger values read as ceramic crackle</td></tr><tr><td><b>Wear</b></td><td class="num" style="white-space:normal">Noise scale 9, detail 10; threshold 0.695–0.74 (about 2% of the area)</td><td>Measured worn fraction on the tsakli: 2.2%. Wear shows a dirty bone, not white</td></tr><tr><td><b>Grime</b></td><td class="num" style="white-space:normal">Generated-coordinate noise scale 0.9, mapped 0.8–1.0 multiply</td><td>Handling dirt, heavier toward the edges of the card</td></tr><tr><td><b>Paper grain</b></td><td class="num" style="white-space:normal">Noise scale 220, bump strength 0.4, distance 0.002</td><td>Fine tooth of the card under thin paint</td></tr><tr><td><b>Surface</b></td><td class="num" style="white-space:normal">Roughness 0.9 (0.62 when wet), specular IOR level 0.25</td><td>Matte mineral pigment; it darkens about 28% in linear light when wet</td></tr><tr><td><b>Contours</b></td><td class="num" style="white-space:normal">Ink #1E1B17, about 1.5% of the shape's width</td><td>Every colour field is outlined in black, as on the card</td></tr><tr><td><b>Colour management</b></td><td class="num" style="white-space:normal">View transform Standard, look None</td><td>Filmic and AgX shift hues; Standard keeps the hex values true</td></tr>
+    </table></div>
+    <h3>Measured from the two images</h3>
+    <div class="scroll"><table>
+      <tr><th>Measure</th><th>Mandala</th><th>Tsakli</th></tr>
+      <tr><td>Mean chroma (C*)</td><td class="num">46.7</td><td class="num">23.8</td></tr><tr><td>Mean lightness (L*)</td><td class="num">56.2</td><td class="num">51.7</td></tr><tr><td>Fine detail (L*, 1 px)</td><td class="num">8.1</td><td class="num">2.44</td></tr><tr><td>Coarse variation (L*, 12 px)</td><td class="num">5.14</td><td class="num">3.31</td></tr><tr><td>Chroma mottling in flat areas</td><td class="num">8.81</td><td class="num">1.32</td></tr>
+    </table></div>
+    <p class="note">The tsakli scan is small (376 × 535) and JPEG-soft, so its fine-detail and mottling figures are lower bounds. The texture values above were tuned by eye against the card as well as from these numbers.</p>
+  </section>
+
+  <section>
+    <div class="codehead"><h2>Tokens</h2></div>
+    <div class="codehead"><h3>CSS custom properties</h3><button class="copybtn" type="button" data-copy-block="css">Copy</button></div>
+    <pre id="css">/* A · Tsakli card */
+--a-ground: #2A5A83;
+--a-light:  #C3BFB5;
+--a-mark:   #BC5149;
+
+/* B · Moss &amp; orpiment */
+--b-ground: #37362D;
+--b-light:  #6A7853;
+--b-mark:   #C1AF6E;
+
+/* C · Mandala dusk */
+--c-ground: #2C2B46;
+--c-light:  #7F9364;
+--c-mark:   #B77669;
+
+/* shared */
+--bone: #C3BFB5;
+--ink:  #1E1B17;</pre>
+    <div class="codehead"><h3>Blender (linear RGB)</h3><button class="copybtn" type="button" data-copy-block="py">Copy</button></div>
+    <pre id="py">BON = {  # linear RGB for Blender colour inputs
+    "a_ground": (0.0232, 0.1022, 0.2270),  # #2A5A83 Tsakli lapis
+    "a_light": (0.5457, 0.5210, 0.4621),  # #C3BFB5 Bone ground
+    "a_mark": (0.5029, 0.0823, 0.0666),  # #BC5149 Cinnabar
+    "b_ground": (0.0382, 0.0369, 0.0262),  # #37362D Soot
+    "b_light": (0.1441, 0.1878, 0.0865),  # #6A7853 Moss border
+    "b_mark": (0.5333, 0.4287, 0.1559),  # #C1AF6E Muted orpiment
+    "c_ground": (0.0252, 0.0242, 0.0612),  # #2C2B46 Indigo ink
+    "c_light": (0.2122, 0.2918, 0.1274),  # #7F9364 Muted malachite
+    "c_mark": (0.4735, 0.1812, 0.1413),  # #B77669 Muted coral
+    "bone": (0.5457, 0.5210, 0.4621),
+    "ink": (0.0130, 0.0110, 0.0086),
+}</pre>
+    <p class="note">Blender colour inputs take linear values; the hex values are sRGB. In Remotion, CSS and Photon use the hex.</p>
+  </section>
+
+  <section>
+    <h2>Files</h2>
+    <p class="files">C:\Users\Justi\Elkdonis Arts Collective\palettes\bon-mineral\</p>
+    <div class="scroll"><table>
+      <tr><td class="num">bon-palette-board.psd</td><td>Editable Photon board: swatches, labels and the render as layers</td></tr>
+      <tr><td class="num">bon-palette-board.png</td><td>Flat board, 1800 × 1500</td></tr>
+      <tr><td class="num">cards.png</td><td>The Blender render, 1800 × 900</td></tr>
+      <tr><td class="num">analyze.py · derive.py · swatches.py</td><td>Blender scripts: measurement, muted derivation, textured render</td></tr>
+      <tr><td class="num">analysis.json · derived.json</td><td>Every measured cluster and derived value</td></tr>
+    </table></div>
+  </section>
+</div>
+
+<script>
+function copyText(text, btn, label) {
+  const done = () => { btn.classList.add("done"); const t = btn.textContent; btn.textContent = label || "Copied"; setTimeout(() => { btn.textContent = t; btn.classList.remove("done"); }, 1200); };
+  try {
+    navigator.clipboard.writeText(text).then(done).catch(() => selectFallback(btn, text));
+  } catch (e) { selectFallback(btn, text); }
+}
+function selectFallback(btn, text) {
+  const target = btn.dataset.copyBlock ? document.getElementById(btn.dataset.copyBlock) : btn;
+  const r = document.createRange(); r.selectNodeContents(target);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => copyText(b.dataset.copy, b, "Copied")));
+document.querySelectorAll("[data-copy-block]").forEach((b) => b.addEventListener("click", () => copyText(document.getElementById(b.dataset.copyBlock).textContent, b)));
+</script>
+
+</body></html>

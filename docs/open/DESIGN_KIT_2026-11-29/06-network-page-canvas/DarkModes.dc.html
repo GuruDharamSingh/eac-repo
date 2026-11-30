@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four other dark modes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Brothers";src:url("../07-fonts/BrothersTypeface-Regular.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Venture";src:url("../07-fonts/Venture-nRqOR.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Basteleur";src:url("../07-fonts/Basteleur-Moonlight.woff2") format("woff2");font-weight:400}
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+.cap{font-family:"Venture",Georgia,serif;font-size:18px;color:#1b1b1b;margin:0 0 2px}
+.capd{font-size:13px;color:#303030;margin:0 0 10px;line-height:1.4}
+.mini{height:300px;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;font-family:"Basteleur",Georgia,serif}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:12px 18px}
+.brand{font-family:"Brothers",Georgia,serif;font-size:20px;letter-spacing:.1em;white-space:nowrap}
+.nav{font-family:"Venture",Georgia,serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:14px}
+.body{flex:1;padding:14px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.lead{grid-column:1 / -1;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lead h3{margin:0;font-family:"Venture",Georgia,serif;font-weight:400;font-size:24px}
+.btn{font-family:"Venture",Georgia,serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;white-space:nowrap}
+.m{padding:10px 12px;font-size:13px;line-height:1.4}
+.mh{font-family:"Venture",Georgia,serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+</style>
+</helmet>
+<div style="width:1280px;height:900px;box-sizing:border-box;padding:32px 40px;background:#eeeeee;font-family:'Basteleur',Georgia,serif">
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px">
+
+    <div>
+      <div class="cap">1 · Dusk</div>
+      <div class="capd">Lifted deep blue instead of black. Panels a step lighter, cream text, gold marks. Night without the void.</div>
+      <div class="mini" style="background:#1d2f52;color:#f2e3c4">
+        <div class="hd" style="background:#172f57;border-bottom:2px solid #d5a42e"><span class="brand">E<span style="letter-spacing:0;margin-right:.1em">lk</span>donis Arts Collective</span><span class="nav"><a href="#">Network</a><a href="#" style="color:#b8c4d9">Join</a><a href="#" style="color:#b8c4d9">Sign in</a></span></div>
+        <div class="body">
+          <div class="lead" style="background:#24406e"><h3>Join as an artist</h3><a href="#" class="btn" style="background:#b42a2a;color:#eeeeee">Join</a></div>
+          <div class="m" style="background:#24406e"><div class="mh" style="color:#d5a42e">From the network</div>Parisian Food Tour: Rue Montorgueil<div style="color:#b8c4d9;font-size:12px">Elkdonis Tours &amp; Experiences</div></div>
+          <div class="m" style="background:#24406e"><div class="mh" style="color:#d5a42e">Quote of the day</div>“[Quote chosen by the editors]”</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cap">2 · Paper on night</div>
+      <div class="capd">Dark frame, light reading. Today’s newsroom paper kept for the modules, set on a deep blue mat.</div>
+      <div class="mini" style="background:#0b1a33;color:#f2e3c4">
+        <div class="hd" style="border-bottom:1px solid #172f57"><span class="brand">E<span style="letter-spacing:0;margin-right:.1em">lk</span>donis Arts Collective</span><span class="nav"><a href="#">Network</a><a href="#" style="color:#b8c4d9">Join</a><a href="#" style="color:#b8c4d9">Sign in</a></span></div>
+        <div class="body">
+          <div class="lead" style="background:#f2e3c4;color:#1b1b1b;border-top:3px solid #b42a2a"><h3>Join as an artist</h3><a href="#" class="btn" style="background:#b42a2a;color:#eeeeee">Join</a></div>
+          <div class="m" style="background:#f2e3c4;color:#1b1b1b"><div class="mh" style="color:#b42a2a">From the network</div>Parisian Food Tour: Rue Montorgueil<div style="color:#7e5d00;font-size:12px">Elkdonis Tours &amp; Experiences</div></div>
+          <div class="m" style="background:#f2e3c4;color:#1b1b1b"><div class="mh" style="color:#b42a2a">Quote of the day</div>“[Quote chosen by the editors]”</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cap">3 · Element bands</div>
+      <div class="capd">Charcoal page; each module sits on one of the board’s colours at its deep step, text at step 10. The six elements as the system.</div>
+      <div class="mini" style="background:#242424;color:#eeeeee">
+        <div class="hd" style="background:#1b1b1b"><span class="brand">E<span style="letter-spacing:0;margin-right:.1em">lk</span>donis Arts Collective</span><span class="nav"><a href="#">Network</a><a href="#" style="color:#ababab">Join</a><a href="#" style="color:#ababab">Sign in</a></span></div>
+        <div class="body">
+          <div class="lead" style="background:#591312;color:#ffdbd6"><h3>Join as an artist</h3><a href="#" class="btn" style="background:#ffdbd6;color:#591312">Join</a></div>
+          <div class="m" style="background:#003938;color:#ceecea"><div class="mh">From the network</div>Parisian Food Tour: Rue Montorgueil<div style="font-size:12px">Elkdonis Tours &amp; Experiences</div></div>
+          <div class="m" style="background:#3f2d00;color:#f2e3c4"><div class="mh">Quote of the day</div>“[Quote chosen by the editors]”</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cap">4 · Warm dim</div>
+      <div class="capd">The new warm charcoal: brown-grey grounds, parchment text, gold marks. Dim like a reading lamp rather than black.</div>
+      <div class="mini" style="background:#1c1a17;color:#e9d9b6">
+        <div class="hd" style="background:#121110;border-bottom:1px solid #45403a"><span class="brand">E<span style="letter-spacing:0;margin-right:.1em">lk</span>donis Arts Collective</span><span class="nav"><a href="#">Network</a><a href="#" style="color:#a9a194">Join</a><a href="#" style="color:#a9a194">Sign in</a></span></div>
+        <div class="body">
+          <div class="lead" style="background:#26231e;border:1px solid #45403a"><h3>Join as an artist</h3><a href="#" class="btn" style="background:#b42a2a;color:#eeeeee">Join</a></div>
+          <div class="m" style="background:#26231e"><div class="mh" style="color:#e0ba52">From the network</div>Parisian Food Tour: Rue Montorgueil<div style="color:#a9a194;font-size:12px">Elkdonis Tours &amp; Experiences</div></div>
+          <div class="m" style="background:#26231e"><div class="mh" style="color:#e0ba52">Quote of the day</div>“[Quote chosen by the editors]”</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:26px;display:flex;gap:40px;font-size:14px;color:#1b1b1b;line-height:1.45">
+    <div style="flex:1"><span style="font-family:'Venture',Georgia,serif">When it switches · by the sky.</span> A day look while the sun is up where the visitor is, one of these after sunset. The Sky module already computes the sun’s position.</div>
+    <div style="flex:1"><span style="font-family:'Venture',Georgia,serif">When it switches · by the device.</span> Follow the visitor’s light or dark setting, with a small sun/moon switch in the header that remembers their choice.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

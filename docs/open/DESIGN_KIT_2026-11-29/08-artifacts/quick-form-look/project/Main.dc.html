@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quick-Form meeting</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#dcd9d1}
+a{color:#2f56b8}a:hover{color:#223f88}
+.lf input,.lf select,.lf textarea{font:inherit;font-size:14.5px;color:#1c2128;background:#eceae4;border:0;border-radius:0;padding:9px 10px;width:100%;box-sizing:border-box;outline:none}
+.lf input::placeholder,.lf textarea::placeholder{color:#555b66}
+.lf textarea{resize:vertical;line-height:1.5}
+.lf .row{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:16px;padding:12px 0;background-image:linear-gradient(to right,rgba(143,141,134,0) 0,rgba(143,141,134,0.55) 6%,rgba(143,141,134,0.45) 80%,rgba(143,141,134,0) 100%);background-size:100% 1px;background-position:bottom;background-repeat:no-repeat}
+.lf .lab{font-size:13px;font-weight:500;color:#555b66;text-align:right;padding-top:9px}
+.lf .box{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;background:#ffffff;border:1px solid #dcd9d1;color:#1c2128;font-size:13.5px;cursor:pointer}
+.lf .box.on{background:#e6ebf7;border-color:#aebfe8;color:#1d3a80;font-weight:500}
+.lf .tick{flex:none;display:grid;place-items:center;width:16px;height:16px;border:1px solid #8a8f98;background:#ffffff}
+.lf .box.on .tick{background:#2f56b8;border-color:#2f56b8;color:#ffffff}
+</style>
+</helmet>
+<div class="lf" style="width: 460px; height: 1000px; box-sizing: border-box; display: flex; flex-direction: column; background: #fdfcf9; color: #1c2128; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14px; line-height: 1.45; border: 1px solid #b9b5ab; overflow: hidden; box-shadow: 0 12px 32px rgba(20,30,40,0.16)">
+
+<header style="display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 14px 16px 14px 18px; border-bottom: 2px solid #2f56b8">
+<span aria-hidden="true" style="display: grid; place-items: center; width: 38px; height: 38px; background: #e6ebf7; color: #2f56b8">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+</span>
+<div style="min-width: 0">
+<div style="font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #555b66">Meeting · Para Theater</div>
+<h2 style="margin: 2px 0 0; font-family: Newsreader, Georgia, serif; font-size: 21px; font-weight: 500; line-height: 1.2">New meeting</h2>
+</div>
+<div style="display: flex; gap: 6px">
+<a href="Norm.dc.html" aria-label="Open the full form" style="display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #dcd9d1; color: #1c2128">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+</a>
+<button type="button" aria-label="Close" style="display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #dcd9d1; background: #fdfcf9; color: #1c2128; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+</header>
+
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 6px 22px 22px; display: flex; flex-direction: column">
+
+<div class="row">
+<label class="lab" for="m-title" style="width: 67px; height: 33px">Title</label>
+<input id="m-title" type="text" value="Read-through, act two">
+</div>
+
+<div class="row">
+<label class="lab" for="m-why" style="width: 66px; height: 30px">Why</label>
+<input id="m-why" type="text" placeholder="One line for the card" style="background: #ffffff; box-shadow: inset 0 0 0 2px #2f56b8">
+</div>
+
+<div class="row">
+<span class="lab" style="width: 67px; height: 28px">When</span>
+<div style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px">
+<input type="text" aria-label="Date" value="Thu 20 Nov">
+<input type="text" aria-label="Start time" value="7:00 pm">
+<select aria-label="Length"><option>1 h 30</option><option>1 h</option><option>2 h</option></select>
+</div>
+</div>
+
+<div class="row">
+<span class="lab" id="m-where" style="width: 67px; height: 71px">Where</span>
+<div role="group" aria-labelledby="m-where" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<label class="box on"><input type="checkbox" checked="" style="position: absolute; opacity: 0; width: 1px; height: 1px"><span class="tick" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>A place</label>
+<label class="box"><input type="checkbox" style="position: absolute; opacity: 0; width: 1px; height: 1px"><span class="tick" aria-hidden="true"></span>A link</label>
+<label class="box on"><input type="checkbox" checked="" style="position: absolute; opacity: 0; width: 1px; height: 1px"><span class="tick" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>Talk room</label>
+</div>
+<input type="text" aria-label="Place" placeholder="Place or address">
+</div>
+</div>
+
+<div class="row">
+<label class="lab" for="m-what" style="width: 62px; height: 85px">What</label>
+<textarea id="m-what" rows="4" placeholder="What happens, who it is for"></textarea>
+</div>
+
+<div class="row" style="background-image: none">
+<span class="lab" style="width: 62px; height: 52px">Card</span>
+<figure style="margin: 0; background: #ffffff; border: 1px solid #dcd9d1; padding: 10px 12px; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; align-items: center">
+<div style="text-align: center; border-right: 1px solid #dcd9d1; padding-right: 10px">
+<div style="font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #2f56b8">Nov</div>
+<div style="font-family: Newsreader, Georgia, serif; font-size: 24px; font-weight: 500; line-height: 1">20</div>
+</div>
+<figcaption style="min-width: 0">
+<strong style="display: block; font-size: 14.5px; font-weight: 600">Read-through, act two</strong>
+<span style="font-size: 13px; color: #555b66">7:00 pm · in person and in Talk</span>
+</figcaption>
+</figure>
+</div>
+
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-top: 1px solid #dcd9d1; background: #f4f3ef">
+<a href="#" style="font-size: 13px; text-decoration: underline; text-underline-offset: 3px">Open in Studio</a>
+<div style="display: flex; gap: 8px; margin-left: auto">
+<button type="button" style="font: inherit; font-size: 14px; font-weight: 500; min-height: 44px; padding: 0 16px; border: 1px solid #aebfe8; background: #fdfcf9; color: #2f56b8; cursor: pointer">Save draft</button>
+<button type="button" style="font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; border: 1px solid #8a6d1f; background: #8a6d1f; color: #ffffff; cursor: pointer">Publish</button>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":460,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

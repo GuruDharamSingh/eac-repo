@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pictures layer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141618}
+*{box-sizing:border-box}
+a{color:#C9AE79}a:hover{color:#E9E5DD}
+.st{--panel:#24282A;--p2:#2C3134;--line:#373C3F;--ink:#E9E5DD;--muted:#A3A09A;--ctl:#6B7478;--acc:#C9AE79;--accink:#1B1E20;--accsoft:#3A372E;color:var(--ink);font:16px/1.4 'Spectral',Georgia,serif}
+.under{position:absolute;left:10px;right:10px;top:40px;height:40px;background:#1B1E20;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;opacity:.7}
+.layer{position:absolute;left:0;right:0;top:56px;bottom:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#1B1E20;border-top:1px solid var(--line);border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 -12px 30px rgba(0,0,0,.45)}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;border-bottom:2px solid var(--acc);background:var(--panel)}
+.ib{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);font-size:18px}
+.crumbs{font-size:12.5px;color:var(--muted)}
+.htitle{margin:0;font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:500}
+.body{overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:14px}
+.ghead{font-size:13px;font-weight:500;color:var(--muted);padding:0 4px 6px}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pic{position:relative;aspect-ratio:4 / 5;border-radius:2px;background:linear-gradient(160deg,#5b6066,#2a2d30);border:2px solid transparent;padding:0}
+.pic:nth-child(2){background:linear-gradient(200deg,#6d6a60,#2f2d2a)}
+.pic:nth-child(3){background:linear-gradient(120deg,#5A5E61,#2A2E30)}
+.pic.sel{border-color:var(--acc)}
+.pic .tag{position:absolute;left:6px;top:6px;padding:1px 7px;background:var(--acc);color:var(--accink);font-size:11.5px;font-weight:600;border-radius:2px}
+.pic .n{position:absolute;right:6px;bottom:4px;font-size:12px;color:#E9E5DD}
+.add{aspect-ratio:4 / 5;border:1px dashed var(--ctl);border-radius:2px;background:var(--panel);color:var(--acc);font:inherit;font-size:14px;font-weight:500}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.b{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:9px 12px;border:1px solid var(--ctl);border-radius:2px;background:transparent;color:var(--ink)}
+.b.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.b.d{color:#e07b7b;border-color:#5a3a3a}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:50px;padding:0 14px;background:transparent;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;text-align:left}
+.grp > .r:first-child{border-top:0}
+.r i{font-style:normal;color:var(--muted)}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 18px;border-top:1px solid var(--line);background:#24282A}
+</style>
+</helmet>
+<div class="st" style="position: relative; width: 390px; height: 844px; background: #141618; overflow: hidden">
+<div class="under" aria-hidden="true"></div>
+<section class="layer" aria-label="Pictures">
+<header class="head">
+<button class="ib" aria-label="Back to the artwork">←</button>
+<div style="min-width: 0"><div class="crumbs">New artwork ›</div><h2 class="htitle">Pictures</h2></div>
+<span style="width: 44px" aria-hidden="true"></span>
+</header>
+<div class="body">
+<div>
+<div class="ghead">3 pictures · hold one to move it</div>
+<div class="pics">
+<button class="pic sel" aria-label="Picture 1, on cards, chosen"><span class="tag">On cards</span><span class="n">1</span></button>
+<button class="pic" aria-label="Picture 2"><span class="n">2</span></button>
+<button class="pic" aria-label="Picture 3"><span class="n">3</span></button>
+<button class="add">+ Add</button>
+</div>
+</div>
+<div>
+<div class="ghead">Picture 1</div>
+<div class="tools"><button class="b">Frame</button><button class="b">Replace</button><button class="b d">Remove</button></div>
+</div>
+<div>
+<div class="ghead">Add from</div>
+<div class="grp">
+<button class="r">Your files<i>›</i></button>
+<button class="r">This device<i>›</i></button>
+<button class="r">Take a photo<i>›</i></button>
+</div>
+</div>
+</div>
+<footer class="foot">
+<button class="b">Back</button>
+<button class="b p">Done</button>
+</footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* ══ Bridge: the shared surface system (surface.css) reads its --eac-surface-* and --eac-kind-* inputs from the
+   su-* roles, so popups, faces and the stage follow the active theme. Kinds map onto the twelve su kinds as the
+   README proposes. ══ */
+:root, [data-theme] {
+  --eac-surface-bg: var(--su-surface);
+  --eac-surface-bg-soft: var(--su-foot);
+  --eac-surface-fg: var(--su-ink-bone);
+  --eac-surface-muted: var(--su-ink-muted);
+  --eac-surface-faint: var(--su-ink-faint);
+  --eac-surface-line: var(--su-line-soft);
+  --eac-surface-rule: var(--su-line-strong);
+  --eac-surface-accent: var(--su-primary);
+  --eac-surface-on-accent: var(--su-on-primary);
+  --eac-surface-danger: var(--su-danger);
+  --eac-surface-radius: var(--su-radius);
+  --eac-surface-shadow: var(--su-shadow-popup);
+  --eac-surface-scrim: rgba(10, 11, 12, 0.66);
+  --eac-font-record: "JetBrains Mono", ui-monospace, monospace;
+  --eac-font-title: "Fraunces", Georgia, serif;
+  --eac-font-body: "Spectral", Georgia, serif;
+  --eac-kind-post: var(--su-kind-writing);
+  --eac-kind-board: var(--su-kind-writing);
+  --eac-kind-compose: var(--su-kind-writing);
+  --eac-kind-document: var(--su-kind-writing);
+  --eac-kind-event: var(--su-kind-event);
+  --eac-kind-meeting: var(--su-kind-event);
+  --eac-kind-workshop: var(--su-kind-event);
+  --eac-kind-calendar: var(--su-kind-event);
+  --eac-kind-series: var(--su-kind-series);
+  --eac-kind-service: var(--su-kind-service);
+  --eac-kind-product: var(--su-kind-service);
+  --eac-kind-gallery: var(--su-kind-artwork);
+  --eac-kind-questionnaire: var(--su-kind-artwork);
+  --eac-kind-poll: var(--su-kind-artwork);
+  --eac-kind-idea: var(--su-kind-artwork);
+  --eac-kind-define: var(--su-kind-artwork);
+  --eac-kind-forum: var(--su-kind-talk);
+  --eac-kind-place: var(--su-kind-place);
+  --eac-kind-neutral: var(--su-kind-profile);
+}
+[data-theme="base"] { --eac-surface-scrim: rgba(20, 18, 16, 0.46); }

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Network page, round 2: phone sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+@font-face{font-family:"Brothers";src:url("../07-fonts/BrothersTypeface-Regular.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Venture";src:url("../07-fonts/Venture-nRqOR.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Basteleur";src:url("../07-fonts/Basteleur-Moonlight.woff2") format("woff2");font-weight:400}
+body{margin:0}
+a{color:#e0ba52;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a39d92}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border:1px solid #3a4352;border-radius:3px;font-size:15px;color:#a39d92;font-style:italic;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:#d5a42e}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#0a0c10;font-family:'Basteleur',Georgia,serif;color:#d8d1c4">
+  <div aria-hidden="true">
+    <div style="height:24px;background:#0a0c10;border-bottom:1px solid #2b323d"></div>
+    <div style="background:#11151b;padding:22px 16px 18px;display:flex;justify-content:center">
+      <span style="display:inline-flex;flex-direction:column;font-family:'Brothers',Georgia,serif;line-height:1;white-space:nowrap;background-image:linear-gradient(160deg,#f0dda8 0%,#e0ba52 45%,#d45a1f 100%);-webkit-background-clip:text;background-clip:text;color:transparent">
+        <span style="font-size:30px;letter-spacing:.04em">ELKDONIS ARTS</span>
+        <span style="display:flex;justify-content:space-between;font-size:16px;margin-top:6px"><span>C</span><span>O</span><span>L</span><span>L</span><span>E</span><span>C</span><span>T</span><span>I</span><span>V</span><span>E</span></span>
+      </span>
+    </div>
+    <div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+      <div style="height:180px;background:#171c24;border:1px solid #2b323d;border-radius:3px"></div>
+      <div style="height:120px;background:#171c24;border:1px solid #2b323d;border-radius:3px"></div>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(5,7,10,.72)"></div>
+
+  <section role="dialog" aria-label="Question of the week" style="position:absolute;left:0;right:0;bottom:0;height:520px;background:#1d2430;border-top:1px solid #4a5566;border-radius:14px 14px 0 0;box-shadow:0 -18px 40px -10px rgba(0,0,0,.7);display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:center;padding:10px 0 4px"><span style="width:40px;height:4px;border-radius:2px;background:#4a5566"></span></div>
+    <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 16px 14px;border-bottom:1px dotted #3a4352">
+      <span style="width:36px;height:36px;flex:0 0 36px;border:1px solid #c48fa6;border-radius:3px;display:inline-flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c48fa6" stroke-width="2"><path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1 1-1 1.7M12 17h.01"/></svg></span>
+      <div style="flex:1"><div class="mono" style="color:#c48fa6">Question of the week</div><h2 style="margin:4px 0 0;font-family:'Venture',Georgia,serif;font-weight:400;font-size:22px;line-height:1.15;color:#a39d92;font-style:italic">[This week’s question]</h2></div>
+      <button type="button" aria-label="Close" style="width:44px;height:44px;border:1px solid #3a4352;border-radius:3px;background:transparent;color:#ece6da;font-size:18px">×</button>
+    </div>
+    <form style="flex:1;padding:16px;display:flex;flex-direction:column;gap:10px" onsubmit="return false">
+      <label class="opt"><input type="radio" name="a"> [Answer one]</label>
+      <label class="opt"><input type="radio" name="a"> [Answer two]</label>
+      <label class="opt"><input type="radio" name="a"> [Answer three]</label>
+      <span class="mono" style="margin-top:4px">[n] answers so far · results after you answer</span>
+    </form>
+    <div style="background:#151a22;border-top:1px solid #2b323d;padding:12px 16px 26px;display:flex;gap:10px">
+      <a href="#" style="flex:1;text-align:center;border:1px solid #4a5566;color:#ece6da;font-family:'Venture',Georgia,serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:14px 0;border-radius:3px">In the forum</a>
+      <a href="#" style="flex:1.4;text-align:center;background:#d5a42e;color:#11151b;font-family:'Venture',Georgia,serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:14px 0;border-radius:3px">Send answer</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

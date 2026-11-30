@@ -1,0 +1,4151 @@
+/*
+  surface.css — one popup for the whole network.
+
+  A FACE and a SURFACE are the same object at two sizes. The face is the card
+  that sits in a grid (a hub tile, a calendar day, a feed strip); the surface is
+  that object expanded — the meeting with its RSVP, the day with its events,
+  the post with its prose, the gallery with its lightbox. Clicking a face opens
+  its surface in ONE <dialog> per app, and surfaces stack inside it (calendar →
+  day → add an event → the event you just made) so a flow reads as one thing
+  opening rather than four popups.
+
+  Plain CSS with custom properties, NOT Tailwind utilities: ifac and artdirect
+  carry their own stylesheets and utility classes would render unstyled there.
+  Same posture as article.css, profile.css and files-card.css.
+
+  ── How an org makes it theirs ──────────────────────────────────────────────
+
+  Set any --eac-surface-* token in your own :root, after importing this file:
+
+      :root {
+        --eac-surface-bg:     hsl(var(--card));
+        --eac-surface-fg:     hsl(var(--foreground));
+        --eac-surface-line:   hsl(var(--border));
+        --eac-surface-accent: hsl(var(--primary));
+        --eac-kind-meeting:   hsl(var(--feed-amrit-vela));
+      }
+
+  Everything falls back, so an org that sets nothing still gets a correct,
+  neutral surface. Per-kind accents (--eac-kind-*) colour the hairline, the
+  glyph and the primary action, so a meeting and a piece of writing are told
+  apart before a word is read. A kind whose accent is dark sets
+  --eac-kind-<k>-on too, so the text on its filled button and on today's date
+  stays legible.
+*/
+
+/* ── The interface ──────────────────────────────────────────────────────── */
+
+:root {
+  --sf-bg: var(--eac-surface-bg, var(--paper, var(--surface, #ffffff)));
+  --sf-bg-soft: var(--eac-surface-bg-soft, color-mix(in srgb, var(--sf-fg) 4%, var(--sf-bg)));
+  --sf-fg: var(--eac-surface-fg, var(--ink, #16181d));
+  --sf-muted: var(--eac-surface-muted, var(--ink-soft, #5e667a));
+  --sf-faint: var(--eac-surface-faint, color-mix(in srgb, var(--sf-muted) 60%, var(--sf-bg)));
+  --sf-line: var(--eac-surface-line, var(--line, #cfd4db));
+  --sf-accent: var(--eac-surface-accent, var(--eac-accent, #5b45a8));
+  /* Text that sits ON the accent (a filled button, a count bubble). The
+     per-kind equivalents below have always had this; the root accent did
+     not, so callers hardcoded #fff — which fails badly on a light accent
+     (white on IFAC's gold is 2.58:1). Default stays #fff so hosts that
+     never set it are unchanged; a host with a light accent sets
+     --eac-surface-on-accent and every filled control follows. */
+  --sf-on-accent: var(--eac-surface-on-accent, #fff);
+  --sf-scrim: var(--eac-surface-scrim, rgba(20, 18, 16, 0.46));
+  --sf-danger: var(--eac-surface-danger, #ae3a31);
+
+  --sf-radius: var(--eac-surface-radius, 6px);
+  --sf-radius-sm: max(2px, calc(var(--sf-radius) - 3px));
+  /* Strong rule: heads, feet and section titles sit on this, not on --sf-line. */
+  --sf-rule: var(--eac-surface-rule, color-mix(in srgb, var(--sf-fg) 55%, var(--sf-line)));
+  --sf-shadow: var(
+    --eac-surface-shadow,
+    0 28px 70px -24px rgba(0, 0, 0, 0.38),
+    0 2px 10px rgba(0, 0, 0, 0.08)
+  );
+
+  /* Type. The record voice is monospace, like article.css's apparatus: the
+     kicker, the facts and the dateline are registry entries around the thing,
+     not the thing. */
+  --sf-font-record: var(--eac-font-record, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+  --sf-font-title: var(--eac-font-title, var(--font-serif, inherit));
+  --sf-font-body: var(--eac-font-body, inherit);
+
+  /* The four widths. A surface declares which one it is; it never picks a
+     number. */
+  --sf-w-compact: 440px;
+  --sf-w-standard: 640px;
+  --sf-w-wide: 940px;
+  --sf-w-full: 1180px;
+
+  /* Per-kind accents. Unset ones fall back to the surface accent. */
+  --sf-kind-post: var(--eac-kind-post, var(--sf-accent));
+  --sf-kind-event: var(--eac-kind-event, var(--sf-accent));
+  --sf-kind-meeting: var(--eac-kind-meeting, var(--sf-accent));
+  --sf-kind-workshop: var(--eac-kind-workshop, var(--sf-accent));
+  --sf-kind-service: var(--eac-kind-service, var(--sf-accent));
+  --sf-kind-product: var(--eac-kind-product, var(--sf-accent));
+  --sf-kind-questionnaire: var(--eac-kind-questionnaire, var(--sf-accent));
+  --sf-kind-poll: var(--eac-kind-poll, var(--sf-accent));
+  --sf-kind-calendar: var(--eac-kind-calendar, var(--sf-accent));
+  --sf-kind-gallery: var(--eac-kind-gallery, var(--sf-accent));
+  --sf-kind-board: var(--eac-kind-board, var(--sf-accent));
+  --sf-kind-forum: var(--eac-kind-forum, var(--sf-accent));
+  --sf-kind-compose: var(--eac-kind-compose, var(--sf-accent));
+  --sf-kind-document: var(--eac-kind-document, var(--sf-accent));
+  --sf-kind-idea: var(--eac-kind-idea, var(--sf-accent));
+  --sf-kind-place: var(--eac-kind-place, #8fb3c4);
+  --sf-kind-neutral: var(--eac-kind-neutral, var(--sf-muted));
+}
+
+/* The kind an element carries decides its accent. Set once, read everywhere
+   below as --sf-kind. */
+[data-kind="post"] { --sf-kind: var(--sf-kind-post); --sf-on-kind: var(--eac-kind-post-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="event"] { --sf-kind: var(--sf-kind-event); --sf-on-kind: var(--eac-kind-event-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="meeting"] { --sf-kind: var(--sf-kind-meeting); --sf-on-kind: var(--eac-kind-meeting-on, var(--eac-surface-on-accent, #fff)); }
+/* A meeting series wears the meeting accent (same tokens, so same ratios). */
+[data-kind="series"] { --sf-kind: var(--sf-kind-meeting); --sf-on-kind: var(--eac-kind-meeting-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="workshop"] { --sf-kind: var(--sf-kind-workshop); --sf-on-kind: var(--eac-kind-workshop-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="service"] { --sf-kind: var(--sf-kind-service); --sf-on-kind: var(--eac-kind-service-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="product"] { --sf-kind: var(--sf-kind-product); --sf-on-kind: var(--eac-kind-product-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="questionnaire"] { --sf-kind: var(--sf-kind-questionnaire); --sf-on-kind: var(--eac-kind-questionnaire-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="poll"] { --sf-kind: var(--sf-kind-poll); --sf-on-kind: var(--eac-kind-poll-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="calendar"] { --sf-kind: var(--sf-kind-calendar); --sf-on-kind: var(--eac-kind-calendar-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="board"] { --sf-kind: var(--sf-kind-board); --sf-on-kind: var(--eac-kind-board-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="forum"] { --sf-kind: var(--sf-kind-forum); --sf-on-kind: var(--eac-kind-forum-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="gallery"] { --sf-kind: var(--sf-kind-gallery); --sf-on-kind: var(--eac-kind-gallery-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="compose"] { --sf-kind: var(--sf-kind-compose); --sf-on-kind: var(--eac-kind-compose-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="document"] { --sf-kind: var(--sf-kind-document); --sf-on-kind: var(--eac-kind-document-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="place"] { --sf-kind: var(--sf-kind-place); --sf-on-kind: var(--eac-kind-place-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="idea"] { --sf-kind: var(--sf-kind-idea); --sf-on-kind: var(--eac-kind-idea-on, var(--eac-surface-on-accent, #fff)); }
+[data-kind="neutral"],
+[data-kind=""]              { --sf-kind: var(--sf-kind-neutral); --sf-on-kind: var(--eac-kind-neutral-on, var(--sf-bg)); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE FACE
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.eac-face-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.eac-face {
+  /* --sf-kind comes from the [data-kind] rules above; a default here would
+     out-rank them (same specificity, later in the file). */
+  position: relative;
+  /* A grid item's min-width defaults to `auto`, which means "never narrower
+     than my content". A face carrying a tools row of three pills therefore
+     refused to shrink below the ~357px that row wanted, and burst out of a
+     312px track on a 360px phone — the page went 21px wider than the viewport
+     and the body's near-black ground showed down the right edge as a stripe.
+     The tools row wraps now (below) so the content can genuinely be narrower;
+     this is the half that lets the card follow it. */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: 210px;
+  /* 56px of top padding, not 20: the glyph medallion is absolutely positioned
+     at top:16 and stands 32px tall, so it occupies the first 48px of the card
+     while taking no space in the flow. A face is justify-content:flex-end, so
+     short content never reached it — but a face carrying a TALL preview (the
+     profile face's avatar and its two buttons) grew upward until the avatar
+     sat under the medallion. Reserving the medallion's own row is the fix
+     that does not depend on how tall any one preview happens to be. */
+  padding: 56px 20px 20px;
+  color: var(--sf-fg);
+  /* Not a flat fill. The kind's colour enters the card as a wash out of the
+     corner its mark sits in, so a tile is TINTED by what it is rather than
+     banded by it.
+     --eac-face-wash is the strength AT THE CORNER; it reaches zero well
+     before the text block, which keeps its measured contrast against the
+     card's own --sf-bg. 5% is the default because the tightest ink in the
+     network (amrit-canada's muted on its linen card) sits at 4.86:1 with no
+     wash at all, and a heavier tint would eat what little headroom that has.
+     An org whose ground has more room can raise it. */
+  background:
+    radial-gradient(
+      124% 96% at 0% 0%,
+      color-mix(in srgb, var(--sf-kind) var(--eac-face-wash, 5%), transparent),
+      transparent 64%
+    ),
+    var(--eac-face-bg, var(--sf-bg));
+  /* --sf-line, not --sf-rule: the strong rule is for heads and section
+     titles. On a card it drew a hard box, which is half of why a grid of
+     faces read as flat outlines. The lift below does that work instead. */
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius);
+  text-align: left;
+  font: inherit;
+  text-decoration: none;
+  /* A whisper of lift at rest, so faces read as objects ON the page rather
+     than rectangles drawn on it. */
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 10px 22px -18px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+/* The kind's edge, which the surface's masthead repeats — that repetition is
+   what makes the expansion read as the same object getting larger.
+   It was a solid 3px band across the whole top: a ribbon. Now it starts at
+   the mark and fades out before the halfway point, so the kind is still named
+   at a glance without the card wearing a stripe. */
+.eac-face::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--sf-kind),
+    color-mix(in srgb, var(--sf-kind) 34%, transparent) 40%,
+    transparent 66%
+  );
+  border-radius: var(--sf-radius) var(--sf-radius) 0 0;
+}
+
+.eac-face:not(.is-disabled):hover,
+.eac-face:not(.is-disabled):focus-within {
+  transform: translateY(-3px);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.05),
+    0 24px 44px -22px rgba(0, 0, 0, 0.34);
+  border-color: color-mix(in srgb, var(--sf-kind) 45%, var(--sf-line));
+}
+/* The mark fills on hover — the one moment the kind's colour goes solid. */
+.eac-face:not(.is-disabled):hover > .eac-face-glyph,
+.eac-face:not(.is-disabled):focus-within > .eac-face-glyph {
+  background: var(--sf-kind);
+  border-color: var(--sf-kind);
+  color: var(--sf-on-kind);
+}
+
+.eac-face--wide { grid-column: 1 / -1; min-height: 132px; }
+/* The dense form puts its glyph back IN the flow (below), so it reserves
+   nothing and keeps its own even padding. */
+.eac-face--small { min-height: 0; padding: 14px 16px; gap: 4px; }
+.eac-face.is-disabled { opacity: 0.55; }
+
+/* The whole face is a target, but the content stays inert so the face can
+   carry live regions (a month grid, a chat tail) that take clicks back. An
+   anchor cannot contain anchors and a button cannot contain buttons; a
+   stretched hit-area behind inert content can contain anything. */
+.eac-face-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border-radius: inherit;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.eac-face-hit:focus-visible {
+  outline: 2px solid var(--sf-kind);
+  outline-offset: 2px;
+}
+.eac-face.is-disabled .eac-face-hit { cursor: default; }
+
+.eac-face > :not(.eac-face-hit, .eac-face-glyph, .eac-face-cue) {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.eac-face > .eac-face-glyph,
+.eac-face > .eac-face-cue {
+  z-index: 1;
+  pointer-events: none;
+}
+/* Opt a region back in — the day cells of a calendar face, say. */
+.eac-face .eac-face-live,
+.eac-face .eac-face-live * { pointer-events: auto; }
+
+.eac-face-glyph {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--sf-kind);
+}
+/* Inside a face the glyph is a medallion, not a loose character: a tinted
+   tile with a hairline ring. That carries the kind's colour into the body of
+   the card, which is what lets the top edge above be a hairline instead of a
+   band. Scoped to a face's own child — the bare class is reused by the center
+   panels, sky-ui and the thread cards, which keep the plain glyph. */
+.eac-face > .eac-face-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  top: 16px;
+  left: 18px;
+  font-size: 1.05rem;
+  background: color-mix(in srgb, var(--sf-kind) 12%, var(--sf-bg));
+  border: 1px solid color-mix(in srgb, var(--sf-kind) 26%, transparent);
+  border-radius: max(var(--sf-radius), 5px);
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.eac-face--small > .eac-face-glyph {
+  position: static;
+  width: 26px;
+  height: 26px;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.eac-face-cue {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-family: var(--sf-font-record);
+  font-size: 0.95rem;
+  color: var(--sf-muted);
+  transition: color 160ms ease, transform 160ms ease;
+}
+/* In a face the cue is an affordance that only earns its ring on hover, so
+   the resting card is quiet and the hovered one clearly has somewhere to go. */
+.eac-face > .eac-face-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  top: 15px;
+  right: 15px;
+  font-size: 0.85rem;
+  color: var(--sf-faint);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease,
+    transform 180ms ease;
+}
+.eac-face:hover > .eac-face-cue,
+.eac-face:focus-within > .eac-face-cue {
+  color: var(--sf-kind);
+  border-color: color-mix(in srgb, var(--sf-kind) 32%, transparent);
+  background: color-mix(in srgb, var(--sf-kind) 9%, transparent);
+  transform: translateX(1px);
+}
+
+.eac-face-kicker {
+  font-family: var(--sf-font-record);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sf-fg);
+  font-weight: 600;
+}
+
+/* In a face the kicker steps back to the muted ink and takes a short rule in
+   the kind's colour, so the label reads as apparatus and the colour is
+   restated once more in the text block. The bare class keeps full ink for the
+   center panels and thread cards that also use it. */
+.eac-face > .eac-face-kicker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--sf-muted);
+}
+.eac-face > .eac-face-kicker::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--sf-kind);
+}
+
+.eac-face-title {
+  font-family: var(--sf-font-title);
+  font-size: 1.26rem;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  font-weight: 500;
+}
+.eac-face--small .eac-face-title { font-size: 1rem; }
+
+.eac-face-blurb {
+  color: var(--sf-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  max-width: 36ch;
+}
+
+.eac-face-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 0 4px;
+  font-size: 0.84rem;
+  /* Take the slack.
+     A grid row stretches every card to the height of the tallest — the
+     calendar, with its month — and a face bottom-aligns its content, so
+     every SHORTER card was leaving that difference as dead space above its
+     preview. On a three-card row led by a month grid that is 150px of
+     nothing at the top of two cards out of three, which is exactly the
+     "large amount of the top of the card not being used" it looked like.
+     The preview absorbs it instead, so a cover image gets taller and a list
+     gets more room rather than the card growing a void. */
+  flex: 1;
+  min-height: 0;
+}
+.eac-face-preview:empty { display: none; }
+/* Lists start at the top of the space; a single live region (the month grid,
+   the idea form) keeps its own alignment. */
+.eac-face-preview > * { flex: none; }
+.eac-face-preview::after { content: ""; flex: 1 1 0; min-height: 0; }
+/* …except where the preview IS one filling thing. */
+.eac-face-preview:has(> .eac-preview-cover)::after,
+.eac-face-preview:has(> .eac-face-live:only-child)::after { display: none; }
+
+/* Preview vocabulary — small, so faces agree on what a line looks like. */
+.eac-preview-line { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.eac-preview-line > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eac-preview-date {
+  flex: none;
+  font-family: var(--sf-font-record);
+  font-size: 0.7rem;
+  color: var(--sf-kind);
+  min-width: 5.2ch;
+}
+.eac-preview-cue {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sf-kind) 14%, transparent);
+  color: var(--sf-fg);
+  font-family: var(--sf-font-record);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+.eac-preview-empty { color: var(--sf-faint); font-style: italic; }
+/* A small action offered on a face, for the case where the face's own surface
+   is the wrong destination — "create one" when there is nothing to open.
+   Only reachable inside .eac-face-live. */
+.eac-preview-action {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border: 1px solid var(--sf-line);
+  border-radius: 999px;
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.eac-preview-action:hover,
+.eac-preview-action:focus-visible {
+  border-color: var(--sf-kind);
+  outline: none;
+}
+.eac-preview-cover {
+  width: 100%;
+  /* A floor, not a fixed height: the aspect ratio decides the minimum and the
+     image then grows into whatever slack the preview absorbed above. */
+  min-height: 0;
+  aspect-ratio: 16 / 7;
+  flex: 1;
+  object-fit: cover;
+  border-radius: var(--sf-radius-sm);
+  margin-bottom: 4px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE SURFACE (the dialog)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+dialog.eac-surface {
+  /* Tailwind's preflight zeroes dialog margins, which un-centres a modal.
+     Say it explicitly so the surface centres in every app. */
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sf-fg);
+  max-width: none;
+  max-height: none;
+  width: min(var(--sf-width, var(--sf-w-standard)), calc(100vw - 32px));
+  overflow: visible;
+}
+dialog.eac-surface[data-size="compact"]  { --sf-width: var(--sf-w-compact); }
+dialog.eac-surface[data-size="standard"] { --sf-width: var(--sf-w-standard); }
+dialog.eac-surface[data-size="wide"]     { --sf-width: var(--sf-w-wide); }
+dialog.eac-surface[data-size="full"]     { --sf-width: var(--sf-w-full); }
+
+/* `bare`: no window. The panel's paper, border, shadow and height cap all
+   come off, and the surface's own content is the only thing on the backdrop.
+   Width follows the viewport's height so round or square content fits without
+   scrolling. The surface must then supply its own close control. */
+/* 78vh, not 88: the bare surface stacks a date line, the controls and a link
+   around its content, and the whole column has to clear the viewport. */
+dialog.eac-surface[data-size="bare"] { --sf-width: min(92vw, 78vh); }
+/* The provider focuses the dialog on open. With a panel there the ring is
+   invisible against the paper; with none it draws a rectangle around content
+   that is meant to have no rectangle. Focus still moves — only the ring goes,
+   and only on this size. */
+dialog.eac-surface[data-size="bare"]:focus { outline: none; }
+dialog.eac-surface[data-size="bare"] .eac-surface-panel {
+  display: block;
+  max-height: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+dialog.eac-surface::backdrop {
+  background: var(--sf-scrim);
+  backdrop-filter: blur(3px);
+}
+
+/* Enter: rise and settle. Leave: fall away. Discrete transitions on `display`
+   and `overlay` let a native <dialog> animate at all. */
+dialog.eac-surface {
+  opacity: 0;
+  transform: translateY(10px) scale(0.985);
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
+}
+dialog.eac-surface[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  dialog.eac-surface[open] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+dialog.eac-surface::backdrop {
+  opacity: 0;
+  transition: opacity 200ms ease, display 220ms allow-discrete, overlay 220ms allow-discrete;
+}
+dialog.eac-surface[open]::backdrop { opacity: 1; }
+@starting-style {
+  dialog.eac-surface[open]::backdrop { opacity: 0; }
+}
+
+.eac-surface-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "head" "body" "foot";
+  max-height: min(88vh, 920px);
+  background: var(--sf-bg);
+  border: 1px solid var(--sf-rule);
+  border-radius: var(--sf-radius);
+  box-shadow: var(--sf-shadow);
+  overflow: hidden;
+  font-family: var(--sf-font-body);
+}
+
+/* ── masthead ── */
+
+.eac-surface-head {
+  grid-area: head;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px 14px 18px;
+  border-bottom: 2px solid var(--sf-kind);
+}
+
+.eac-surface-glyph {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--sf-radius-sm);
+  background: color-mix(in srgb, var(--sf-kind) 14%, transparent);
+  color: var(--sf-kind);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.eac-surface-headings { min-width: 0; }
+
+.eac-surface-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sf-font-record);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sf-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eac-surface-kicker .eac-surface-crumb {
+  color: var(--sf-fg);
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--sf-fg) 30%, transparent);
+  text-underline-offset: 3px;
+}
+.eac-surface-kicker .eac-surface-crumb:hover { text-decoration-color: var(--sf-kind); }
+.eac-surface-kicker .eac-surface-sep { color: var(--sf-faint); }
+
+.eac-surface-title {
+  margin: 2px 0 0;
+  font-family: var(--sf-font-title);
+  font-size: 1.22rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eac-surface-controls { display: flex; gap: 6px; align-items: center; }
+
+.eac-surface-iconbtn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.eac-surface-iconbtn:hover { border-color: var(--sf-fg); }
+.eac-surface-iconbtn:focus-visible { outline: 2px solid var(--sf-kind); outline-offset: 2px; }
+
+/* ── body (+ optional rail) ── */
+
+.eac-surface-body {
+  grid-area: body;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.eac-surface-body.has-rail {
+  grid-template-columns: minmax(0, 1fr) 272px;
+}
+@media (max-width: 760px) {
+  .eac-surface-body.has-rail { grid-template-columns: minmax(0, 1fr); }
+}
+
+.eac-surface-main { padding: 20px 22px 22px; min-width: 0; }
+.eac-surface-main.is-flush { padding: 0; }
+
+.eac-surface-rail {
+  padding: 20px 20px 22px;
+  border-left: 1px solid var(--sf-line);
+  background: var(--sf-bg-soft);
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  /* Stacked, the rail comes FIRST: when/where/who before the long description,
+     and a selected day's entries before six rows of grid. */
+  .eac-surface-rail { order: -1; border-left: 0; border-bottom: 1px solid var(--sf-line); }
+}
+
+/* ── footer / action bar ── */
+
+.eac-surface-foot {
+  grid-area: foot;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--sf-rule);
+  background: var(--sf-bg-soft);
+}
+.eac-surface-foot:empty { display: none; }
+.eac-surface-status {
+  font-family: var(--sf-font-record);
+  font-size: 0.74rem;
+  color: var(--sf-muted);
+  min-width: 0;
+}
+.eac-surface-status.is-error { color: var(--sf-danger); }
+.eac-surface-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+
+/* ── phones: a bottom sheet, same component ── */
+
+@media (max-width: 640px) {
+  dialog.eac-surface {
+    width: 100vw;
+    max-width: 100vw;
+    margin: auto 0 0;
+    transform: translateY(24px);
+  }
+  dialog.eac-surface[open] { transform: none; }
+  @starting-style {
+    dialog.eac-surface[open] { transform: translateY(24px); }
+  }
+  .eac-surface-panel {
+    max-height: 92dvh;
+    border-radius: var(--sf-radius) var(--sf-radius) 0 0;
+    border-bottom: 0;
+  }
+  .eac-surface-head { padding: 12px 12px 12px 16px; }
+  .eac-surface-title { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.eac-surface, dialog.eac-surface::backdrop, .eac-face, .eac-face-cue,
+  .eac-face > .eac-face-glyph {
+    transition: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   VOCABULARY inside a surface
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Buttons. Two weights and a quiet one; the primary takes the kind's colour. */
+.eac-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.eac-btn:hover { border-color: var(--sf-fg); }
+.eac-btn:focus-visible { outline: 2px solid var(--sf-kind); outline-offset: 2px; }
+.eac-btn:disabled, .eac-btn[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+/* `--sf-kind` is only defined on an element carrying [data-kind]. Used bare,
+   the declaration is INVALID and dropped wherever that is not true — a
+   composer rendered on a page rather than inside a kinded surface got a
+   transparent pill with white-on-white text, which reads as a gap rather than
+   a button. The surface-level accent is the fallback, and every `--sf-kind`
+   outside a [data-kind] subtree needs one. */
+.eac-btn--primary {
+  background: var(--eac-surface-primary, var(--sf-kind, var(--sf-accent)));
+  border-color: var(--eac-surface-primary, var(--sf-kind, var(--sf-accent)));
+  color: var(--eac-surface-on-primary, var(--sf-on-kind, var(--sf-on-accent, #fff)));
+}
+.eac-btn--primary:hover {
+  filter: brightness(0.94);
+  border-color: var(--eac-surface-primary, var(--sf-kind, var(--sf-accent)));
+}
+.eac-btn--quiet { border-color: transparent; color: var(--sf-muted); }
+.eac-btn--quiet:hover { border-color: transparent; color: var(--sf-fg); background: var(--sf-bg-soft); }
+.eac-btn--danger { color: var(--sf-danger); }
+.eac-btn--danger:hover { border-color: var(--sf-danger); }
+.eac-btn--done {
+  background: color-mix(in srgb, var(--sf-kind) 14%, transparent);
+  border-color: color-mix(in srgb, var(--sf-kind) 40%, transparent);
+}
+
+/* Facts: the registry entry about a thing — when, where, who is coming. */
+.eac-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 8px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.eac-facts dt {
+  font-family: var(--sf-font-record);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sf-fg);
+  font-weight: 600;
+  padding-top: 3px;
+}
+.eac-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.eac-facts dd .eac-chip { margin-left: 8px; }
+
+.eac-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sf-kind) 14%, transparent);
+  font-family: var(--sf-font-record);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
+}
+.eac-chip--warn { background: color-mix(in srgb, var(--sf-danger) 14%, transparent); color: var(--sf-danger); }
+
+.eac-surface-cover {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: var(--sf-radius-sm);
+  margin-bottom: 16px;
+}
+
+.eac-surface-lede {
+  margin: 0 0 14px;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--sf-muted);
+}
+
+.eac-surface-section {
+  margin: 0 0 18px;
+}
+.eac-surface-section > h3 {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--sf-rule);
+  font-family: var(--sf-font-record);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sf-fg);
+  font-weight: 600;
+}
+
+/* Prose inside a surface borrows the reading layer's tokens when article.css
+   is loaded, and falls back to sane values when it is not. */
+.eac-surface-prose {
+  font-family: var(--read-face-prose, var(--sf-font-body));
+  font-size: var(--eac-surface-prose-size, 1.02rem);
+  line-height: var(--read-leading, 1.6);
+  color: var(--sf-fg);
+  max-width: var(--read-measure, 66ch);
+}
+.eac-surface-prose > * + * { margin-top: 0.9em; }
+.eac-surface-prose p { margin: 0; }
+.eac-surface-prose img { max-width: 100%; border-radius: var(--sf-radius-sm); }
+.eac-surface-prose a { color: var(--sf-kind); }
+.eac-surface-prose h2, .eac-surface-prose h3 { font-family: var(--sf-font-title); line-height: 1.25; }
+.eac-surface-prose blockquote {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--sf-kind);
+  color: var(--sf-muted);
+}
+
+.eac-surface-record {
+  font-family: var(--sf-font-record);
+  font-size: 0.74rem;
+  color: var(--sf-muted);
+  letter-spacing: 0.02em;
+}
+
+.eac-surface-muted { color: var(--sf-muted); font-size: 0.9rem; }
+.eac-surface-error { color: var(--sf-danger); font-size: 0.88rem; }
+
+/* Loading: the head paints from the face's preview at once; the body shows
+   its shape while the record arrives. */
+.eac-skeleton {
+  display: grid;
+  gap: 10px;
+}
+.eac-skeleton > span {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--sf-bg-soft), color-mix(in srgb, var(--sf-fg) 9%, var(--sf-bg)), var(--sf-bg-soft));
+  background-size: 200% 100%;
+  animation: eac-shimmer 1.3s ease-in-out infinite;
+}
+.eac-skeleton > span:nth-child(2) { width: 82%; }
+.eac-skeleton > span:nth-child(3) { width: 64%; }
+.eac-skeleton > span.is-block { height: 120px; border-radius: var(--sf-radius-sm); }
+@keyframes eac-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .eac-skeleton > span { animation: none; } }
+
+/* Empty state, shared. */
+.eac-surface-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--sf-muted);
+  font-size: 0.92rem;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   OPTION GRID — the compose picker, and any "choose one of these" pane
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.eac-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.eac-options .eac-face { min-height: 118px; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CALENDAR
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Every var(--sf-kind) in the calendar carries the surface accent as a
+   fallback: the page-layout calendar (hubsite HubCalendar) sits outside any
+   [data-kind] subtree, where a bare var(--sf-kind) is invalid and drops —
+   today's circle went transparent and its white number vanished on cream
+   (2026-09-23). */
+.eac-cal { display: flex; flex-direction: column; gap: 10px; }
+
+.eac-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.eac-cal-head h3 {
+  margin: 0;
+  font-family: var(--sf-font-title);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.eac-cal-nav { display: flex; gap: 4px; }
+
+.eac-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.eac-cal-weekday {
+  text-align: center;
+  padding: 2px 0 6px;
+  border-bottom: 1px solid var(--sf-rule);
+  font-family: var(--sf-font-record);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sf-fg);
+  font-weight: 600;
+}
+.eac-cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  min-height: 64px;
+  padding: 6px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.eac-cal-day.is-pad { border-color: transparent; background: transparent; cursor: default; }
+.eac-cal-day.is-empty { background: var(--sf-bg-soft); }
+.eac-cal-day.is-past .eac-cal-num { color: var(--sf-faint); }
+.eac-cal-day:not(.is-pad):hover { border-color: color-mix(in srgb, var(--sf-kind, var(--sf-accent)) 60%, var(--sf-line)); }
+.eac-cal-day.is-selected { border-color: var(--sf-kind, var(--sf-accent)); box-shadow: inset 0 0 0 1px var(--sf-kind, var(--sf-accent)); }
+.eac-cal-day:focus-visible { outline: 2px solid var(--sf-kind, var(--sf-accent)); outline-offset: 1px; }
+
+.eac-cal-num {
+  font-family: var(--sf-font-record);
+  font-size: 0.72rem;
+  color: var(--sf-muted);
+  line-height: 1;
+}
+.eac-cal-day.has-events .eac-cal-num { color: var(--sf-fg); font-weight: 600; }
+.eac-cal-day.is-today .eac-cal-num {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sf-kind, var(--sf-accent));
+  color: var(--sf-on-kind, #fff);
+  font-weight: 600;
+}
+
+.eac-cal-pip {
+  display: block;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--sf-kind, var(--sf-accent)) 16%, transparent);
+  border-left: 2px solid var(--sf-kind, var(--sf-accent));
+  font-size: 0.66rem;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eac-cal-more { font-family: var(--sf-font-record); font-size: 0.62rem; color: var(--sf-muted); }
+
+@media (max-width: 640px) {
+  .eac-cal-day { min-height: 46px; padding: 4px; }
+  .eac-cal-pip { font-size: 0; height: 4px; padding: 0; border-left: 0; border-radius: 2px; }
+}
+
+/* Compact density — the face's month, dots instead of titles. */
+.eac-cal--compact .eac-cal-grid { gap: 1px; }
+.eac-cal--compact .eac-cal-day {
+  min-height: 0;
+  height: 26px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  border-radius: 4px;
+}
+.eac-cal--compact .eac-cal-day.is-empty { background: transparent; }
+.eac-cal--compact .eac-cal-day.has-events:hover { background: color-mix(in srgb, var(--sf-kind, var(--sf-accent)) 14%, transparent); }
+.eac-cal--compact .eac-cal-num { font-size: 0.66rem; }
+.eac-cal--compact .eac-cal-day.is-today .eac-cal-num { width: 16px; height: 16px; }
+.eac-cal--compact .eac-cal-dots { display: flex; gap: 2px; height: 4px; align-items: center; }
+.eac-cal--compact .eac-cal-dots > i { width: 4px; height: 4px; border-radius: 50%; background: var(--sf-kind, var(--sf-accent)); }
+.eac-cal--compact .eac-cal-weekday { font-size: 0.55rem; padding: 0 0 2px; }
+.eac-cal--compact .eac-cal-head h3 { font-size: 0.8rem; font-family: var(--sf-font-record); }
+
+/* The rail beside a calendar: one day's entries. */
+.eac-cal-rail-date {
+  margin: 0 0 12px;
+  font-family: var(--sf-font-title);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+.eac-occ-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.eac-occ {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.eac-occ:hover { border-color: color-mix(in srgb, var(--sf-kind) 60%, var(--sf-line)); }
+.eac-occ:focus-visible { outline: 2px solid var(--sf-kind); outline-offset: 2px; }
+.eac-occ-glyph { color: var(--sf-kind); font-size: 1rem; line-height: 1.2; }
+.eac-occ-title { display: block; font-weight: 500; font-size: 0.92rem; line-height: 1.3; }
+.eac-occ-meta { display: block; margin-top: 2px; font-family: var(--sf-font-record); font-size: 0.7rem; color: var(--sf-muted); }
+
+/* ── What a thread holds (migration 131) ───────────────────────────────────
+   The gathered band reuses `.eac-occ` wholesale, so an attachment and a
+   session are the same object at the same size. Two additions only.
+
+   `--static` is the row whose link was WITHHELD — a living document a
+   non-member may know about but not open, since that share grants write
+   access. It must not look disabled (nothing failed) and must not look
+   clickable (nothing will happen), so it keeps the full-contrast title and
+   loses only the pointer and the hover. */
+.eac-occ--static { cursor: default; }
+.eac-occ--static:hover { border-color: var(--sf-line); }
+
+/* Terms read as a run of words rather than a list, because that is what a
+   vocabulary is. Ink stays `--sf-fg` on a neutral ground rather than white on
+   the accent: an org accent is picked for its colour, not for its contrast,
+   and several on this network fall under 3:1 behind white text. */
+.eac-terms { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.eac-term {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--sf-line);
+  border-radius: 999px;
+  background: var(--sf-bg-soft);
+  color: var(--sf-fg);
+  font-size: 0.82rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+a.eac-term:hover { border-color: color-mix(in srgb, var(--sf-kind) 60%, var(--sf-line)); }
+a.eac-term:focus-visible { outline: 2px solid var(--sf-kind); outline-offset: 2px; }
+
+.eac-gathered-at { margin: 16px 0 0; }
+.eac-gathered-at a { color: inherit; }
+
+/* ── Arranging what a thread holds (the gather surface) ────────────────────
+   Its own input rather than `.eac-input`, which lives in wizard/fields.css —
+   a stylesheet a host has to import separately and several do not. A surface
+   that renders unstyled because of a sibling sheet is the exact failure this
+   package keeps hitting, so this one stands alone on surface tokens. */
+.eac-gather-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.eac-gather-input::placeholder { color: var(--sf-faint); }
+.eac-gather-input:focus-visible { border-color: var(--sf-kind); outline: 2px solid var(--sf-kind); outline-offset: 1px; }
+
+.eac-gather-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.eac-gather-add > .eac-gather-input { flex: 1 1 14rem; min-width: 0; }
+.eac-gather-rel { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--sf-muted); }
+.eac-gather-rel > .eac-gather-input { width: auto; padding: 8px 10px; font-size: 0.85rem; color: var(--sf-fg); }
+
+/* The held row is the same `.eac-occ` as everywhere else with its tools
+   beside it, so an attachment reads as the same object in both surfaces. */
+.eac-gather-held { display: flex; gap: 8px; align-items: center; }
+.eac-gather-held > .eac-occ { flex: 1 1 auto; min-width: 0; }
+.eac-gather-tools { display: flex; gap: 2px; flex: 0 0 auto; }
+.eac-gather-tools .eac-btn { padding: 4px 8px; font-size: 0.78rem; }
+@media (max-width: 520px) {
+  .eac-gather-held { flex-wrap: wrap; }
+  .eac-gather-tools { margin-left: auto; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   GALLERY
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.eac-gal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 8px;
+}
+.eac-gal-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg-soft);
+  overflow: hidden;
+  cursor: pointer;
+}
+.eac-gal-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 200ms ease; }
+.eac-gal-tile:hover img { transform: scale(1.03); }
+.eac-gal-tile:focus-visible { outline: 2px solid var(--sf-kind); outline-offset: 2px; }
+.eac-gal-tile.is-selected { box-shadow: inset 0 0 0 3px var(--sf-kind); }
+.eac-gal-tile.is-selected::after {
+  content: "✓";
+  position: absolute;
+  top: 6px; right: 6px;
+  display: grid; place-items: center;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--sf-kind);
+  color: var(--sf-on-kind, #fff);
+  font-size: 0.8rem;
+}
+.eac-gal-upload {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  aspect-ratio: 1 / 1;
+  border: 1px dashed color-mix(in srgb, var(--sf-kind) 60%, var(--sf-line));
+  border-radius: var(--sf-radius-sm);
+  background: color-mix(in srgb, var(--sf-kind) 6%, transparent);
+  color: var(--sf-kind);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-align: center;
+  padding: 8px;
+}
+.eac-gal-upload.is-dragging { background: color-mix(in srgb, var(--sf-kind) 16%, transparent); }
+.eac-gal-upload input { display: none; }
+.eac-gal-upload > b { font-size: 1.4rem; font-weight: 400; line-height: 1; }
+.eac-gal-name {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 14px 8px 6px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  color: #fff;
+  font-family: var(--sf-font-record);
+  font-size: 0.62rem;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.eac-gal-tile:hover .eac-gal-name, .eac-gal-tile:focus-visible .eac-gal-name { opacity: 1; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   COMPOSE
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.eac-compose-tier {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+.eac-compose-tier button {
+  border: 0;
+  background: none;
+  padding: 6px 10px;
+  color: var(--sf-muted);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  border-bottom: 1px dashed var(--sf-line);
+}
+.eac-compose-tier button:hover { color: var(--sf-fg); border-bottom-color: var(--sf-fg); }
+
+.eac-compose-prefill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 6px 10px;
+  border-radius: var(--sf-radius-sm);
+  background: color-mix(in srgb, var(--sf-kind) 10%, transparent);
+  font-family: var(--sf-font-record);
+  font-size: 0.72rem;
+  color: var(--sf-fg);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE WRITING ROOM — words on the left, the page on the right
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.eac-write {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: min(72vh, 760px);
+}
+.eac-write-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--sf-line);
+  background: var(--sf-bg-soft);
+}
+.eac-seg { display: inline-flex; border: 1px solid var(--sf-line); border-radius: 999px; padding: 2px; background: var(--sf-bg); }
+.eac-seg-btn {
+  border: 0;
+  background: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: var(--sf-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+/* The selected segment.
+   Both halves need the surface-level fallback. `--sf-kind` is only defined on
+   an element carrying [data-kind]; the writing room's bar does not, so the
+   background declaration was INVALID and dropped — leaving a transparent pill
+   — while the colour fell through to its own `#fff` default. The active
+   segment was white text on white, which is why "Side by side" looked like a
+   gap between two buttons even though that mode was the one running. */
+.eac-seg-btn.is-on {
+  background: var(--sf-kind, var(--sf-accent));
+  color: var(--sf-on-kind, var(--sf-on-accent, #fff));
+}
+.eac-seg-btn:focus-visible { outline: 2px solid var(--sf-kind); outline-offset: 1px; }
+
+.eac-write-panes { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.eac-write[data-view="split"] .eac-write-panes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.eac-write-editor { padding: 26px 26px 30px; min-width: 0; display: grid; gap: 14px; align-content: start; }
+.eac-write-preview {
+  min-width: 0;
+  padding: 30px 30px 40px;
+  border-left: 1px solid var(--sf-line);
+  background: var(--eac-write-preview-bg, var(--sf-bg));
+  overflow: auto;
+}
+.eac-write[data-view="preview"] .eac-write-preview { border-left: 0; }
+.eac-write-preview .eac-article { margin: 0 auto; }
+
+@media (max-width: 999px) {
+  .eac-write[data-view="split"] .eac-write-panes { grid-template-columns: minmax(0, 1fr); }
+  .eac-write[data-view="split"] .eac-write-preview { display: none; }
+  .eac-seg-btn--wide-only { display: none; }
+}
+
+/* Title and lede: fields that look like a page, not like inputs. */
+.eac-write-title,
+.eac-write-lede {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--sf-fg);
+  resize: none;
+  outline: none;
+  overflow: hidden;
+}
+.eac-write-title {
+  font-family: var(--sf-font-title);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.eac-write-lede {
+  font-size: 1.08rem;
+  line-height: 1.5;
+  color: var(--sf-muted);
+}
+.eac-write-title::placeholder, .eac-write-lede::placeholder { color: var(--sf-faint); }
+.eac-write-body { min-height: 260px; }
+.eac-write-settings { margin-top: 10px; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE PAGE — the same object, at page size
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.eac-surface-page { display: grid; gap: 12px; }
+.eac-surface-page-crumb { font-size: 0.9rem; color: var(--sf-muted); }
+.eac-surface-page-crumb a { color: inherit; text-decoration: none; }
+.eac-surface-page-crumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.eac-surface-panel--page { max-height: none; box-shadow: none; }
+/* The popup gets its ink from `dialog.eac-surface`; at page size there is no
+   dialog, so the panel names the ink for its own --sf-bg. Without this the
+   panel inherited the host page's ink: IFAC's dark-chrome #e8e3e4 on the
+   #fffdf8 card, 1.25:1 (series planner, 2026-10-10). */
+.eac-surface-panel--page { color: var(--sf-fg); }
+.eac-surface-panel--page .eac-surface-body { overflow: visible; }
+.eac-surface-panel--page .eac-surface-title { white-space: normal; font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
+.eac-surface-panel--page .eac-surface-head { padding: 18px 22px; align-items: start; }
+.eac-surface-panel--page .eac-surface-glyph { margin-top: 4px; }
+.eac-surface-panel--page .eac-surface-main { padding: 24px 26px 28px; }
+.eac-surface-panel--page .eac-surface-cover { max-height: 420px; }
+@media (max-width: 760px) { .eac-surface-panel--page .eac-surface-rail { order: -1; } }
+
+/* A row face: the feed listing's card, same vocabulary as a tile. */
+.eac-face--row { min-height: 0; justify-content: flex-start; gap: 8px; padding: 18px 20px 18px 24px; }
+.eac-face--row > .eac-face-glyph { position: static; width: 26px; height: 26px; font-size: 0.95rem; margin-bottom: 2px; }
+.eac-face--row .eac-face-title { font-size: 1.35rem; }
+.eac-face--row .eac-face-blurb { max-width: 68ch; }
+.eac-face--row .eac-face-preview { margin: 0 0 4px; }
+.eac-face--row::before {
+  inset: 0 auto 0 0;
+  width: 3px;
+  height: auto;
+  background: linear-gradient(
+    180deg,
+    var(--sf-kind),
+    color-mix(in srgb, var(--sf-kind) 34%, transparent) 46%,
+    transparent 78%
+  );
+  border-radius: var(--sf-radius) 0 0 var(--sf-radius);
+}
+.eac-face-cover { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; border-radius: var(--sf-radius-sm); margin: 0 0 6px; }
+.eac-face-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-family: var(--sf-font-record); font-size: 0.72rem; color: var(--sf-muted); }
+.eac-face-meta b { color: var(--sf-fg); font-weight: 600; }
+.eac-face-actions { display: flex; gap: 8px; margin-top: 10px; }
+.eac-face .eac-face-actions, .eac-face .eac-face-actions * { pointer-events: auto; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BOARD — the org's Kanban (Deck), as a surface and as a face preview
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.eac-board {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  min-height: min(62vh, 640px);
+}
+.eac-board-col {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 264px;
+  min-width: 0;
+  border: 2px solid color-mix(in srgb, var(--sf-fg) 28%, var(--sf-line));
+  border-radius: var(--sf-radius);
+  background: var(--sf-bg-soft);
+}
+.eac-board-col-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--sf-fg);
+  background: var(--sf-bg);
+  border-radius: var(--sf-radius) var(--sf-radius) 0 0;
+}
+.eac-board-col-head h3 {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--sf-font-record);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sf-fg);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.eac-board-count {
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: var(--sf-fg);
+  color: var(--sf-bg);
+  font-family: var(--sf-font-record);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+.eac-board-cards { display: grid; gap: 8px; padding: 10px; align-content: start; flex: 1; }
+.eac-board-card {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--sf-fg) 35%, var(--sf-line));
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.eac-board-card:hover { border-color: var(--sf-kind); box-shadow: 0 4px 14px -8px rgba(0, 0, 0, 0.3); }
+.eac-board-card:focus-visible { outline: 2px solid var(--sf-kind); outline-offset: 2px; }
+.eac-board-card.is-done .eac-board-card-title { text-decoration: line-through; color: var(--sf-muted); }
+.eac-board-card-title { font-weight: 500; font-size: 0.92rem; line-height: 1.35; }
+.eac-board-labels { display: flex; flex-wrap: wrap; gap: 4px; }
+.eac-board-label { padding: 1px 6px; border-radius: 3px; font-size: 0.66rem; font-weight: 600; line-height: 1.4; }
+.eac-board-card-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-family: var(--sf-font-record); font-size: 0.68rem; color: var(--sf-muted); }
+.eac-board-card-meta .is-overdue { color: var(--sf-danger); font-weight: 600; }
+.eac-board-empty { padding: 14px 6px; font-size: 0.8rem; color: var(--sf-muted); font-style: italic; }
+.eac-board-add {
+  margin: 0 10px 10px;
+  padding: 8px 10px;
+  border: 1px dashed color-mix(in srgb, var(--sf-fg) 35%, var(--sf-line));
+  border-radius: var(--sf-radius-sm);
+  background: transparent;
+  color: var(--sf-muted);
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+}
+.eac-board-add:hover { color: var(--sf-fg); border-color: var(--sf-fg); }
+.eac-board-add-form { display: grid; gap: 6px; margin: 0 10px 10px; }
+
+/* Face preview: the board at a glance — columns as bars, counts as numbers. */
+.eac-board-mini { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; align-items: end; min-height: 84px; }
+.eac-board-mini-col { display: grid; gap: 4px; align-content: end; min-width: 0; }
+.eac-board-mini-card { height: 9px; border-radius: 2px; background: color-mix(in srgb, var(--sf-fg) 78%, var(--sf-bg)); border-left: 2px solid var(--sf-kind); }
+.eac-board-mini-card.is-done { opacity: 0.35; }
+.eac-board-mini-name {
+  font-family: var(--sf-font-record);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sf-fg);
+  font-weight: 600;
+  border-top: 2px solid var(--sf-fg);
+  padding-top: 3px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.eac-board-mini-name b { float: right; font-weight: 700; }
+
+/* Card detail */
+.eac-board-detail { display: grid; gap: 14px; }
+.eac-board-comments { display: grid; gap: 10px; }
+.eac-board-comment { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--sf-line); border-radius: var(--sf-radius-sm); background: var(--sf-bg-soft); }
+.eac-board-comment-meta { font-family: var(--sf-font-record); font-size: 0.68rem; color: var(--sf-muted); }
+.eac-board-comment p { margin: 0; font-size: 0.92rem; white-space: pre-wrap; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE FORUM
+   The board seen from outside itself: a hub tile, and the popup it opens.
+   The board proper lives in @elkdonis/forum-ui and styles itself.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.eac-forum { display: grid; gap: 4px; }
+
+.eac-forum-unread {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px; margin-bottom: 10px; border-radius: var(--sf-radius-sm);
+  background: color-mix(in srgb, var(--sf-kind, var(--sf-accent)) 10%, transparent);
+  font-size: 0.9rem;
+}
+.eac-forum-unread b { font-variant-numeric: tabular-nums; }
+.eac-forum-unread-tools { display: flex; gap: 6px; }
+
+.eac-forum-feeds { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.eac-forum-feed {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 6px 10px; border-left: 3px solid var(--eac-forum-feed, var(--sf-line));
+  /* Anchors the stretched link below. */
+  position: relative;
+}
+.eac-forum-feed:hover { background: color-mix(in srgb, var(--sf-fg) 3%, transparent); }
+.eac-forum-feed-name { font-weight: 600; text-decoration: none; color: inherit; min-width: 0; }
+/* The whole row is the target, not just the words.
+   The <a> wraps only the feed's name; the count beside it and the row's own
+   padding sat outside the link, so most of a row that plainly looks clickable
+   did nothing. Stretching the anchor over the row with a pseudo-element gets
+   the hit area without restructuring the markup (an <a> wrapping the count
+   would put a second tab stop and a second announced link on every row).
+   The count keeps its own stacking context so it still paints above. */
+.eac-forum-feed-name::after { content: ""; position: absolute; inset: 0; }
+.eac-forum-feed-count { position: relative; }
+.eac-forum-feed:focus-within { outline: 2px solid var(--sf-kind, var(--sf-accent)); outline-offset: -2px; }
+.eac-forum-feed.is-unread .eac-forum-feed-name { font-weight: 700; }
+.eac-forum-feed-count { font-family: var(--sf-font-record); font-size: 0.72rem; color: var(--sf-muted); white-space: nowrap; }
+.eac-forum-feed-count b { color: var(--sf-kind, var(--sf-accent)); font-weight: 600; }
+.eac-forum-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px;
+  background: var(--sf-kind, var(--sf-accent)); vertical-align: middle;
+}
+
+.eac-forum-rows { list-style: none; margin: 0; padding: 0; display: grid; }
+.eac-forum-row { border-bottom: 1px solid var(--sf-line); }
+.eac-forum-row:last-child { border-bottom: 0; }
+.eac-forum-row-hit {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: baseline;
+  width: 100%; padding: 9px 6px; background: none; border: 0; font: inherit; color: inherit;
+  text-align: left; cursor: pointer;
+}
+.eac-forum-row-hit:hover { background: color-mix(in srgb, var(--sf-fg) 3%, transparent); }
+.eac-forum-row-glyph { color: var(--sf-kind, var(--sf-muted)); text-align: center; }
+.eac-forum-row-main { min-width: 0; display: grid; gap: 2px; }
+.eac-forum-row-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eac-forum-row.is-unread .eac-forum-row-title { font-weight: 700; }
+.eac-forum-row.is-unread .eac-forum-row-title::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  margin-right: 6px; background: var(--sf-accent); vertical-align: middle;
+}
+.eac-forum-row-meta { font-family: var(--sf-font-record); font-size: 0.7rem; color: var(--sf-muted); }
+.eac-forum-row-when { font-family: var(--sf-font-record); font-size: 0.7rem; color: var(--sf-faint); white-space: nowrap; }
+
+/* ── the face preview ───────────────────────────────────────────────────── */
+
+/* The face's glyph is absolutely positioned at its top-left, so a preview
+   that reaches the top of the card must clear it — the board's mini does the
+   same by bottom-aligning inside a fixed box. */
+/* Starts at the top of the card now and lists what it has, rather than
+   bottom-aligning three rows under a reserved medallion band. */
+.eac-forum-mini { display: grid; gap: 4px; align-content: start; }
+.eac-forum-mini-row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 6px; align-items: baseline; font-size: 0.82rem; }
+.eac-forum-mini-when { font-family: var(--sf-font-record); font-size: 0.64rem; color: var(--sf-faint); white-space: nowrap; }
+.eac-forum-mini-glyph { color: var(--sf-kind, var(--sf-muted)); font-size: 0.75rem; }
+.eac-forum-mini-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--sf-fg); }
+.eac-forum-mini-row.is-unread .eac-forum-mini-title { font-weight: 700; }
+.eac-forum-mini-feeds {
+  display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px;
+  font-family: var(--sf-font-record); font-size: 0.66rem; color: var(--sf-faint);
+}
+.eac-forum-mini-feeds .is-unread { color: var(--sf-accent); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE MORPH — a face grows into its surface
+   ══════════════════════════════════════════════════════════════════════════
+   This system's claim is that a face and a surface are the same object at two
+   sizes. That is only true if you can see it happen: opened from a face, the
+   panel starts on that face's rectangle and plays to its own.
+
+   FLIP, driven from SurfaceProvider's morphIn(), using the same `data-move`
+   vocabulary as the fold-card pen, which ports the transition this is
+   modelled on. Nothing else about the surface changes — the backdrop, the
+   focus trap and Escape are the native dialog's as before.
+
+   No origin (a deep link, `?surface=` on load, a calendar day) means nothing
+   to grow out of, and the plain rise-and-settle above still applies.
+   ========================================================================== */
+
+/* While morphing, the dialog's own entry transform stands down: two
+   transforms on the same box would fight over where it lands. */
+dialog.eac-surface[data-morph],
+dialog.eac-surface[data-morph][open] {
+  transform: none;
+  transition:
+    opacity 120ms ease,
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
+}
+@starting-style {
+  dialog.eac-surface[data-morph][open] { transform: none; }
+}
+
+.eac-surface-panel[data-move] {
+  transform-origin: top left;
+  will-change: transform;
+}
+
+/* One frame sitting exactly on the face that was clicked. */
+.eac-surface-panel[data-move="pending"] {
+  transition: none;
+  transform:
+    translate(calc(var(--sf-dx, 0) * 1px), calc(var(--sf-dy, 0) * 1px))
+    scale(var(--sf-dw, 1), var(--sf-dh, 1));
+}
+
+/* The panel's contents would squash under that scale, so they arrive after
+   the move rather than riding it — the face's own words are still on screen
+   underneath until they do. */
+.eac-surface-panel[data-move="pending"] > * {
+  opacity: 0;
+}
+
+.eac-surface-panel[data-move="moving"] {
+  transform: none;
+  transition: transform 340ms var(--sf-morph-easing, cubic-bezier(0.7, 0, 0.3, 1));
+}
+.eac-surface-panel[data-move="moving"] > * {
+  opacity: 1;
+  transition: opacity 220ms ease 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eac-surface-panel[data-move],
+  .eac-surface-panel[data-move] > * {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   The live faces: gallery, compose, profile, documents, ideas.
+
+   Everything below sits inside .eac-face-live, the one region of a face that
+   takes the pointer. Colours are the surface tokens throughout — never a fill
+   with white text over an org's raw accent, which is the pair that keeps
+   failing 4.5:1. Ink is --sf-fg or --sf-muted over --sf-bg; --sf-kind only
+   ever paints a hairline, a glyph or a tint.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.eac-preview-action:disabled {
+  opacity: 0.5;
+  cursor: default;
+  border-color: var(--sf-line);
+}
+.eac-preview-action--quiet { color: var(--sf-muted); border-color: transparent; }
+.eac-preview-action--quiet:hover { color: var(--sf-fg); }
+
+/* ── Gallery face: one image at a time, with ‹ › ─────────────────────────── */
+.eac-gal-face { gap: 6px; }
+.eac-gal-face-shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg-soft);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.eac-gal-face-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.eac-gal-face-shot:focus-visible { outline: 2px solid var(--sf-kind); outline-offset: 2px; }
+.eac-gal-face-skip { display: flex; align-items: center; gap: 8px; }
+.eac-gal-face-skip .eac-preview-action {
+  align-self: auto;
+  min-width: 28px;
+  padding: 2px 8px;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+.eac-gal-face-count {
+  font-family: var(--sf-font-record);
+  font-size: 0.68rem;
+  color: var(--sf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Compose face: the common kinds, on the tile ─────────────────────────── */
+.eac-compose-quick { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+.eac-compose-quick .eac-preview-action { align-self: auto; }
+
+/* ── Profile face: portrait, name, what is waiting ───────────────────────── */
+.eac-profile-face { gap: 8px; }
+.eac-profile-face-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.eac-profile-face-avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--sf-line);
+  background: var(--sf-bg-soft);
+}
+.eac-profile-face-avatar.is-empty {
+  display: grid;
+  place-items: center;
+  color: var(--sf-faint);
+  font-size: 1.1rem;
+}
+.eac-profile-face-lines { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.eac-profile-face-name {
+  font-family: var(--sf-font-title);
+  font-size: 1rem;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eac-profile-face-doors { display: flex; flex-wrap: wrap; gap: 6px; }
+.eac-profile-face-doors .eac-preview-action { align-self: auto; }
+
+/* ── Documents face: the current living doc, or the scrap offer ──────────── */
+.eac-doc-face { gap: 6px; }
+.eac-doc-face-current {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid var(--sf-line);
+  border-left: 3px solid var(--sf-kind);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg-soft);
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+.eac-doc-face-current:hover { border-color: var(--sf-kind); }
+.eac-doc-face-title {
+  font-family: var(--sf-font-title);
+  font-size: 0.98rem;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eac-doc-face-snippet {
+  color: var(--sf-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.eac-doc-face-offer { display: flex; flex-wrap: wrap; gap: 6px; }
+.eac-doc-face-offer .eac-preview-action { align-self: auto; }
+
+/* ── Ideas face: the face IS the form ───────────────────────────────────── */
+.eac-idea-face { gap: 6px; }
+.eac-idea-form { display: flex; gap: 6px; align-items: stretch; }
+.eac-idea-form .eac-preview-action { align-self: auto; flex: none; }
+.eac-idea-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--sf-line);
+  border-radius: 999px;
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  font-size: 0.78rem;
+}
+.eac-idea-input::placeholder { color: var(--sf-faint); }
+.eac-idea-input:focus { border-color: var(--sf-kind); outline: none; }
+.eac-idea-error { color: var(--sf-danger); font-size: 0.74rem; }
+.eac-idea-row {
+  padding-left: 12px;
+  position: relative;
+  color: var(--sf-muted);
+  font-size: 0.8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eac-idea-row::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--sf-kind);
+  font-size: 0.62rem;
+}
+
+/* ── Documents surface ──────────────────────────────────────────────────── */
+.eac-doc-start { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.eac-doc-label {
+  font-family: var(--sf-font-record);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--sf-muted);
+}
+.eac-doc-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.eac-doc-input:focus { border-color: var(--sf-kind); outline: none; }
+.eac-doc-hint { margin: 0; color: var(--sf-muted); font-size: 0.8rem; line-height: 1.55; }
+.eac-doc-subhead {
+  margin: 0 0 8px;
+  font-family: var(--sf-font-record);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--sf-muted);
+  font-weight: 400;
+}
+.eac-doc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.eac-doc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg-soft);
+}
+.eac-doc-open {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 10px;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+  flex: 1 1 20rem;
+}
+.eac-doc-glyph { grid-row: 1 / span 3; align-self: start; color: var(--sf-kind); }
+.eac-doc-name { font-family: var(--sf-font-title); font-size: 1rem; line-height: 1.25; }
+.eac-doc-open:hover .eac-doc-name { color: var(--sf-kind); }
+.eac-doc-snippet {
+  color: var(--sf-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.eac-doc-meta { font-family: var(--sf-font-record); font-size: 0.7rem; color: var(--sf-muted); }
+/* Remove-from-list. Quiet by default and only declares itself on hover: it is
+   the one destructive control in a row of neutral ones, and it should be
+   findable rather than prominent. --sf-danger is each host's own. */
+.eac-doc-remove {
+  flex: none;
+  padding: 5px 10px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: transparent;
+  color: var(--sf-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.eac-doc-remove:hover:not(:disabled),
+.eac-doc-remove:focus-visible {
+  border-color: var(--sf-danger);
+  color: var(--sf-danger);
+}
+.eac-doc-remove:disabled { opacity: 0.5; cursor: default; }
+
+.eac-doc-assign { display: flex; align-items: center; gap: 6px; flex: none; }
+.eac-doc-assign select {
+  padding: 5px 8px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  font-size: 0.82rem;
+  max-width: 16rem;
+}
+
+/* The whiteboard's own two status lines, while the scene loads or fails.
+   Plain CSS rather than the Tailwind classes the amrit-local version used:
+   this component is shared now, and `text-muted-foreground` renders as
+   nothing in ifac and artdirect. */
+.eac-board-note {
+  margin: 0;
+  padding: 18px 20px;
+  font-size: 0.88rem;
+  color: var(--sf-muted);
+}
+
+/* The canvas box. Inside the popup it takes most of the viewport and no
+   less than 420px; a `height` prop sets an inline height that beats this. */
+.eac-whiteboard-canvas {
+  position: relative;
+  height: 70vh;
+  min-height: 420px;
+}
+
+/* "Save to…" / "Export image…" chooser over the canvas (WhiteboardCanvas,
+   2026-10-10): Nextcloud or this computer. Inks are --sf-fg / --sf-muted on
+   --sf-bg; the filled option is --sf-accent with --sf-on-accent. */
+.eac-wb-chooser {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--sf-scrim);
+}
+.eac-wb-panel {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 440px);
+  padding: 18px 20px 20px;
+  color: var(--sf-fg);
+  background: var(--sf-bg);
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius);
+  box-shadow: var(--sf-shadow);
+  font-family: var(--sf-font-body);
+}
+.eac-wb-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.eac-wb-panel-head h2 { margin: 0; font-family: var(--sf-font-title); font-size: 1.2rem; font-weight: 600; }
+.eac-wb-close {
+  width: 32px; height: 32px; border: 0; border-radius: var(--sf-radius-sm);
+  background: none; color: var(--sf-fg); font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.eac-wb-close:hover { background: var(--sf-bg-soft); }
+.eac-wb-field { display: grid; gap: 4px; font-size: 0.9rem; color: var(--sf-muted); }
+.eac-wb-field input {
+  min-height: 38px; padding: 6px 10px; font: inherit; font-size: 1rem; color: var(--sf-fg);
+  background: var(--sf-bg); border: 1px solid var(--sf-muted); border-radius: var(--sf-radius-sm);
+}
+.eac-wb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.eac-wb-seg { display: inline-flex; padding: 2px; border: 1px solid var(--sf-muted); border-radius: 999px; }
+.eac-wb-seg button {
+  padding: 4px 14px; border: 0; border-radius: 999px; font: inherit; font-size: 0.85rem;
+  background: none; color: var(--sf-fg); cursor: pointer;
+}
+.eac-wb-seg button[aria-pressed="true"] { background: var(--sf-fg); color: var(--sf-bg); }
+.eac-wb-check { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; }
+.eac-wb-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.eac-wb-option {
+  display: grid; gap: 2px; padding: 12px 14px; text-align: left; font: inherit; cursor: pointer;
+  color: var(--sf-fg); background: var(--sf-bg); border: 1px solid var(--sf-muted); border-radius: var(--sf-radius);
+}
+.eac-wb-option span { font-size: 0.85rem; color: var(--sf-muted); }
+.eac-wb-option:hover { border-color: var(--sf-fg); }
+.eac-wb-option--primary { color: var(--sf-on-accent); background: var(--sf-accent); border-color: var(--sf-accent); }
+.eac-wb-option--primary span { color: var(--sf-on-accent); opacity: 0.85; }
+.eac-wb-option:disabled { opacity: 0.6; cursor: progress; }
+.eac-wb-option:focus-visible, .eac-wb-close:focus-visible, .eac-wb-seg button:focus-visible {
+  outline: 3px solid var(--sf-fg); outline-offset: 2px;
+}
+.eac-wb-result { margin: 0; font-size: 0.9rem; color: var(--sf-fg); }
+.eac-wb-result.is-error { color: var(--sf-danger); }
+
+/* The Nextcloud card inside Excalidraw's own "Save to…" dialog. */
+.eac-wb-card { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 8px; }
+.eac-wb-card h3 { margin: 0; font-size: 1rem; }
+.eac-wb-card p { margin: 0; font-size: 0.85rem; }
+.eac-wb-btn {
+  padding: 8px 14px; font: inherit; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--sf-accent); background: var(--sf-bg); color: var(--sf-fg);
+}
+.eac-wb-btn--primary { background: var(--sf-accent); color: var(--sf-on-accent); }
+
+/* The dedicated page (`fullPage`). No card: the board sits straight on the
+   page ground, and the canvas fills the viewport less the chrome above it —
+   the page's own heading row plus any site header. A host sets
+   `--eac-whiteboard-chrome` on `.eac-whiteboard-page` to match its header. */
+.eac-whiteboard-page {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+}
+.eac-whiteboard-page .eac-whiteboard-canvas {
+  height: calc(100dvh - var(--eac-whiteboard-chrome, 7rem));
+  min-height: 420px;
+}
+
+/* The page's heading row: the org as a kicker, the title, and the way back
+   to the hub. Kept to one short band so the canvas gets the viewport. Inks
+   are --sf-fg / --sf-muted over --sf-bg, the pair surface.css measures. */
+.eac-whiteboard-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 20px 10px;
+  border-bottom: 1px solid var(--sf-line);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+}
+.eac-whiteboard-page-kicker {
+  margin: 0 0 2px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sf-muted);
+}
+.eac-whiteboard-page-title {
+  margin: 0;
+  font-family: var(--sf-font-title);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.eac-whiteboard-page-back {
+  flex: none;
+  padding: 4px 12px;
+  border: 1px solid var(--sf-line);
+  border-radius: 999px;
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+.eac-whiteboard-page-back:hover,
+.eac-whiteboard-page-back:focus-visible {
+  border-color: var(--sf-accent);
+  outline: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE TOOLS ROW, and the header-led face.
+
+   The top band of a face was the kind's medallion: a tinted 32px tile
+   restating a kind that the card's accent, kicker and title already say. On
+   a grid of a dozen tiles that is a dozen of the most reachable corners spent
+   on ornament. `tools` takes that band instead, and a face that passes one
+   gets its most useful control there.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* The title block is a wrapper now (it used to be three loose children of the
+   flex column), so it has to reproduce the column it was taking part in. */
+.eac-face-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Absolute, in the band the padding already reserves — so a face with tools
+   and a face with a medallion keep their titles on the same baseline, and a
+   taller control cannot push the card's content down. */
+.eac-face-tools {
+  /* IN THE FLOW, not floating over it.
+     This was absolutely positioned in the band the padding reserved, on the
+     theory that it would keep titles on a common baseline. What it actually
+     did was sit ON TOP of whatever the preview drew — the meeting's cover
+     image, the calendar's month — so the row that was supposed to claim the
+     top of the card was overlapping the card's content instead, and the
+     content was no larger for it. As the first item of the column it takes
+     the top, the preview below it takes the rest, and the title still ends
+     up at the foot because the preview is what grows. */
+  display: flex;
+  align-items: center;
+  /* Wraps, because a row that cannot wrap has a min-content width equal to the
+     SUM of its controls, and that sum is what a narrow phone cannot afford.
+     Two short lines of pills is the right answer there; on any normal width
+     this changes nothing. */
+  flex-wrap: wrap;
+  row-gap: 6px;
+  gap: 8px;
+  min-width: 0;
+  flex: none;
+  margin-bottom: 8px;
+}
+
+/* A face reading top-down: the title leads and the live content follows it,
+   rather than the content leading and the title settling underneath. */
+.eac-face--header {
+  justify-content: flex-start;
+}
+
+.eac-face--header .eac-face-preview {
+  /* The preview is the point of a header-led face, so it takes the room the
+     footer layout gives the title block. */
+  margin-top: 10px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* The 56px band exists to clear the absolutely-positioned medallion. A card
+   with tools has no medallion and its row is in the flow, so the band is
+   pure waste there — and it was most of the "top of the card not being
+   used". A header-led card has no medallion either. */
+.eac-face--tools,
+.eac-face--header {
+  padding-top: 18px;
+}
+
+/* --- the controls a tools row tends to hold ----------------------------- *
+   Deliberately plain: a face is not a form, and anything richer than these
+   three shapes is a sign the control belongs in the surface instead. */
+
+.eac-face-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--sf-line);
+  border-radius: 999px;
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  font-size: 0.76rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.eac-face-tool:hover,
+.eac-face-tool:focus-visible {
+  border-color: var(--sf-kind);
+  color: var(--sf-kind);
+  outline: none;
+}
+
+.eac-face-tool:focus-visible {
+  outline: 2px solid var(--sf-kind);
+  outline-offset: 2px;
+}
+
+.eac-face-tool[aria-pressed="true"],
+.eac-face-tool.is-on {
+  background: var(--sf-kind);
+  border-color: var(--sf-kind);
+  color: var(--sf-on-kind);
+}
+
+.eac-face-tool:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* A two-position switch — "mine / the group's". One control, not two
+   buttons, so it reads as a single state with two sides. */
+.eac-face-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--sf-line);
+  border-radius: 999px;
+  background: var(--sf-bg-soft);
+}
+
+.eac-face-switch > button {
+  padding: 3px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sf-muted);
+  font: inherit;
+  font-size: 0.74rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.eac-face-switch > button[aria-pressed="true"] {
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.eac-face-switch > button:focus-visible {
+  outline: 2px solid var(--sf-kind);
+  outline-offset: 1px;
+}
+
+/* A text entry in the tools row — the board's quick-add. */
+.eac-face-tool-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  font-size: 0.78rem;
+}
+
+.eac-face-tool-input:focus-visible {
+  outline: 2px solid var(--sf-kind);
+  outline-offset: 1px;
+  border-color: var(--sf-kind);
+}
+
+.eac-face-tool-label {
+  font-family: var(--sf-font-record);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sf-muted);
+  white-space: nowrap;
+}
+
+/* --- the ideas face's latest rows --------------------------------------- *
+   Links now, not text: each idea carries the href of its own thread, and the
+   obvious thing to do with a proposal is go and read the replies. */
+
+.eac-idea-latest {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;      /* sits at the foot of a header-led face */
+  padding-top: 8px;
+  border-top: 1px solid var(--sf-line);
+}
+
+a.eac-idea-row {
+  color: var(--sf-fg);
+  text-decoration: none;
+}
+
+a.eac-idea-row:hover,
+a.eac-idea-row:focus-visible {
+  color: var(--sf-kind);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* --- the documents face's directory ------------------------------------- */
+
+.eac-doc-dir {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.eac-doc-dir-row {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 4px;
+  margin: 0 -4px;
+  border-radius: var(--sf-radius-sm);
+  color: var(--sf-fg);
+  font-size: 0.83rem;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.eac-doc-dir-row:hover,
+.eac-doc-dir-row:focus-visible {
+  background: var(--sf-bg-soft);
+  outline: none;
+}
+
+.eac-doc-dir-row:focus-visible {
+  outline: 2px solid var(--sf-kind);
+  outline-offset: -2px;
+}
+
+.eac-doc-dir-glyph {
+  color: var(--sf-kind);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.eac-doc-dir-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eac-doc-dir-when {
+  font-family: var(--sf-font-record);
+  font-size: 0.68rem;
+  color: var(--sf-faint);
+  white-space: nowrap;
+}
+
+/* --- the files face's thumbnails ---------------------------------------- *
+   A media drive should show its media. A column of filenames differing only
+   in their extension is the one thing a picture can replace outright. */
+
+.eac-file-grid-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.eac-file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.eac-file-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.eac-file-thumb {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg-soft);
+  color: var(--sf-kind);
+  font-size: 1.1rem;
+}
+
+.eac-file-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eac-file-name {
+  font-size: 0.66rem;
+  line-height: 1.25;
+  color: var(--sf-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE STANDING MEETING'S CARD — a light, an answer, and last week.
+
+   Three controls that only this face draws, all inside the tools row or the
+   preview, both of which are .eac-face-live. Colours are the surface tokens
+   except for the three lights, which cannot be: a status light has to mean
+   green, amber and red to everyone, on an org's own ground.
+
+   MEASURED. Each light is a non-text indicator, so 3:1 is the floor (WCAG
+   1.4.11), and each has to clear it on every ground this card sits on —
+   white, amrit-canada's linen (#faf7f2), IFAC's card (#fbf8f3) and the two
+   dark hub skins (#14161a, #1f2229):
+
+     --eac-light-green  #2f8f4e   4.07 / 3.81 / 3.84 / 4.45 / 3.91
+     --eac-light-amber  #b0761a   3.85 / 3.60 / 3.64 / 4.70 / 4.13
+     --eac-light-red    #d1483a   4.47 / 4.18 / 4.22 / 4.05 / 3.56
+
+   Colour is never the only carrier (WCAG 1.4.1): the dot always sits beside
+   a WORD, the reason is the control's accessible name and its `title`, and
+   the same reason appears as text on hover AND on keyboard focus.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --eac-light-green: #2f8f4e;
+  --eac-light-amber: #b0761a;
+  --eac-light-red: #d1483a;
+}
+
+/* The tools row holds two popovers; it has to out-stack the preview, which
+   is a later sibling at the same z-index. */
+.eac-face .eac-face-tools {
+  z-index: 3;
+}
+
+/* ── The light ──────────────────────────────────────────────────────────── */
+
+.eac-light {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.eac-light-btn {
+  gap: 7px;
+  padding-left: 8px;
+}
+
+.eac-light-btn.is-static {
+  cursor: default;
+}
+
+.eac-light-btn.is-static:hover {
+  border-color: var(--sf-line);
+  color: var(--sf-fg);
+}
+
+.eac-light-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  /* A hairline of the card's own ink around the dot, so it still reads as a
+     disc on a ground close to its own value. */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sf-fg) 22%, transparent);
+}
+
+.eac-light-dot--green { background: var(--eac-light-green); }
+.eac-light-dot--yellow { background: var(--eac-light-amber); }
+.eac-light-dot--red { background: var(--eac-light-red); }
+
+.eac-light-word {
+  font-family: var(--sf-font-record);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Why it is what it is. Hidden until the control is hovered OR focused — a
+   keyboard user learns nothing from hover, which is the usual way this
+   pattern fails. */
+.eac-light-why {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 5;
+  max-width: 260px;
+  padding: 6px 9px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  box-shadow: var(--sf-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 120ms ease;
+  pointer-events: none;
+}
+
+.eac-light:hover > .eac-light-why,
+.eac-light-btn:focus-visible ~ .eac-light-why {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ── Will you make it? ──────────────────────────────────────────────────── */
+
+.eac-rsvp {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.eac-rsvp-btn {
+  min-width: 0;
+}
+
+.eac-rsvp-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eac-rsvp-thumb {
+  flex: none;
+  font-size: 0.7em;
+  line-height: 1;
+}
+
+/* A yes and a no are told apart by the mark and the words; the tint is the
+   third carrier, not the only one, and stays faint enough that --sf-fg over
+   it keeps the contrast it was measured at. */
+.eac-rsvp-btn.is-yes {
+  border-color: color-mix(in srgb, var(--eac-light-green) 55%, var(--sf-line));
+  background: color-mix(in srgb, var(--eac-light-green) 9%, var(--sf-bg));
+}
+
+.eac-rsvp-btn.is-no {
+  border-color: color-mix(in srgb, var(--eac-light-red) 45%, var(--sf-line));
+  background: color-mix(in srgb, var(--eac-light-red) 8%, var(--sf-bg));
+}
+
+/* ── The menus ──────────────────────────────────────────────────────────── */
+
+.eac-face-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 232px;
+  max-width: 300px;
+  padding: 6px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius);
+  background: var(--sf-bg);
+  box-shadow: var(--sf-shadow);
+}
+
+.eac-face-menu-head {
+  padding: 4px 8px 6px;
+}
+
+.eac-face-menu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--sf-radius-sm);
+  background: transparent;
+  color: var(--sf-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.eac-face-menu-item:hover,
+.eac-face-menu-item:focus-visible {
+  background: var(--sf-bg-soft);
+  outline: none;
+}
+
+.eac-face-menu-item:focus-visible {
+  outline: 2px solid var(--sf-kind);
+  outline-offset: -2px;
+}
+
+.eac-face-menu-item[aria-current="true"] {
+  background: color-mix(in srgb, var(--sf-kind) 12%, transparent);
+}
+
+.eac-face-menu-item:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.eac-face-menu-item > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.eac-face-menu-label {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.eac-face-menu-note {
+  display: block;
+  color: var(--sf-muted);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.eac-face-menu-item--quiet .eac-face-menu-label {
+  color: var(--sf-muted);
+}
+
+.eac-face-menu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px 2px;
+  border-top: 1px solid var(--sf-line);
+  margin-top: 4px;
+}
+
+.eac-face-menu-field .eac-face-tool-input {
+  flex: none;
+}
+
+/* The light's own menu hangs off the left edge; the RSVP's is wider than its
+   button and would otherwise run past the card. */
+.eac-rsvp-menu {
+  left: auto;
+  right: 0;
+}
+
+/* One option, plus its "Promise?" checkbox when it has one (next_time only).
+   The option button still takes the click for the ordinary case; the
+   checkbox is a second, independent control beside it. */
+.eac-rsvp-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.eac-rsvp-menu-row .eac-face-menu-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.eac-rsvp-promise {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.eac-rsvp-promise-cap {
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sf-muted);
+  white-space: nowrap;
+}
+
+/* ── Paging back ────────────────────────────────────────────────────────── */
+
+.eac-meet-pager {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: auto;
+  flex: none;
+}
+
+.eac-meet-arrow {
+  padding: 4px 8px;
+  line-height: 1;
+}
+
+/* What last time produced. Each row opens that one file as a surface layer;
+   nothing here navigates off the hub. */
+.eac-meet-mats {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  margin-top: 2px;
+}
+
+.eac-meet-mat {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: var(--sf-radius-sm);
+  background: transparent;
+  color: var(--sf-fg);
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.eac-meet-mat:hover,
+.eac-meet-mat:focus-visible {
+  background: var(--sf-bg-soft);
+  outline: none;
+}
+
+.eac-meet-mat:focus-visible {
+  outline: 2px solid var(--sf-kind);
+  outline-offset: -2px;
+}
+
+.eac-meet-mat-glyph {
+  flex: none;
+  color: var(--sf-kind);
+}
+
+.eac-meet-mat-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Who is running this one, on the face itself.
+
+   "No host yet" is styled as the LOUDER of the two states, not the quieter.
+   It is the one that needs somebody to act, and a rota whose gaps are the
+   faintest thing on the card is a rota nobody fills. */
+.eac-meet-host {
+  font-size: 0.82rem;
+  color: var(--sf-muted);
+}
+
+.eac-meet-host--unassigned {
+  color: var(--sf-accent);
+  font-weight: 600;
+}
+
+/* ── The rota, in its surface ──────────────────────────────────────────── */
+
+.eac-rota-intro,
+.eac-rota-empty {
+  margin: 0 0 12px;
+  color: var(--sf-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.eac-rota {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.eac-rota__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  /* Wraps so a date and its picker stack on a phone rather than the select
+     being squeezed to a few characters. */
+  flex-wrap: wrap;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--sf-line);
+}
+
+.eac-rota__row:last-child {
+  border-bottom: 0;
+}
+
+.eac-rota__when {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-size: 0.92rem;
+}
+
+.eac-rota__flag {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sf-faint);
+}
+
+/* Host and co-host side by side; wraps under the date on a phone. */
+.eac-rota__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.eac-rota__pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A member's self-serve door onto their own row — "I'll host this one" /
+   "Step down" — the same tool style as the card's other buttons. */
+.eac-rota__self {
+  white-space: nowrap;
+}
+
+.eac-rota__pick-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sf-muted);
+}
+
+.eac-rota__pick .eac-input {
+  min-width: 170px;
+}
+
+/* A past occurrence. Quieter than the plan — it is history — but its record
+   control has to stay findable, so the row dims and the button does not. */
+.eac-rota__row--past {
+  opacity: 0.78;
+}
+
+.eac-rota__row--past:focus-within,
+.eac-rota__row--past:hover {
+  opacity: 1;
+}
+
+/* The record opens BELOW the row, spanning it: a note field beside a date in
+   a flex row would be two characters wide. */
+.eac-rota__record {
+  flex: 1 0 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius);
+  background: var(--sf-bg-soft);
+}
+
+.eac-rota__record-head {
+  margin: 0 0 10px;
+  color: var(--sf-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.eac-rota__people {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eac-rota__people label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+/* Where the name came from. Never the same weight as the name: it is a
+   qualifier on somebody else's evidence, not a fact about the person. */
+.eac-rota__people em {
+  font-style: normal;
+  font-size: 0.76rem;
+  color: var(--sf-faint);
+}
+
+.eac-rota__note {
+  display: block;
+}
+
+.eac-rota__note > span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sf-muted);
+}
+
+.eac-rota__note textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.eac-rota__record-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.eac-rota__save {
+  background: var(--sf-accent);
+  color: var(--sf-on-accent);
+  border-color: var(--sf-accent);
+}
+
+.eac-rota__problem {
+  margin: 8px 0 0;
+  color: var(--sf-danger);
+  font-size: 0.85rem;
+}
+
+.eac-rota__host {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.eac-rota__host--none {
+  font-weight: 500;
+  color: var(--sf-accent);
+}
+
+.eac-meet-note {
+  color: var(--sf-muted);
+  font-size: 0.74rem;
+}
+
+/* ── One material, expanded ─────────────────────────────────────────────── */
+
+.eac-material {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.eac-material-image,
+.eac-material-player {
+  max-width: 100%;
+  max-height: 68vh;
+  border-radius: var(--sf-radius-sm);
+}
+
+.eac-material-audio {
+  width: 100%;
+}
+
+.eac-material-frame {
+  width: 100%;
+  height: 68vh;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg-soft);
+}
+
+.eac-material-note {
+  color: var(--sf-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* The calendar's "next thing on" pill: a date and a title that has to fit
+   whatever room the tools row has left. */
+.eac-face-tool-when {
+  font-family: var(--sf-font-record);
+  color: var(--sf-muted);
+  flex: none;
+}
+
+.eac-face-tool-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The document field and its Create button, on one line. */
+.eac-doc-start-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.eac-doc-start-row > .eac-doc-input {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 460px) {
+  .eac-doc-start-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* --- the calendar's "next" banner ---------------------------------------- *
+   Spans the tools band rather than sitting in it as a chip, so the month grid
+   below keeps its height. Three facts on one line, ellipsised from the title
+   end because the day and time must never be the part that gets cut. */
+
+.eac-cal-next {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--sf-line);
+  border-left: 3px solid var(--sf-kind);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg-soft);
+  color: var(--sf-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.eac-cal-next:hover,
+.eac-cal-next:focus-visible {
+  border-color: var(--sf-kind);
+  background: var(--sf-bg);
+  outline: none;
+}
+
+.eac-cal-next:focus-visible {
+  outline: 2px solid var(--sf-kind);
+  outline-offset: 2px;
+}
+
+.eac-cal-next-rubric {
+  flex: none;
+  font-family: var(--sf-font-record);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sf-kind);
+}
+
+.eac-cal-next-when {
+  flex: none;
+  font-family: var(--sf-font-record);
+  font-size: 0.7rem;
+  color: var(--sf-muted);
+}
+
+.eac-cal-next-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+/* The month then starts below the banner rather than under a medallion. */
+.eac-face--tools .eac-cal--compact {
+  margin-top: 2px;
+}
+
+/* The meeting card's pager, now a worded control. */
+.eac-meet-back {
+  margin-left: auto;
+  flex: none;
+}
+
+/* --- walking into a section, inside the popup ---------------------------- */
+
+.eac-forum-back {
+  align-self: flex-start;
+  padding: 3px 8px 3px 4px;
+  margin-bottom: 4px;
+  border: 0;
+  background: none;
+  color: var(--sf-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  border-radius: var(--sf-radius-sm);
+}
+
+.eac-forum-back:hover,
+.eac-forum-back:focus-visible {
+  color: var(--sf-kind, var(--sf-accent));
+  outline: none;
+}
+
+.eac-forum-back:focus-visible {
+  outline: 2px solid var(--sf-kind, var(--sf-accent));
+  outline-offset: 1px;
+}
+
+.eac-forum-feed-all {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+/* The section name is a <button> now, not an <a>. It keeps the stretched-link
+   hit area (the whole row), so this only has to undo the button chrome. */
+button.eac-forum-feed-name {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The board's sections, in the face's top band. Inert — the card opens the
+   popup, and the popup is where a section is walked into. */
+.eac-forum-face-feeds {
+  display: flex;
+  /* Wraps rather than clipping. These chips are live — each opens that feed —
+     and `nowrap` + `overflow: hidden` cut the last one mid-word, which reads
+     as a rendering fault and leaves a control half-hittable. It only showed
+     once faces stopped bursting out of their grid track and started taking the
+     width they were actually given. A second row of chips is the honest
+     answer; the tools band is `flex: none`, so it simply takes the height. */
+  flex-wrap: wrap;
+  gap: 6px;
+  row-gap: 5px;
+  min-width: 0;
+}
+
+.eac-forum-face-feed {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--sf-line);
+  border-radius: 999px;
+  font-family: var(--sf-font-record);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: var(--sf-muted);
+  white-space: nowrap;
+}
+
+.eac-forum-face-feed.is-unread {
+  border-color: color-mix(in srgb, var(--sf-kind) 45%, var(--sf-line));
+  color: var(--sf-kind);
+}
+
+/* ── Identities surface ─────────────────────────────────────────────────────
+   Built entirely from the existing surface tokens (--sf-fg / --sf-muted /
+   --sf-line / --sf-bg-soft / --sf-kind) rather than new colours, so every
+   pair here is one the shell has already measured in both themes. A retired
+   row dims its AVATAR and drops its weight — it never dims the name itself,
+   which would put body text under the muted token and take it below 4.5:1. */
+.eac-ident-list { display: flex; flex-direction: column; gap: 8px; }
+.eac-ident-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg-soft);
+}
+.eac-ident-row.is-retired { border-style: dashed; }
+.eac-ident-row.is-retired .eac-ident-avatar { opacity: 0.55; }
+.eac-ident-avatar {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--sf-bg);
+  border: 1px solid var(--sf-line);
+}
+.eac-ident-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.eac-ident-initial {
+  font-family: var(--sf-font-title);
+  font-size: 1rem;
+  color: var(--sf-kind);
+}
+.eac-ident-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.eac-ident-kicker {
+  font-family: var(--sf-font-record);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--sf-muted);
+}
+.eac-ident-name {
+  font-family: var(--sf-font-title);
+  font-size: 1rem;
+  line-height: 1.25;
+  color: var(--sf-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eac-ident-note-inline { font-size: 0.8rem; color: var(--sf-muted); }
+.eac-ident-action {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: transparent;
+  color: var(--sf-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.eac-ident-action:hover:not(:disabled) { color: var(--sf-fg); border-color: var(--sf-kind); }
+.eac-ident-action:disabled { opacity: 0.5; cursor: default; }
+.eac-ident-open {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--sf-line);
+}
+.eac-ident-label {
+  font-family: var(--sf-font-record);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--sf-muted);
+}
+.eac-ident-hint { text-transform: none; letter-spacing: 0; }
+.eac-ident-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.eac-ident-input:focus { border-color: var(--sf-kind); outline: none; }
+.eac-ident-note { margin: 4px 0 0; color: var(--sf-muted); font-size: 0.8rem; line-height: 1.55; }
+
+/* The face's row of chips. Sized to read at tile scale without wrapping past
+   two lines; the surface behind it is where the full list lives. */
+.eac-ident-face { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+.eac-ident-face-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 3px 9px 3px 3px;
+  border: 1px solid var(--sf-line);
+  border-radius: 999px;
+  background: var(--sf-bg-soft);
+  font-size: 0.78rem;
+  color: var(--sf-fg);
+}
+.eac-ident-face-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--sf-bg);
+  color: var(--sf-kind);
+  font-family: var(--sf-font-record);
+  font-size: 0.62rem;
+}
+.eac-ident-face-dot img { width: 100%; height: 100%; object-fit: cover; }
+.eac-ident-face-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The compose byline. Above the fields, because which name signs a piece
+   changes how it gets written. */
+.eac-compose-byline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sf-line);
+}
+.eac-compose-byline-label {
+  font-family: var(--sf-font-record);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--sf-muted);
+}
+.eac-compose-byline-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  font: inherit;
+  font-size: 0.9rem;
+}
+.eac-compose-byline-select:focus { border-color: var(--sf-kind); outline: none; }
+
+/* ── "What your page carries" ─────────────────────────────────────────────
+   The switches for a person's optional profile sections, and whether they can
+   be paid. Only ever drawn on someone's OWN profile. */
+
+.eac-page-panel {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--sf-line);
+}
+
+.eac-page-panel__head {
+  margin: 0 0 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sf-muted);
+}
+
+.eac-page-sections {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.eac-page-sections li,
+.eac-page-payouts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  /* Wraps so a long blurb and its control stack on a phone rather than the
+     button being squeezed to a few characters. */
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--sf-line);
+}
+
+.eac-page-sections li:last-child {
+  border-bottom: 0;
+}
+
+.eac-page-payouts {
+  margin-top: 6px;
+  border-top: 1px solid var(--sf-line);
+  border-bottom: 0;
+}
+
+.eac-page-section__id {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.eac-page-section__id strong {
+  font-size: 0.94rem;
+}
+
+.eac-page-section__id em {
+  font-style: normal;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--sf-muted);
+}
+
+/* Why the switch is not there yet. Muted, but not so faint it reads as
+   decoration — it is the only explanation the person gets. */
+.eac-page-section__blocked {
+  flex: none;
+  max-width: 18rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--sf-muted);
+  text-align: right;
+}
+
+
+/* ── The rota's "Covering" line ──────────────────────────────────────────
+   What a given week is about (migration 159), under its host and co-host. A
+   line of text until someone who may change it clicks it — see PlanLine. */
+.eac-rota__plan {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--sf-fg);
+}
+
+.eac-rota__plan-label {
+  font-family: var(--sf-font-record);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sf-muted);
+}
+
+.eac-rota__plan-empty {
+  color: var(--sf-faint);
+  font-style: italic;
+}
+
+.eac-rota__plan-edit {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  color: var(--sf-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.eac-rota__plan-edit:hover,
+.eac-rota__plan-edit:focus-visible {
+  color: var(--sf-fg);
+}
+
+.eac-rota__plan-input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: var(--sf-bg);
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  padding: 5px 8px;
+  min-height: 34px;
+}
+
+.eac-rota__plan-input:focus {
+  outline: none;
+  border-color: var(--sf-fg);
+}
+
+/* ── Connections panel (ConnectionsPanel.tsx; migration 192) ──────────────
+   Plain classes: it also renders outside popups, in hosts without Tailwind. */
+.eac-conn { display: grid; gap: 14px; color: var(--sf-fg); }
+.eac-conn__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.eac-conn__item {
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+  background: var(--sf-bg);
+}
+.eac-conn__item[data-status="error"] { border-color: var(--sf-danger); }
+.eac-conn__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.eac-conn__status {
+  font-family: var(--sf-font-record);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sf-muted);
+}
+.eac-conn__item[data-status="connected"] .eac-conn__status { color: var(--sf-fg); }
+.eac-conn__meta, .eac-conn__muted { font-size: 0.9rem; color: var(--sf-muted); margin: 0; }
+.eac-conn__meta a { color: inherit; text-decoration: underline; }
+.eac-conn__error { font-size: 0.9rem; color: var(--sf-danger); margin: 0; }
+.eac-conn__notice { font-size: 0.9rem; margin: 0; }
+.eac-conn__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.eac-conn__pick { display: inline-flex; align-items: center; gap: 4px; font-size: 0.9rem; }
+.eac-conn__form { display: grid; gap: 12px; border-top: 1px solid var(--sf-line); padding-top: 14px; }
+.eac-conn__field { display: grid; gap: 4px; font-size: 0.9rem; }
+.eac-conn__field > span {
+  font-family: var(--sf-font-record);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sf-muted);
+}
+.eac-conn__field input, .eac-conn__field select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg);
+  color: var(--sf-fg);
+  padding: 8px 10px;
+  font: inherit;
+}
+.eac-conn__field small { color: var(--sf-muted); font-size: 0.8rem; }
+.eac-conn__code {
+  display: block;
+  overflow-wrap: anywhere;
+  font-family: var(--sf-font-record);
+  font-size: 0.82rem;
+  padding: 8px 10px;
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-bg-soft);
+  user-select: all;
+}
+
+/* ── Series planner and face (hub/SeriesPlannerSurface, hub/SeriesFace) ──── */
+.eac-series { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.eac-series__week { border: 1px solid var(--sf-line); border-radius: 10px; background: var(--sf-bg); }
+.eac-series__week.is-open { border-color: var(--sf-kind); }
+.eac-series__week.is-past { opacity: 0.75; }
+.eac-series__head {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  width: 100%; padding: 12px 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.eac-series__when { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; }
+.eac-series__when strong { font-weight: 600; }
+.eac-series__tag { font-style: normal; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sf-kind); }
+.eac-series__n { font-size: 0.78rem; color: var(--sf-muted); }
+.eac-series__sum { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.eac-series__title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eac-series__title.is-empty, .eac-series__host.is-empty { color: var(--sf-muted); font-style: italic; }
+.eac-series__host { font-size: 0.88rem; color: var(--sf-muted); }
+.eac-series__chev { color: var(--sf-muted); }
+.eac-series__form { padding: 4px 14px 16px; border-top: 1px solid var(--sf-line); display: flex; flex-direction: column; gap: 12px; }
+.eac-series__roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; padding-top: 12px; }
+.eac-series__role, .eac-series__field { display: flex; flex-direction: column; gap: 5px; }
+.eac-series__role > span, .eac-series__field > span { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sf-muted); }
+.eac-series__role-val { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 32px; }
+.eac-series__role-val em { color: var(--sf-muted); }
+.eac-series__addlink { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 8px; align-items: center; }
+.eac-series__materials { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.eac-series__materials li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border: 1px solid var(--sf-line); border-radius: 8px; font-size: 0.9rem; }
+.eac-series__materials a { color: inherit; text-decoration: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eac-series__mkind { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sf-kind); margin-right: 4px; }
+.eac-series__read p { margin: 8px 0; color: var(--sf-fg); line-height: 1.55; white-space: pre-line; }
+/* The planner's fields sit in .eac-series__field, not .eac-field, so
+   fields.css's --fld-* tokens were undefined here: the inputs lost their
+   border, ground, ink, placeholder colour and focus ring (2026-10-10).
+   Same chains as .eac-field; a host pins --eac-field-* to its measured
+   control colours (IFAC: app/hub/hub-readable.css section 8). */
+.eac-series__form,
+.eac-series__new {
+  --fld-fg: var(--eac-field-fg, var(--sf-fg, var(--ink, #16181d)));
+  --fld-muted: var(--eac-field-muted, var(--sf-muted, var(--ink-soft, #5e667a)));
+  --fld-line: var(--eac-field-line, var(--sf-rule, var(--sf-line, var(--line, #b9c0c9))));
+  --fld-bg: var(--eac-field-bg, var(--sf-bg, var(--paper, #fff)));
+  --fld-accent: var(--eac-field-accent, var(--sf-kind, var(--sf-accent, #5b45a8)));
+  --fld-radius: var(--eac-field-radius, var(--sf-radius-sm, 3px));
+}
+.eac-series__settings { margin-bottom: 14px; }
+.eac-series__hint { margin: -6px 0 0; font-size: 0.86rem; line-height: 1.45; color: var(--sf-muted); }
+.eac-series__field > .eac-series__hint { margin: 0; }
+.eac-series__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+/* Series settings sections, zone and join choices, the schedule's move
+   warning, the Draft tag (2026-10-10). Existing pairs only: --sf-fg and
+   --sf-muted on --sf-bg, as the rows above; no new colours. */
+.eac-series__section { margin: 8px 0 0; padding-top: 12px; border-top: 1px solid var(--sf-line); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--sf-muted); }
+.eac-series__checks { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.eac-series__checks label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.92rem; color: var(--sf-fg); }
+.eac-series__warn { border: 1px solid var(--sf-kind); border-radius: 8px; padding: 10px 12px; background: var(--sf-bg); color: var(--sf-fg); font-size: 0.9rem; line-height: 1.5; }
+.eac-series__warn ul { margin: 6px 0 8px; padding-left: 18px; }
+.eac-series__tag.is-draft { color: var(--sf-muted); }
+/* Series on chosen dates (2026-11-14): the date rows of "+ New series" and the
+   planner's "Add a date" row. Existing pairs only (--sf-fg / --sf-muted on --sf-bg). */
+.eac-series__dates { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.eac-series__dates-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.eac-series__dates-row .eac-input { flex: 1 1 220px; min-width: 0; }
+.eac-series__adddate { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--sf-line); border-radius: 8px; background: var(--sf-bg); color: var(--sf-fg); }
+.eac-series__adddate .eac-series__field { flex: 1 1 240px; }
+@media (max-width: 640px) {
+  .eac-series__head { grid-template-columns: minmax(0, 1fr) auto; }
+  .eac-series__when { grid-column: 1 / -1; flex-direction: row; gap: 10px; align-items: baseline; }
+  .eac-series__addlink { grid-template-columns: 1fr; }
+}
+/* Covers, subtitles and rich write-ups in the planner (2026-10-13). The
+   row's head gains a framed thumbnail in front; the overlay on a cover
+   preview is white on a black gradient (CoverFramer, files-card.css). Text
+   pairs are the existing --sf-fg / --sf-muted on --sf-bg. */
+.eac-series__head { grid-template-columns: 64px 150px minmax(0, 1fr) auto; }
+.eac-series__thumb {
+  position: relative; display: block; width: 64px; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: 6px; border: 1px solid var(--sf-line); background: var(--sf-bg-soft, #111);
+}
+.eac-series__thumb.is-empty { border-style: dashed; background: transparent; }
+.eac-series__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eac-series__thumb-play { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.8rem; color: var(--sf-muted); }
+.eac-series__subtitle { font-size: 0.88rem; color: var(--sf-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eac-series__read .eac-series__subtitle { white-space: normal; font-style: italic; }
+.eac-series__optional { font-style: normal; text-transform: none; letter-spacing: 0; }
+.eac-series__overlay { display: grid; gap: 2px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.eac-series__overlay b { font-size: 1.05rem; line-height: 1.25; }
+.eac-series__overlay span { font-size: 0.82rem; line-height: 1.35; }
+.eac-series__rich { color: var(--sf-fg); line-height: 1.55; }
+.eac-series__rich > :first-child { margin-top: 0; }
+.eac-series__rich h2, .eac-series__rich h3 { margin: 14px 0 6px; font-size: 1.02rem; }
+.eac-series__rich ul, .eac-series__rich ol { margin: 6px 0; padding-left: 22px; }
+.eac-series__rich a { color: inherit; text-decoration: underline; }
+.eac-series__cover { gap: 10px; }
+.eac-series__addlink--one { grid-template-columns: minmax(0, 1fr) auto; }
+/* Series colour swatches and the stacked "Where it shows" checks (2026-10-18).
+   The ring is --sf-fg on --sf-bg (the planner's own text pair). */
+.eac-series__swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.eac-series__swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--sf-bg, #fff); box-shadow: 0 0 0 1px var(--sf-rule, var(--sf-line)); cursor: pointer; padding: 0; }
+.eac-series__swatch.is-on { box-shadow: 0 0 0 3px var(--sf-fg); }
+.eac-series__checks--col { flex-direction: column; gap: 8px; }
+/* Series settings with a live preview beside them (2026-10-18, mockup E).
+   The preview is drawn on a dark ground like the public sites, with its
+   own literal colours so every host shows the same thing: ink #ece7e1 on
+   #0b0b0d 16.0:1, muted #b3ada3 8.8:1; the accent text comes from the
+   series' colour (>= 9:1 on #0b0b0d, SERIES_ACCENTS). */
+.eac-series__cardsplit { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.eac-series__cardfields { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.eac-series__cardprev { position: sticky; top: 12px; min-width: 0; }
+.eac-cardprev {
+  display: grid; gap: 10px; padding: 16px; border-radius: 10px;
+  background: #050506; color: #ece7e1;
+  font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+.eac-cardprev__k { margin: 4px 0 0; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #b3ada3; }
+.eac-cardprev__card { display: grid; border: 1px solid #3a3a42; border-top: 4px solid var(--cp-acc); border-radius: 10px; overflow: hidden; background: #0b0b0d; }
+.eac-cardprev__card.is-unlisted, .eac-cardprev__slide.is-unlisted { opacity: 0.45; }
+.eac-cardprev__media { position: relative; display: block; aspect-ratio: 16 / 10; }
+.eac-cardprev__cover { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(80% 80% at 50% 35%, #2a1540, #070709); display: block; }
+.eac-cardprev__cover img, .eac-cardprev__cover video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.eac-cardprev__blank { position: absolute; inset: 0; display: grid; place-items: center; color: #b3ada3; font-size: 0.86rem; }
+.eac-cardprev__tag {
+  position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 999px;
+  background: rgba(5, 5, 6, 0.88); border: 1px solid var(--cp-acc); color: var(--cp-acc-text);
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.eac-cardprev__body { display: grid; gap: 7px; padding: 14px 16px 16px; }
+.eac-cardprev__rhythm { display: inline-flex; align-items: center; gap: 7px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cp-acc-text, #e3c572); }
+.eac-cardprev__rhythm i { width: 9px; height: 9px; border-radius: 50%; background: var(--cp-acc, #c9a24a); }
+.eac-cardprev__t { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.55rem; line-height: 1.1; color: #ece7e1; }
+.eac-cardprev__t--slide { font-size: 1.3rem; }
+.eac-cardprev__lede { font-size: 0.9rem; line-height: 1.45; color: #b3ada3; }
+.eac-cardprev__time { font-size: 0.84rem; color: #b3ada3; }
+.eac-cardprev__next { font-size: 0.86rem; color: #ece7e1; padding: 8px 10px; border: 1px solid #3a3a42; border-radius: 8px; }
+.eac-cardprev__next b { color: var(--cp-acc-text); margin-right: 4px; }
+.eac-cardprev__note { margin: 0; font-size: 0.82rem; color: #f0a08a; }
+.eac-cardprev__slide { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid #5c62e6; background: #0b0b0d; min-height: 130px; }
+.eac-cardprev__slidebody { display: grid; gap: 5px; align-content: center; padding: 12px; }
+.eac-cardprev__slide > .eac-cardprev__cover { position: relative; }
+/* Session preview rows (2026-10-18): same dark ground and pairs as above. */
+.eac-cardprev__row, .eac-cardprev__band { display: grid; grid-template-columns: auto 96px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid #3a3a42; border-left: 4px solid var(--cp-acc, #c9a24a); border-radius: 10px; background: #0b0b0d; }
+.eac-cardprev__band { grid-template-columns: auto minmax(0, 1fr); border: 1px solid var(--cp-acc, #c9a24a); background: linear-gradient(90deg, rgba(201, 162, 74, 0.1), rgba(201, 162, 74, 0) 60%), #050506; }
+.eac-cardprev__date { text-align: center; line-height: 1.05; border: 1px solid var(--cp-acc, #c9a24a); border-radius: 6px; padding: 5px 8px; min-width: 46px; }
+.eac-cardprev__date b { display: block; font: 600 1.3rem "Cormorant Garamond", Georgia, serif; color: #ece7e1; }
+.eac-cardprev__date small { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: #b3ada3; }
+.eac-cardprev__thumb { position: relative; display: block; width: 96px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: radial-gradient(70% 70% at 50% 40%, #2a1540, #0b0b0d); }
+.eac-cardprev__thumb img, .eac-cardprev__thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.eac-cardprev__rowbody { display: grid; gap: 3px; min-width: 0; }
+.eac-cardprev__t--row { font-size: 1.2rem; }
+.eac-cardprev__sub { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 0.98rem; color: #b3ada3; }
+.eac-cardprev__btn { justify-self: start; margin-top: 4px; padding: 5px 12px; border-radius: 999px; background: #c9a24a; color: #0b0b0d; font-size: 0.82rem; font-weight: 600; }
+.eac-series__prevbar { display: flex; justify-content: flex-end; padding-top: 10px; }
+.eac-series__cardsplit.is-solo { grid-template-columns: minmax(0, 1fr); }
+/* Switches (mockup E): the track is #3b6b48 on, #8d93a0 off, knob white;
+   track against the planner ground >= 3:1 in both states; the label is
+   --sf-fg on --sf-bg. */
+.eac-series__switches { display: grid; gap: 10px; }
+.eac-switch { display: grid; gap: 2px; }
+.eac-switch__btn { display: inline-flex; align-items: center; gap: 12px; padding: 4px 0; border: 0; background: none; color: var(--sf-fg); font: inherit; font-size: 0.97rem; cursor: pointer; text-align: left; }
+.eac-switch__track { position: relative; flex: none; width: 42px; height: 24px; border-radius: 999px; background: #8d93a0; transition: background-color 0.15s ease; }
+.eac-switch__knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); transition: transform 0.15s ease; }
+.eac-switch__btn.is-on .eac-switch__track { background: #3b6b48; }
+.eac-switch__btn.is-on .eac-switch__knob { transform: translateX(18px); }
+.eac-switch__btn:focus-visible .eac-switch__track { outline: 3px solid var(--sf-kind, #5b45a8); outline-offset: 2px; }
+.eac-switch__hint { margin-left: 54px; font-size: 0.84rem; color: var(--sf-muted); }
+@media (prefers-reduced-motion: reduce) { .eac-switch__track, .eac-switch__knob { transition: none; } }
+.eac-spage__split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.eac-spage__prev { position: sticky; top: 12px; }
+.eac-spage__prevgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.eac-spage__prevgrid .eac-cardprev__t { font-size: 1.05rem; }
+.eac-spage__prevgrid .eac-cardprev__body { padding: 8px 10px 10px; }
+.eac-cardprev__h { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; line-height: 1.08; color: #ece7e1; }
+.eac-cardprev__eyebrow { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; color: #e3c572; }
+.eac-cardprev__intro { font-size: 0.92rem; line-height: 1.5; color: #b3ada3; }
+.eac-cardprev__intro p { margin: 0 0 6px; }
+@media (max-width: 900px) {
+  .eac-series__cardsplit, .eac-spage__split { grid-template-columns: minmax(0, 1fr); }
+  .eac-series__cardprev, .eac-spage__prev { position: static; }
+}
+/* The Series page editor (hub/SeriesPageEditor, 2026-10-18). */
+.eac-spage__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.eac-spage__item { display: grid; grid-template-columns: 12px 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--sf-line); border-radius: 10px; background: var(--sf-bg); }
+.eac-spage__item.is-hidden { opacity: 0.7; }
+.eac-spage__dot { width: 12px; height: 12px; border-radius: 50%; }
+.eac-spage__name { display: grid; gap: 2px; min-width: 0; }
+.eac-spage__name a { color: var(--sf-fg); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.eac-spage__name small { color: var(--sf-muted); font-size: 0.86rem; }
+.eac-spage__tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.eac-spage__feat { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--sf-fg); margin-right: 6px; }
+@media (max-width: 640px) {
+  .eac-spage__item { grid-template-columns: 12px 64px minmax(0, 1fr); }
+  .eac-spage__tools { grid-column: 1 / -1; justify-content: flex-start; }
+}
+.eac-series__card-preview {
+  position: relative; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; overflow: hidden;
+  border: 1px solid var(--sf-line); border-radius: 6px; background: #111;
+}
+.eac-series__card-preview video, .eac-series__card-preview iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover;
+}
+.eac-series__card-preview > p { padding: 12px; color: #fff; }
+@media (max-width: 640px) {
+  .eac-series__head { grid-template-columns: 64px minmax(0, 1fr) auto; }
+  .eac-series__thumb { grid-row: 1 / 3; align-self: start; }
+  .eac-series__when { grid-column: 2 / -1; }
+  .eac-series__sum { grid-column: 2; }
+}
+/* The face: four coming weeks at a glance. */
+.eac-series-face { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; }
+.eac-series-face li { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 3px 0; border-bottom: 1px solid var(--sf-line); }
+.eac-series-face li:last-child { border-bottom: 0; }
+.eac-series-face li.is-next .eac-series-face__date { color: var(--sf-kind); font-weight: 600; }
+.eac-series-face__date { color: var(--sf-muted); font-variant-numeric: tabular-nums; }
+.eac-series-face__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eac-series-face__title em { color: var(--sf-muted); }
+.eac-series-face__host { color: var(--sf-muted); white-space: nowrap; }
+.eac-series-face__host.is-empty { color: var(--sf-danger, #b4452c); }
+
+/* ── The journey surface: the auction errand as three steps (2026-10-18) ──
+   Its own look, after the mock-up (developer's call, 2026-10-18): paper and
+   ink with a teal accent, a dark rail on the LEFT that says where you stand,
+   the steps on the right with the next one boxed. The panel redefines the
+   --sf-* output tokens for itself, so it reads the same on every host. */
+.eac-surface-panel:has(.eac-journey-rail) {
+  --sf-bg: #f6f4ef;
+  --sf-bg-soft: #ffffff;
+  --sf-fg: #1b1a17;
+  --sf-muted: #5e5b53;
+  --sf-faint: #8a857a;
+  --sf-line: #e2ded4;
+  --sf-rule: #cfc9bc;
+  --sf-accent: #1f5f5b;
+  --sf-kind: #1f5f5b;
+  --sf-on-accent: #ffffff;
+  --sf-radius: 16px;
+  --sf-radius-sm: 9px;
+  --sf-font-title: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sf-font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sf-font-record: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  border: 0;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+.eac-surface-panel:has(.eac-journey-rail) .eac-surface-head { border-bottom: 1px solid var(--sf-line); padding: 16px 20px 14px 24px; }
+.eac-surface-panel:has(.eac-journey-rail) .eac-surface-kicker { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--sf-accent); }
+.eac-surface-panel:has(.eac-journey-rail) .eac-surface-title { font-size: 1.3rem; font-weight: 700; }
+.eac-surface-panel:has(.eac-journey-rail) .eac-surface-body.has-rail { grid-template-columns: 300px minmax(0, 1fr); }
+.eac-surface-panel:has(.eac-journey-rail) .eac-surface-rail {
+  order: -1;
+  border-left: 0;
+  padding: 28px 24px;
+  background: #1b1a17;
+  color: #f6f4ef;
+}
+.eac-surface-panel:has(.eac-journey-rail) .eac-surface-main { padding: 28px 32px; background: var(--sf-bg); }
+@media (max-width: 760px) {
+  .eac-surface-panel:has(.eac-journey-rail) .eac-surface-body.has-rail { grid-template-columns: minmax(0, 1fr); }
+  .eac-surface-panel:has(.eac-journey-rail) .eac-surface-main { padding: 20px; }
+}
+
+.eac-journey { display: grid; gap: 22px; }
+.eac-journey-step { display: grid; gap: 8px; padding-bottom: 22px; border-bottom: 1px solid var(--sf-line); }
+.eac-journey-step:last-child { border-bottom: 0; padding-bottom: 0; }
+.eac-journey-step[data-state="next"] { padding: 16px; margin: 0 -16px; border: 1px solid #9dd1c6; border-radius: 12px; background: #ffffff; }
+.eac-journey-step h3 { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.2; color: var(--sf-fg); }
+.eac-journey-step p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--sf-muted); }
+.eac-journey-step-tag { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--sf-muted); }
+.eac-journey-step[data-state="done"] .eac-journey-step-tag { color: #2e7d6f; }
+.eac-journey-step[data-state="next"] .eac-journey-step-tag { color: var(--sf-accent); }
+.eac-journey-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 4px; }
+.eac-journey .eac-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 18px;
+  border: 1px solid #cfc9bc; border-radius: 9px; background: transparent;
+  font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--sf-fg); text-decoration: none;
+}
+.eac-journey .eac-btn--primary { background: var(--sf-accent); border-color: var(--sf-accent); color: #ffffff; }
+.eac-journey .eac-btn--primary:hover { background: #174b48; border-color: #174b48; }
+.eac-journey .eac-btn--quiet { border-color: transparent; color: var(--sf-accent); font-weight: 500; padding: 0 12px; }
+.eac-journey .eac-btn--quiet:hover { background: transparent; color: #174b48; text-decoration: underline; }
+.eac-journey-country { display: grid; gap: 4px; font-size: 0.82rem; font-weight: 600; color: var(--sf-fg); }
+.eac-journey-country select { min-height: 44px; min-width: 12.5rem; border: 1px solid #cfc9bc; border-radius: 9px; background: #ffffff; padding: 0 10px; font: inherit; font-size: 0.9rem; }
+.eac-journey-fees { margin-top: 6px; font-size: 0.9rem; line-height: 1.5; color: var(--sf-muted); }
+.eac-journey-fees summary { cursor: pointer; color: var(--sf-accent); font-weight: 600; }
+.eac-journey-fees ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.eac-journey-fees strong { color: var(--sf-fg); }
+
+/* The rail: dark, the three steps and the dates. */
+.eac-journey-rail { display: grid; gap: 22px; align-content: start; min-height: 100%; }
+.eac-journey-rail-head { display: grid; gap: 4px; }
+.eac-journey-rail-kicker { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: #c9c3b6; }
+.eac-journey-rail-title { font-size: 1.3rem; font-weight: 700; line-height: 1.15; color: #f6f4ef; }
+.eac-journey-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.eac-journey-rail-step { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; }
+.eac-journey-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; border: 2px solid #5e5b53; font-size: 0.8rem; font-weight: 700; color: #f6f4ef; }
+.eac-journey-rail-step[data-state="done"] .eac-journey-n { background: #2e7d6f; border-color: #2e7d6f; color: #ffffff; }
+.eac-journey-rail-step[data-state="next"] .eac-journey-n { border-color: #9dd1c6; }
+.eac-journey-rail-text { display: grid; gap: 2px; }
+.eac-journey-rail-label { font-size: 0.95rem; font-weight: 600; line-height: 1.3; color: #f6f4ef; }
+.eac-journey-rail-note { font-size: 0.78rem; color: #c9c3b6; }
+.eac-journey-rail-step[data-state="done"] .eac-journey-rail-note { color: #9dd1c6; }
+.eac-journey-dates { margin: 0; padding-top: 16px; border-top: 1px solid #3e3b35; display: grid; gap: 8px; font-size: 0.84rem; line-height: 1.45; color: #c9c3b6; }
+.eac-journey-dates div { display: flex; justify-content: space-between; gap: 10px; }
+.eac-journey-dates dt { font-weight: 600; color: #f6f4ef; }
+.eac-journey-dates dd { margin: 0; text-align: right; }
+.eac-journey-about { margin-top: auto; font-size: 0.86rem; color: #9dd1c6; text-decoration: none; }
+.eac-journey-about:hover { text-decoration: underline; }
+
+/* ── The artwork surface: a queue on the left, the short form on the right ── */
+.eac-surface-panel:has(.eac-artwork-rail, .eac-artwork-gate) {
+  --sf-bg: #f6f4ef; --sf-bg-soft: #ffffff; --sf-fg: #1b1a17; --sf-muted: #5e5b53; --sf-line: #e2ded4; --sf-rule: #cfc9bc;
+  --sf-accent: #1f5f5b; --sf-kind: #1f5f5b; --sf-on-accent: #ffffff; --sf-radius: 16px; --sf-radius-sm: 9px;
+  --sf-font-title: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sf-font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sf-font-record: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  border: 0; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+.eac-surface-panel:has(.eac-artwork-rail, .eac-artwork-gate) .eac-surface-head { border-bottom: 1px solid var(--sf-line); padding: 16px 20px 14px 24px; }
+.eac-surface-panel:has(.eac-artwork-rail, .eac-artwork-gate) .eac-surface-kicker { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--sf-accent); }
+.eac-surface-panel:has(.eac-artwork-rail, .eac-artwork-gate) .eac-surface-title { font-size: 1.3rem; font-weight: 700; }
+.eac-surface-panel:has(.eac-artwork-rail, .eac-artwork-gate) .eac-surface-body.has-rail { grid-template-columns: 280px minmax(0, 1fr); }
+.eac-surface-panel:has(.eac-artwork-rail, .eac-artwork-gate) .eac-surface-rail { order: -1; border-left: 0; padding: 24px 20px; background: #1b1a17; color: #f6f4ef; }
+.eac-surface-panel:has(.eac-artwork-rail, .eac-artwork-gate) .eac-surface-main { padding: 24px 28px; background: var(--sf-bg); }
+.eac-surface-panel:has(.eac-artwork-rail, .eac-artwork-gate) .eac-surface-foot { border-top: 1px solid var(--sf-line); }
+.eac-surface-panel:has(.eac-artwork-rail, .eac-artwork-gate) .eac-btn { min-height: 44px; border-radius: 9px; font-weight: 600; }
+@media (max-width: 760px) { .eac-surface-panel:has(.eac-artwork-rail, .eac-artwork-gate) .eac-surface-body.has-rail { grid-template-columns: minmax(0, 1fr); } }
+.eac-artwork-rail { display: grid; gap: 14px; align-content: start; }
+.eac-artwork-rail-head { display: grid; gap: 2px; }
+.eac-artwork-rail-kicker { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: #c9c3b6; }
+.eac-artwork-rail-title { font-size: 1.15rem; font-weight: 700; }
+.eac-artwork-queue { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.eac-artwork-queue-item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; padding: 6px; border: 1px solid #3e3b35; border-radius: 10px; background: transparent; color: #f6f4ef; font: inherit; text-align: left; cursor: pointer; }
+.eac-artwork-queue-item[data-current] { border-color: #9dd1c6; background: #26241f; }
+.eac-artwork-queue-item img, .eac-artwork-queue-blank { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: #3e3b35; display: block; }
+.eac-artwork-queue-text { display: grid; min-width: 0; }
+.eac-artwork-queue-text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.88rem; font-weight: 600; }
+.eac-artwork-queue-text em { font-style: normal; font-size: 0.74rem; color: #c9c3b6; }
+.eac-artwork-queue-item[data-state="published"] em { color: #9dd1c6; }
+.eac-artwork-add { min-height: 44px; border: 1px dashed #5e5b53; border-radius: 10px; background: transparent; color: #f6f4ef; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.eac-artwork-add:hover:not(:disabled) { border-color: #9dd1c6; }
+.eac-artwork-rail-note { margin: 0; font-size: 0.78rem; line-height: 1.5; color: #c9c3b6; }
+.eac-artwork-form { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; }
+.eac-artwork-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.eac-artwork-field { display: grid; gap: 4px; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sf-muted); font-weight: 600; }
+.eac-artwork-field--wide { grid-column: 1 / -1; }
+.eac-artwork-form > *, .eac-artwork-fields > * { min-width: 0; }
+.eac-artwork-field input, .eac-artwork-field select, .eac-artwork-field textarea { width: 100%; min-width: 0; box-sizing: border-box; min-height: 44px; border: 1px solid #cfc9bc; border-radius: 9px; padding: 0 12px; background: #fff; font: inherit; font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: var(--sf-fg); }
+.eac-artwork-field textarea { min-height: 84px; padding: 10px 12px; resize: vertical; }
+.eac-artwork-gate { display: grid; gap: 12px; max-width: 48ch; }
+.eac-artwork-gate .eac-btn { justify-self: start; min-height: 44px; padding: 0 18px; border-radius: 9px; font-weight: 600; }
+.eac-artwork-gate .eac-btn--primary { background: var(--sf-accent); border-color: var(--sf-accent); color: #fff; }
+.eac-artwork-gate p { margin: 0; line-height: 1.5; }
+.eac-artwork-notice { margin: 0; font-size: 0.86rem; color: var(--sf-muted); }
+.eac-artwork-notice[data-tone="error"] { color: #b4452c; }
+@media (max-width: 760px) { .eac-artwork-form, .eac-artwork-fields { grid-template-columns: 1fr; } }
+
+/* ── The journey dialogs (take three): the panels' own rail + steps, larger type ── */
+.eac-surface-panel:has(.eac-journey-dialog) {
+  --sf-bg: #f6f4ef; --sf-bg-soft: #ffffff; --sf-fg: #1b1a17; --sf-muted: #5e5b53; --sf-line: #e2ded4; --sf-rule: #cfc9bc;
+  --sf-accent: #1f5f5b; --sf-kind: #1f5f5b; --sf-on-accent: #ffffff; --sf-radius: 16px; --sf-radius-sm: 9px;
+  --sf-font-title: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sf-font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sf-font-record: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  border: 0; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  width: 100%;
+  font-size: 1.06rem;
+}
+/* 30% wider than the first journey dialog (1040 → 1352px), set on the dialog so it stays centred. */
+dialog.eac-surface:has(.eac-journey-dialog) { width: min(1352px, calc(100vw - 32px)); }
+/* The header gives its height back to the steps: one slim line, no glyph, a small kicker. */
+.eac-surface-panel:has(.eac-journey-dialog) .eac-surface-head { border-bottom: 1px solid var(--sf-line); padding: 8px 12px 8px 22px; gap: 10px; }
+.eac-surface-panel:has(.eac-journey-dialog) .eac-surface-glyph { display: none; }
+.eac-surface-panel:has(.eac-journey-dialog) .eac-surface-head { grid-template-columns: minmax(0, 1fr) auto; }
+.eac-surface-panel:has(.eac-journey-dialog) .eac-surface-headings { display: flex; align-items: baseline; gap: 12px; }
+.eac-surface-panel:has(.eac-journey-dialog) .eac-surface-kicker { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--sf-accent); white-space: nowrap; }
+.eac-surface-panel:has(.eac-journey-dialog) .eac-surface-title { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.eac-surface-panel:has(.eac-journey-dialog) .eac-surface-iconbtn { width: 30px; height: 30px; }
+.eac-journey-dialog { min-height: 560px; font-size: 1.04rem; }
+.eac-journey-dialog .eac-jt-body { grid-template-columns: 340px minmax(0, 1fr); min-height: 560px; }
+/* The profile control panel (`me`, 2026-10-31): no rail, so one column and a narrower dialog than the journeys. */
+.eac-journey-dialog .eac-jt-body--bare { grid-template-columns: minmax(0, 1fr); }
+dialog.eac-surface:has(.eac-me-dialog) { width: min(960px, calc(100vw - 32px)); }
+.eac-me-dialog { min-height: 480px; }
+.eac-me-dialog .eac-jt-body { min-height: 480px; }
+.eac-journey-dialog .eac-jt-rail { padding: 28px 24px; }
+.eac-journey-dialog .eac-jt-rail-title { font-size: 1.35rem; }
+.eac-journey-dialog .eac-jt-steps { font-size: 1rem; gap: 14px; }
+.eac-journey-dialog .eac-jt-main { padding: 28px 32px 32px; gap: 20px; }
+.eac-journey-dialog .eac-jt-step h3 { font-size: 1.3rem; }
+.eac-journey-dialog .eac-jt-step p, .eac-journey-dialog .eac-jt-muted { font-size: 1rem; line-height: 1.5; }
+.eac-journey-dialog .eac-jt-btn { font-size: 1rem; min-height: 48px; }
+.eac-journey-dialog .eac-jt-field { font-size: 0.76rem; }
+.eac-journey-dialog .eac-jt-field input, .eac-journey-dialog .eac-jt-field select, .eac-journey-dialog .eac-jt-field textarea { font-size: 1rem; min-height: 46px; }
+.eac-journey-dialog .eac-jt-people table { font-size: 0.96rem; }
+@media (max-width: 760px) { .eac-journey-dialog .eac-jt-body { grid-template-columns: 1fr; } }
+
+/* ── The series planner, take two (2026-10-18) ──────────────────────────────
+   The series' own row is a banner, not a week: dark where the weeks are light
+   (--sf-fg as the ground, --sf-bg as the ink, so it follows any host's
+   palette and keeps its contrast), a larger cover, the name large, a "The
+   series" kicker and a settings button. A "Sessions" label then says the
+   rows below are its weeks. "+ New series" is the last tab. */
+.eac-series__settings { border-radius: 14px; overflow: hidden; border: 1px solid var(--sf-fg); margin-bottom: 22px; background: var(--sf-bg); }
+.eac-series__settings.is-open { border-color: var(--sf-fg); }
+.eac-series__banner {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 18px; align-items: center;
+  padding: 16px 18px; background: var(--sf-fg); color: var(--sf-bg);
+}
+.eac-series__banner:focus-visible { outline: 3px solid var(--sf-kind, var(--sf-accent)); outline-offset: -3px; }
+.eac-series__banner .eac-series__thumb { width: 112px; border-color: color-mix(in srgb, var(--sf-bg) 40%, transparent); background: color-mix(in srgb, var(--sf-bg) 14%, transparent); }
+.eac-series__banner .eac-series__thumb.is-empty { border-style: dashed; }
+.eac-series__banner .eac-series__sum { gap: 4px; }
+.eac-series__kicker { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: color-mix(in srgb, var(--sf-bg) 78%, transparent); }
+.eac-series__banner .eac-series__title { font-size: 1.45rem; font-weight: 700; line-height: 1.15; white-space: normal; }
+.eac-series__banner .eac-series__host { font-size: 0.92rem; color: color-mix(in srgb, var(--sf-bg) 82%, transparent); }
+.eac-series__banner .eac-series__host.is-empty { color: color-mix(in srgb, var(--sf-bg) 82%, transparent); }
+.eac-series__settings-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; white-space: nowrap;
+  border: 1px solid color-mix(in srgb, var(--sf-bg) 60%, transparent); border-radius: 999px;
+  font-size: 0.9rem; font-weight: 600; color: var(--sf-bg);
+}
+.eac-series__banner:hover .eac-series__settings-btn { background: color-mix(in srgb, var(--sf-bg) 16%, transparent); }
+.eac-series__settings.is-open > .eac-series__form { background: var(--sf-bg); border-top: 0; padding: 18px 18px 20px; }
+.eac-series__sessions-label {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 8px; padding: 0 2px 8px;
+  border-bottom: 2px solid var(--sf-fg); font-size: 1.05rem; font-weight: 700; color: var(--sf-fg);
+}
+.eac-series__sessions-label span { font-size: 0.82rem; font-weight: 500; color: var(--sf-muted); }
+@media (max-width: 640px) {
+  .eac-series__banner { grid-template-columns: 72px minmax(0, 1fr); }
+  .eac-series__banner .eac-series__thumb { width: 72px; }
+  .eac-series__settings-btn { grid-column: 1 / -1; justify-self: start; }
+}
+/* "+ New series" sits at the right of the tabs, in the accent. */
+.eac-series-tabs .eac-series-tabs__tab.eac-series-tabs__tab--new { color: var(--sf-kind, var(--sf-accent)); font-weight: 700; }
+.eac-series__new { display: flex; flex-direction: column; gap: 14px; max-width: 46rem; padding-top: 4px; }
+.eac-series__new-actions { display: flex; gap: 10px; }
+.eac-series__new-done { margin: 0; font-size: 1.05rem; }
+.eac-series__warn[role="alert"] { border: 1px solid var(--sf-kind); border-radius: 8px; padding: 10px 12px; margin: 0; }
+.eac-series__banner--new { cursor: default; }
+
+/* Connections: the Pages a Facebook connection may publish to (2026-10-29). */
+.eac-conn__log { margin: 10px 0 4px; font-size: 0.82rem; color: var(--sf-muted); }
+.eac-conn__log summary { cursor: pointer; }
+.eac-conn__log ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 3px; }
+.eac-conn__log time { font-variant-numeric: tabular-nums; }
+.eac-conn__channel { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; font-size: 0.8rem; color: var(--sf-muted); }
+.eac-conn__channel select { padding: 3px 6px; border: 1px solid var(--sf-line); border-radius: 6px; background: var(--sf-bg); color: var(--sf-fg); font: inherit; font-size: 0.8rem; }
+.eac-conn__addpage { display: flex; gap: 8px; margin: 6px 0 2px; }
+.eac-conn__addpage input { flex: 1; min-width: 0; padding: 7px 10px; border: 1px solid var(--sf-line); border-radius: var(--sf-radius-sm, 6px); background: var(--sf-bg); color: var(--sf-fg); font: inherit; font-size: 0.9rem; }
+.eac-conn__targets { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; font-size: 0.9em; opacity: 0.85; }
+.eac-conn__targets li::before { content: "· "; }
+
+/* A post's link card and media grid (SurfaceThread.link / .attachments), and an indented forum sub-section. */
+.eac-surface-link { display: flex; gap: 12px; margin: 14px 0 0; padding: 10px; border: 1px solid var(--sf-line); border-radius: var(--sf-radius, 2px); color: inherit; text-decoration: none; }
+.eac-surface-link:hover { background: color-mix(in srgb, var(--sf-fg) 3%, transparent); }
+.eac-surface-link img { flex: none; width: 72px; height: 72px; object-fit: cover; border-radius: var(--sf-radius, 2px); }
+.eac-surface-link-body { min-width: 0; display: grid; gap: 2px; align-content: start; }
+.eac-surface-link-host { font-family: var(--sf-font-record); font-size: 0.7rem; color: var(--sf-muted); }
+.eac-surface-link-title { font-weight: 700; line-height: 1.3; }
+.eac-surface-link-desc { font-size: 0.85rem; color: var(--sf-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.eac-surface-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 14px 0 0; }
+.eac-surface-media img, .eac-surface-media video { width: 100%; height: 130px; object-fit: cover; display: block; border-radius: var(--sf-radius, 2px); background: var(--sf-bg-soft); }
+.eac-forum-feed--child { padding-left: 24px; }
+.eac-forum-feed--child .eac-forum-feed-name { font-weight: 400; }
+.eac-forum-feed-closed { font-weight: 400; font-size: 0.72rem; color: var(--sf-faint); }
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SurfaceStage: the dialog, docked (SurfaceStage.tsx). Additive: nothing here
+   matches markup the popup renders.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.eac-stage { position: relative; min-width: 0; }
+.eac-stage-backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.eac-stage-backdrop-caption {
+  position: absolute; right: 28px; bottom: 12px;
+  font-family: var(--sf-font-record); font-size: 10.5px; color: color-mix(in srgb, var(--sf-fg) 55%, transparent);
+}
+.eac-stage-view { position: relative; z-index: 1; margin: 24px 24px 0; min-height: 0; }
+
+.eac-stage-panel { position: absolute; inset: 0; max-height: none; transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s; }
+.eac-stage-panel[hidden] { display: none; }
+.eac-stage-panel[data-layer="base"] {
+  background: var(--eac-stage-bg, color-mix(in srgb, var(--sf-bg) 95%, transparent));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.eac-stage-panel[data-layer="base"][data-under] { transform: translateY(-14px) scale(0.985); opacity: 0.4; pointer-events: none; }
+
+/* Pushed layers sit over the base. compact: centred at 440. standard/wide: the panel, inset 14px. */
+.eac-stage-panel[data-layer="pushed"] {
+  inset: 14px;
+  z-index: 2;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+  animation: eac-stage-rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.eac-stage-panel[data-layer="pushed"][data-size="compact"] {
+  inset: 14px auto auto 50%;
+  width: min(440px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  transform: translateX(-50%);
+  animation-name: eac-stage-rise-centred;
+}
+.eac-stage-panel[data-layer="pushed"][data-size="stage"] { inset: 0; }
+@keyframes eac-stage-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes eac-stage-rise-centred { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translateX(-50%); } }
+
+/* The stage's base fills its host; its body scrolls. */
+.eac-stage-panel[data-size="stage"] { height: 100%; }
+
+/* Head: glyph tile carries the face numeral, filled with the kind on the base. */
+.eac-surface-glyph.is-filled { background: var(--sf-kind); color: var(--sf-on-kind, var(--sf-on-accent, #fff)); font-size: 0.95rem; letter-spacing: 0.06em; }
+
+.eac-stage-siblings { display: flex; align-items: center; gap: 8px; }
+.eac-stage-siblings .eac-surface-iconbtn:disabled { opacity: 0.4; cursor: default; }
+.eac-stage-siblings .eac-surface-iconbtn:disabled:hover { border-color: var(--sf-line); }
+.eac-stage-counter { min-width: 62px; text-align: center; font-family: var(--sf-font-record); font-size: 0.72rem; color: var(--sf-muted); }
+
+/* Strip: a row of small faces. */
+.eac-stage-strip {
+  position: relative; z-index: 1;
+  display: flex; align-items: flex-end; gap: 8px;
+  margin: 0 36px; padding: 14px 0 16px;
+}
+.eac-stage-face {
+  position: relative; flex: 1 1 0; min-width: 96px;
+  /* stretch: a host's button rule (elktours: align-items flex-start) otherwise collapses the cover to 0 wide. */
+  display: flex; flex-direction: column; align-items: stretch; gap: 7px;
+  padding: 6px 6px 9px; text-align: left; font: inherit; color: var(--sf-fg);
+  background:
+    radial-gradient(124% 96% at 0% 0%, color-mix(in srgb, var(--sf-kind) 7%, transparent), transparent 64%),
+    color-mix(in srgb, var(--sf-bg) 94%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid var(--sf-line); border-radius: 0; cursor: pointer; overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s, border-color 0.18s;
+}
+.eac-stage-face::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; z-index: 2;
+  background: linear-gradient(90deg, var(--sf-kind), color-mix(in srgb, var(--sf-kind) 34%, transparent) 40%, transparent 66%);
+}
+.eac-stage-face:hover, .eac-stage-face:focus-visible { transform: translateY(-10px); box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6); }
+.eac-stage-face:focus-visible { outline: 2px solid var(--sf-kind); outline-offset: 2px; }
+.eac-stage-face[data-open] { border-color: var(--sf-kind); }
+.eac-stage-face-cover {
+  position: relative; display: block; height: 44px; transition: height 0.2s;
+  background: color-mix(in srgb, var(--sf-kind) 22%, var(--sf-bg)) center / cover no-repeat;
+}
+.eac-stage-face:hover .eac-stage-face-cover, .eac-stage-face:focus-visible .eac-stage-face-cover { height: 84px; }
+.eac-stage-face-numeral {
+  position: absolute; top: 5px; left: 5px; min-width: 22px; height: 22px; padding: 0 3px;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--sf-bg) 80%, transparent); border: 1px solid color-mix(in srgb, var(--sf-kind) 50%, transparent);
+  color: var(--sf-fg); font-family: var(--eac-font-numeral, var(--sf-font-record)); font-size: 0.6rem; letter-spacing: 0.04em;
+}
+.eac-stage-face[data-open] .eac-stage-face-numeral { background: var(--sf-kind); border-color: var(--sf-kind); color: var(--sf-on-kind, var(--sf-on-accent, #fff)); }
+.eac-stage-face-cue {
+  position: absolute; top: 5px; right: 5px; width: 22px; height: 22px; display: none; place-items: center;
+  border-radius: 999px; border: 1px solid color-mix(in srgb, var(--sf-kind) 32%, transparent);
+  background: color-mix(in srgb, var(--sf-bg) 70%, transparent); color: var(--sf-kind); font-family: var(--sf-font-record); font-size: 0.75rem;
+}
+.eac-stage-face:hover .eac-stage-face-cue, .eac-stage-face:focus-visible .eac-stage-face-cue { display: grid; }
+.eac-stage-face-title {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  min-height: 2.3em; padding: 0 2px; font-family: var(--sf-font-title); font-size: 0.8rem; line-height: 1.15;
+}
+.eac-stage-face-more { display: none; gap: 4px; padding: 0 2px; }
+.eac-stage-face:hover .eac-stage-face-more, .eac-stage-face:focus-visible .eac-stage-face-more { display: grid; }
+.eac-stage-face-kicker { font-family: var(--sf-font-record); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+.eac-stage-face-teaser {
+  font-size: 0.7rem; line-height: 1.35; color: var(--sf-muted);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* Docked (design 1a, 2026-11-20): the strip sits on the frame's lower edge, over the frame and above the stage,
+   so a face that grows on hover rises over the stage's foot instead of stopping at it. The frame keeps
+   --eac-stage-strip-room under the stage for the strip at rest (144px in the design: 28 gap + face + 16). */
+.eac-stage:not(.eac-stage--phone) { padding-bottom: var(--eac-stage-strip-room, 144px); }
+.eac-stage:not(.eac-stage--phone):not(:has(> .eac-stage-strip)) { padding-bottom: 24px; }
+.eac-stage:not(.eac-stage--phone) > .eac-stage-strip { position: absolute; left: 36px; right: 36px; bottom: 16px; z-index: 3; margin: 0; padding: 0; }
+.eac-stage:not(.eac-stage--phone) > .eac-stage-strip .eac-stage-face:hover,
+.eac-stage:not(.eac-stage--phone) > .eac-stage-strip .eac-stage-face:focus-visible { z-index: 1; }
+
+/* The stage inside a popup: a `size: "stage"` dialog has no window of its own; the stage's frame is the window. */
+dialog.eac-surface[data-size="stage"] { --sf-width: 1320px; width: min(var(--sf-width), calc(100vw - 48px)); }
+dialog.eac-surface[data-size="stage"]:focus { outline: none; }
+dialog.eac-surface[data-size="stage"] > .eac-surface-panel {
+  display: block; max-height: none; background: transparent; border: 0; box-shadow: none; overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eac-stage-panel, .eac-stage-face, .eac-stage-face-cover { transition: none; animation: none; }
+  .eac-stage-panel[data-layer="pushed"] { animation: none; }
+  .eac-stage-face:hover, .eac-stage-face:focus-visible { transform: none; }
+}
+
+@media (max-width: 640px) {
+  .eac-stage-view { margin: 0; }
+  .eac-stage:not(.eac-stage--phone) { padding-bottom: 0; }
+  .eac-stage:not(.eac-stage--phone) > .eac-stage-strip { position: relative; left: auto; right: auto; bottom: auto; }
+  .eac-stage-panel[data-layer="base"] .eac-surface-body.has-rail { grid-template-columns: minmax(0, 1fr); }
+  .eac-stage-strip { margin: 0; padding: 10px 12px 12px; overflow-x: auto; scroll-snap-type: x proximity; }
+  .eac-stage-face { flex: 0 0 86px; min-width: 0; scroll-snap-align: center; }
+  .eac-stage-face[data-open] { flex-basis: 132px; }
+  .eac-stage-face:hover, .eac-stage-face:focus-visible { transform: none; }
+  .eac-stage-face:hover .eac-stage-face-cover { height: 44px; }
+  .eac-stage-panel[data-layer="pushed"] { inset: auto 0 0 0; max-height: 92%; }
+  .eac-stage-panel[data-layer="pushed"][data-size="compact"] { inset: auto 0 0 0; width: auto; transform: none; animation-name: eac-stage-rise; }
+}
+
+/* ── SurfaceStage, phone layout (layout="phone"): media band, panel flowing under it,
+   dock fixed at the bottom, pushed layers as bottom sheets. Scoped to .eac-stage--phone
+   so the docked layout is untouched; independent of viewport width. Height of the dock
+   (166px in the design) is --eac-stage-dock-h. ── */
+.eac-stage--phone { --eac-stage-dock-h: 166px; padding-bottom: calc(var(--eac-stage-dock-h) + env(safe-area-inset-bottom, 0px)); }
+.eac-stage--phone .eac-stage-media { position: relative; height: 300px; overflow: hidden; background: color-mix(in srgb, var(--sf-kind, var(--sf-fg)) 14%, var(--sf-bg)); }
+/* z-index auto: the view must not be a stacking context, or the fixed sheets inside it (z 41) sit under the dock and scrim. */
+.eac-stage--phone .eac-stage-view { height: auto; margin: 0; z-index: auto; }
+.eac-stage--phone .eac-stage-panel[data-layer="base"] {
+  position: relative; inset: auto; height: auto; max-height: none; overflow: visible;
+  transition: opacity 0.22s;
+}
+.eac-stage--phone .eac-stage-panel[data-layer="base"][data-under] { transform: none; opacity: 0.5; }
+.eac-stage--phone .eac-stage-panel[data-layer="base"] .eac-surface-body { overflow: visible; scrollbar-gutter: auto; }
+.eac-stage--phone .eac-stage-panel[data-layer="base"] .eac-surface-body.has-rail { grid-template-columns: minmax(0, 1fr); }
+.eac-stage--phone .eac-stage-panel[data-layer="base"] .eac-surface-head { align-items: flex-start; }
+.eac-stage--phone .eac-surface-title { white-space: normal; overflow: visible; text-overflow: clip; }
+.eac-stage--phone .eac-stage-siblings { gap: 4px; align-self: center; }
+.eac-stage--phone .eac-stage-siblings .eac-surface-iconbtn { width: 44px; height: 44px; font-size: 1.15rem; }
+.eac-stage--phone .eac-stage-counter { min-width: 0; }
+
+/* Dock */
+.eac-stage--phone .eac-stage-dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--eac-stage-dock-bg, color-mix(in srgb, var(--sf-bg) 96%, transparent));
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--sf-rule);
+}
+.eac-stage--phone .eac-stage-strip {
+  margin: 0; padding: 10px 12px 8px; gap: 8px; align-items: flex-end;
+  overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+}
+.eac-stage--phone .eac-stage-strip::-webkit-scrollbar { display: none; }
+.eac-stage--phone .eac-stage-face {
+  flex: 0 0 86px; min-width: 0; height: 70px; gap: 4px; padding: 4px 4px 5px;
+  scroll-snap-align: center; transition: flex-basis 0.2s, border-color 0.18s;
+}
+.eac-stage--phone .eac-stage-face[data-open] { flex-basis: 132px; }
+.eac-stage--phone .eac-stage-face:hover, .eac-stage--phone .eac-stage-face:focus-visible { transform: none; box-shadow: none; }
+.eac-stage--phone .eac-stage-face-cover, .eac-stage--phone .eac-stage-face:hover .eac-stage-face-cover,
+.eac-stage--phone .eac-stage-face:focus-visible .eac-stage-face-cover { height: 24px; }
+.eac-stage--phone .eac-stage-face-numeral { top: 2px; left: 2px; min-width: 20px; height: 20px; }
+.eac-stage--phone .eac-stage-face-cue, .eac-stage--phone .eac-stage-face:hover .eac-stage-face-cue { display: none; }
+.eac-stage--phone .eac-stage-face-title { min-height: 0; font-size: 0.74rem; -webkit-line-clamp: 2; }
+.eac-stage--phone .eac-stage-face[data-open] .eac-stage-face-title { -webkit-line-clamp: 1; }
+.eac-stage--phone .eac-stage-face-more, .eac-stage--phone .eac-stage-face:hover .eac-stage-face-more { display: none; }
+.eac-stage--phone .eac-stage-face[data-open] .eac-stage-face-more { display: block; padding: 0 2px; }
+.eac-stage--phone .eac-stage-face-kicker { font-size: 0.54rem; color: var(--sf-kind); }
+.eac-stage--phone .eac-stage-dock-foot {
+  display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 12px;
+  border-top: 1px solid var(--sf-line); box-sizing: border-box;
+}
+
+/* Sheets */
+.eac-stage--phone .eac-stage-scrim {
+  position: fixed; inset: 0; z-index: 40; border: 0; padding: 0; cursor: pointer;
+  background: rgba(8, 10, 14, 0.58); animation: eac-stage-fade 0.22s;
+}
+@keyframes eac-stage-fade { from { opacity: 0; } to { opacity: 1; } }
+.eac-stage--phone .eac-stage-panel[data-layer="pushed"],
+.eac-stage--phone .eac-stage-panel[data-layer="pushed"][data-size="compact"],
+.eac-stage--phone .eac-stage-panel[data-layer="pushed"][data-size="stage"] {
+  position: fixed; inset: auto 0 0 0; z-index: 41; width: auto; height: auto;
+  max-height: 88vh; max-height: 88dvh; transform: none;
+  border-radius: 14px 14px 0 0; border-bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  animation: eac-stage-rise 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.eac-stage--phone .eac-stage-panel[data-layer="pushed"]::before {
+  content: ""; position: absolute; top: 6px; left: 50%; width: 40px; height: 4px; margin-left: -20px;
+  border-radius: 2px; background: var(--sf-line); z-index: 1;
+}
+.eac-stage--phone .eac-stage-panel[data-layer="pushed"] .eac-surface-head { padding-top: 18px; }
+.eac-stage--phone .eac-stage-panel[data-layer="pushed"] .eac-surface-iconbtn { width: 44px; height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eac-stage--phone .eac-stage-scrim, .eac-stage--phone .eac-stage-face { animation: none; transition: none; }
+}

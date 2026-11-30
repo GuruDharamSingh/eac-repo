@@ -1,0 +1,33 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "LibraryPopup.dc.html": { "h": 860, "is_interactive": true, "title": "Library popup: fixed toolbar, rail changes", "w": 1280, "x": 0, "y": 900, "page": "r1" },
+    "Main.dc.html": { "h": 560, "title": "Hub band: faces in the surface style", "w": 1280, "x": 0, "y": 0, "page": "r1" },
+    "PhoneLibrary.dc.html": { "h": 844, "is_interactive": true, "title": "Phone: Library as a bottom sheet", "w": 390, "x": 0, "y": 2100, "page": "r1" },
+    "PhonePiece.dc.html": { "h": 844, "title": "Phone: the piece", "w": 390, "x": 470, "y": 2100, "page": "r1" },
+    "PieceSurface.dc.html": { "h": 860, "title": "A piece, pushed on the stack", "w": 760, "x": 1360, "y": 900, "page": "r1" },
+    "R2Hub.dc.html": { "h": 600, "title": "Hub band: one Artworks card, dark", "w": 1280, "x": 0, "y": 0, "page": "r2" },
+    "R2Artworks.dc.html": { "h": 920, "is_interactive": true, "title": "Artworks popup: Collect Art, then the collective", "w": 1280, "x": 0, "y": 900, "page": "r2" },
+    "R2Piece.dc.html": { "h": 920, "title": "A piece, stacked", "w": 760, "x": 1360, "y": 900, "page": "r2" },
+    "R2AddWork.dc.html": { "h": 920, "is_interactive": true, "title": "Add a work: pictures from your files", "w": 1280, "x": 0, "y": 2140, "page": "r2" },
+    "R2Phone.dc.html": { "h": 844, "is_interactive": true, "title": "Phone: Artworks", "w": 390, "x": 1360, "y": 2140, "page": "r2" }
+  },
+  "createdOnFiles": { "at": "2026-11-26T21:30:00-05:00", "v": 1 },
+  "designSystems": [],
+  "launch": { "view": "canvas", "page": "r2" },
+  "noteOrder": ["t1", "r1", "t2", "t3", "u1", "u2", "u3", "u4"],
+  "notes": {
+    "r1": { "size": 24, "text": "Proposed rulings\n\nR1  One card system on hubs: a SurfaceCard face opens a SurfaceFrame popup in the app's one dialog, so popups stack. defineHubCard stays only as the data contract (gate, server load, allowed actions) and draws through SurfaceCard + SurfaceFrame. HubLinkCard only for plain go-to-page tiles.\n\nR2  The name is Library. Artworks is a preset of the same Library (artwork only, grouped by store), not a second component.\n\nR3  The toolbar never moves: search, Published | Files | All, sort and grid/list sit in the same place in every view. Filters live in the rail, which is the only part that changes.\n\nR4  A piece opens as a pushed surface (crumb: Library ·), not a separate lightbox. Hide from the site sits in its foot.\n\nR5  Phone: the frame becomes a bottom sheet, the toolbar stays pinned, and the rail folds into a Filters row.", "w": 520, "x": 1360, "y": -204, "page": "r1" },
+    "t1": { "kind": "title1", "maxW": 2120, "text": "Hub cards: one surface system", "w": 240, "x": 0, "y": -300, "page": "r1" },
+    "t2": { "kind": "title1", "maxW": 2120, "text": "Open a face: the Library surface", "w": 240, "x": 0, "y": 640, "page": "r1" },
+    "t3": { "kind": "title1", "maxW": 860, "text": "Phone", "w": 240, "x": 0, "y": 1840, "page": "r1" },
+    "u1": { "kind": "title1", "maxW": 2120, "text": "Round 2: one Artworks card, dark", "x": 0, "y": -300, "page": "r2" },
+    "u2": { "x": 1360, "y": -40, "w": 560, "size": "m", "fill": "yellow", "page": "r2", "text": "Round 2 (your notes, 2026-11-26)\n\n- Library and Artworks are one card: Artworks. It opens on Collect Art's own works; a fixed switch moves to the collective's.\n- Dark look. No icon tiles, no small kicker text. Large titles.\n- Large thumbnails in the popup.\n- No Files tab on the hub: files were what jumbled the settings. Files live where they are used: Add a work.\n- Writing stays reachable as a Kind filter, not a separate card." },
+    "u3": { "kind": "title1", "maxW": 2120, "text": "Open it: Artworks, then a piece", "x": 0, "y": 640, "page": "r2" },
+    "u4": { "kind": "title1", "maxW": 2120, "text": "Add a work: the same Library as a picker", "x": 0, "y": 1880, "page": "r2" }
+  },
+  "order": ["Main.dc.html", "LibraryPopup.dc.html", "PieceSurface.dc.html", "PhoneLibrary.dc.html", "PhonePiece.dc.html", "R2Hub.dc.html", "R2Artworks.dc.html", "R2Piece.dc.html", "R2AddWork.dc.html", "R2Phone.dc.html"],
+  "pages": [{ "id": "r1", "name": "Round 1" }, { "id": "r2", "name": "Round 2" }],
+  "title": "Hub card rulings"
+}

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thin dropdowns, A palette</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141618}
+*{box-sizing:border-box}
+.sf{--bg:#24282A;--soft:#2C3134;--ground:#1B1E20;--fg:#E9E5DD;--muted:#A3A09A;--line:#373C3F;--input:#6B7478;--rule:#8E8B85;--kind:#C9AE79;--kind14:#3A372E;--on:#1B1E20;color:var(--fg);font:16px/1.4 'Spectral',Georgia,serif}
+.cap{height:44px;font-size:15px;color:var(--muted)}
+.cap b{color:var(--fg);font-weight:600}
+.ph{position:relative;width:390px;height:880px;background:var(--ground);border:1px solid var(--line);border-radius:10px 10px 0 0;overflow:hidden}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--rule);background:var(--bg)}
+.glyph{display:grid;place-items:center;width:34px;height:34px;border-radius:2px;background:var(--kind14);color:var(--kind);font-size:16px}
+.crumbs{font-size:13px;color:var(--muted)}
+.htitle{margin:0;font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:400}
+.ib{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--fg);font-size:18px}
+.body{padding:14px;display:flex;flex-direction:column;gap:14px}
+.tin{width:100%;min-height:52px;padding:8px 14px;background:var(--bg);border:1px solid var(--line);border-bottom-color:var(--input);border-radius:2px;color:var(--fg);font-family:'Fraunces',Georgia,serif;font-size:21px}
+.grp{background:var(--bg);border:1px solid var(--line);border-radius:2px}
+.ghead{font-size:14px;color:var(--muted);padding:0 4px 6px}
+.w{position:relative;border-top:1px solid var(--line)}
+.grp > .w:first-child{border-top:0}
+.r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 14px;background:transparent;border:0;color:var(--fg);font:inherit;text-align:left}
+.r .v{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .v.m{color:var(--muted)}
+.r i{font-style:normal;color:var(--muted);width:14px;text-align:center}
+.r.press{background:var(--soft);box-shadow:inset 3px 0 0 var(--kind)}
+.r.press i{color:var(--kind)}
+.pn{position:absolute;top:46px;right:8px;z-index:3;background:#2F3437;border:1px solid var(--input);border-radius:2px;box-shadow:0 14px 30px rgba(0,0,0,.55);padding:4px 0}
+.ps{padding:7px 12px 2px;font-size:13px;color:var(--muted)}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 12px;background:transparent;border:0;color:#D6D2CA;font:inherit;font-size:15px;text-align:left}
+.pi.on{color:var(--fg);font-weight:500}
+.pi.on::after{content:"✓";color:var(--kind);font-weight:600}
+.pi.add{color:var(--kind)}
+.pn hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.swr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:38px;padding:0 12px;background:transparent;border:0;color:var(--fg);font:inherit;font-size:15px;text-align:left}
+.tg{position:relative;width:34px;height:19px;border-radius:10px;background:var(--kind)}
+.tg::after{content:"";position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:var(--on)}
+.tg.off{background:var(--line)}
+.tg.off::after{right:auto;left:2px;background:var(--muted)}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:8px;padding:4px 12px;font-size:15px}
+.pf label{color:#D6D2CA}
+.in{width:100%;min-height:34px;padding:5px 8px;background:var(--ground);border:1px solid var(--line);border-bottom-color:var(--input);border-radius:2px;color:var(--fg);font:inherit;font-size:14.5px}
+.in::placeholder{color:var(--muted)}
+.foot{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 16px;border-top:1px solid var(--rule);background:var(--bg)}
+.b{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--fg)}
+.b.p{background:var(--kind);border-color:var(--kind);color:var(--on)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+<div class="sf" style="display: flex; gap: 36px; width: 1728px; height: 1000px; padding: 30px; background: #141618">
+
+<div>
+<div class="cap"><b>1</b> · Repeats</div>
+<section class="ph" aria-label="Repeats dropdown">
+<header class="head"><div class="glyph" aria-hidden="true">◎</div><div style="min-width: 0"><div class="crumbs">Meeting in Lab work</div><h2 class="htitle">Qi Gong and Alchemical Yogas</h2></div><button class="ib" aria-label="Close">×</button></header>
+<div class="body">
+<input class="tin" aria-label="Title" value="Qi Gong and Alchemical Yogas">
+<div class="grp"><div class="w"><button class="r">Why come?<span class="v m">Add a line</span><i>›</i></button></div><div class="w"><button class="r">What<span class="v">We meet daily at 11am…</span><i>›</i></button></div></div>
+<div class="grp">
+<div class="w"><button class="r">Date<span class="v">Sun, Nov 15</span><i>›</i></button></div>
+<div class="w"><button class="r">Starts<span class="v">11:00 AM</span><i>›</i></button></div>
+<div class="w"><button class="r">Length<span class="v">15 min</span><i>›</i></button></div>
+<div class="w">
+<button class="r press" aria-expanded="true">Repeats<span class="v">Every day</span><i>˅</i></button>
+<div class="pn" role="dialog" aria-label="Repeats" style="width: 188px">
+<button class="swr">Repeats<span class="tg" aria-hidden="true"></span></button>
+<hr>
+<div class="ps">Every</div>
+<button class="pi on">Day</button><button class="pi">Week</button><button class="pi">Month</button><button class="pi">Chosen dates</button>
+<hr>
+<div class="ps">Ends</div>
+<button class="pi">After sessions</button><button class="pi on">Until a date</button>
+</div>
+</div>
+<div class="w"><button class="r">Where<span class="v">Talk room</span><i>›</i></button></div>
+</div>
+<div><div class="ghead">More</div><div class="grp"><div class="w"><button class="r">Hosts<span class="v">Jason Ford aka sunjye</span><i>›</i></button></div><div class="w"><button class="r">Places &amp; RSVP<span class="v">No cap</span><i>›</i></button></div></div></div>
+</div>
+<footer class="foot"><button class="b">Save draft</button><button class="b p">Save changes</button></footer>
+</section>
+</div>
+
+<div>
+<div class="cap"><b>2</b> · Hosts (several values, still a dropdown)</div>
+<section class="ph" aria-label="Hosts dropdown">
+<header class="head"><div class="glyph" aria-hidden="true">◎</div><div style="min-width: 0"><div class="crumbs">Meeting in Lab work</div><h2 class="htitle">Qi Gong and Alchemical Yogas</h2></div><button class="ib" aria-label="Close">×</button></header>
+<div class="body">
+<input class="tin" aria-label="Title" value="Qi Gong and Alchemical Yogas">
+<div class="grp"><div class="w"><button class="r">Why come?<span class="v m">Add a line</span><i>›</i></button></div><div class="w"><button class="r">What<span class="v">We meet daily at 11am…</span><i>›</i></button></div></div>
+<div class="grp">
+<div class="w"><button class="r">Date<span class="v">Sun, Nov 15</span><i>›</i></button></div>
+<div class="w"><button class="r">Starts<span class="v">11:00 AM</span><i>›</i></button></div>
+<div class="w"><button class="r">Length<span class="v">15 min</span><i>›</i></button></div>
+<div class="w"><button class="r">Repeats<span class="v">Every day</span><i>›</i></button></div>
+<div class="w"><button class="r">Where<span class="v">Talk room</span><i>›</i></button></div>
+</div>
+<div><div class="ghead">More</div><div class="grp">
+<div class="w">
+<button class="r press" aria-expanded="true">Hosts<span class="v">Jason Ford aka sunjye</span><i>˅</i></button>
+<div class="pn" role="dialog" aria-label="Hosts" style="width: 236px">
+<button class="pi on">Jason Ford aka sunjye</button>
+<button class="pi">[Another member]</button>
+<button class="pi">[Another member]</button>
+<hr>
+<button class="pi add">+ Add a host</button>
+</div>
+</div>
+<div class="w"><button class="r">Places &amp; RSVP<span class="v">No cap</span><i>›</i></button></div>
+</div></div>
+</div>
+<footer class="foot"><button class="b">Save draft</button><button class="b p">Save changes</button></footer>
+</section>
+</div>
+
+<div>
+<div class="cap"><b>3</b> · Places &amp; RSVP (fields in the dropdown)</div>
+<section class="ph" aria-label="Places and RSVP dropdown">
+<header class="head"><div class="glyph" aria-hidden="true">◎</div><div style="min-width: 0"><div class="crumbs">Meeting in Lab work</div><h2 class="htitle">Qi Gong and Alchemical Yogas</h2></div><button class="ib" aria-label="Close">×</button></header>
+<div class="body">
+<input class="tin" aria-label="Title" value="Qi Gong and Alchemical Yogas">
+<div class="grp"><div class="w"><button class="r">Why come?<span class="v m">Add a line</span><i>›</i></button></div><div class="w"><button class="r">What<span class="v">We meet daily at 11am…</span><i>›</i></button></div></div>
+<div class="grp">
+<div class="w"><button class="r">Date<span class="v">Sun, Nov 15</span><i>›</i></button></div>
+<div class="w"><button class="r">Starts<span class="v">11:00 AM</span><i>›</i></button></div>
+<div class="w"><button class="r">Where<span class="v">Talk room</span><i>›</i></button></div>
+</div>
+<div><div class="ghead">More</div><div class="grp">
+<div class="w"><button class="r">Hosts<span class="v">Jason Ford aka sunjye</span><i>›</i></button></div>
+<div class="w">
+<button class="r press" aria-expanded="true">Places &amp; RSVP<span class="v">No cap</span><i>˅</i></button>
+<div class="pn" role="dialog" aria-label="Places and RSVP" style="width: 252px">
+<button class="swr">Take RSVPs<span class="tg" aria-hidden="true"></span></button>
+<hr>
+<div class="pf"><label for="wd-cap">Places</label><input id="wd-cap" class="in" placeholder="No cap"></div>
+<div class="pf"><label for="wd-min">Needs at least</label><input id="wd-min" class="in" placeholder="—"></div>
+<div class="pf"><label for="wd-close">RSVPs close</label><input id="wd-close" class="in" placeholder="At start"></div>
+<div style="height: 4px"></div>
+</div>
+</div>
+<div class="w"><button class="r">Emails<span class="v">1 day before</span><i>›</i></button></div>
+<div class="w"><button class="r">Shown to<span class="v">Public</span><i>›</i></button></div>
+</div></div>
+</div>
+<footer class="foot"><button class="b">Save draft</button><button class="b p">Save changes</button></footer>
+</section>
+</div>
+
+<div>
+<div class="cap"><b>4</b> · Starts (whole row opens it)</div>
+<section class="ph" aria-label="Starts dropdown">
+<header class="head"><div class="glyph" aria-hidden="true">◎</div><div style="min-width: 0"><div class="crumbs">Meeting in Lab work</div><h2 class="htitle">Qi Gong and Alchemical Yogas</h2></div><button class="ib" aria-label="Close">×</button></header>
+<div class="body">
+<input class="tin" aria-label="Title" value="Qi Gong and Alchemical Yogas">
+<div class="grp"><div class="w"><button class="r">Why come?<span class="v m">Add a line</span><i>›</i></button></div><div class="w"><button class="r">What<span class="v">We meet daily at 11am…</span><i>›</i></button></div></div>
+<div class="grp">
+<div class="w"><button class="r">Date<span class="v">Sun, Nov 15</span><i>›</i></button></div>
+<div class="w">
+<button class="r press" aria-haspopup="listbox" aria-expanded="true">Starts<span class="v">11:00 AM</span><i>˅</i></button>
+<div class="pn" role="listbox" aria-label="Starts" style="width: 160px">
+<button class="pi" role="option">10:30 AM</button><button class="pi" role="option">10:45 AM</button><button class="pi on" role="option" aria-selected="true">11:00 AM</button><button class="pi" role="option">11:15 AM</button><button class="pi" role="option">11:30 AM</button>
+<hr>
+<button class="pi" role="option">Toronto (EST)</button>
+</div>
+</div>
+<div class="w"><button class="r">Length<span class="v">15 min</span><i>›</i></button></div>
+<div class="w"><button class="r">Repeats<span class="v">Every day</span><i>›</i></button></div>
+<div class="w"><button class="r">Where<span class="v">Talk room</span><i>›</i></button></div>
+</div>
+</div>
+<footer class="foot"><button class="b">Save draft</button><button class="b p">Save changes</button></footer>
+</section>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1728,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

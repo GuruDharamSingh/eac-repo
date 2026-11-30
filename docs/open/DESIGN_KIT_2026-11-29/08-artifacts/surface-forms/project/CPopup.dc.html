@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meeting form, direction C</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b1117}
+*{box-sizing:border-box}
+a{color:#d6c38e}a:hover{color:#e8e6df}
+.st{--bg:#0e151d;--panel:#16202b;--p2:#1d2936;--line:#2b3947;--ink:#e8e6df;--muted:#9aa7b3;--ctl:#66727f;--acc:#d6c38e;--accink:#1a1608;--accsoft:#2a2f2a;--blue:#8fb0ff;color:var(--ink);font:15px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+.pop{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--panel);border:1px solid var(--line);border-radius:2px;box-shadow:0 24px 60px -20px rgba(0,0,0,.7);overflow:hidden}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px 14px 20px;border-bottom:2px solid var(--acc)}
+.glyph{display:grid;place-items:center;width:36px;height:36px;border-radius:2px;background:var(--accsoft);color:var(--acc);font-size:17px}
+.crumbs{font-size:12.5px;color:var(--muted)}
+.crumbs b{font-weight:500;color:var(--ink)}
+.htitle{margin:1px 0 0;font-family:'Newsreader',Georgia,serif;font-size:21px;font-weight:500;line-height:1.2}
+.ctl{display:flex;gap:6px}
+.ib{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);font-size:16px}
+.body{padding:26px 28px 28px;display:flex;flex-direction:column;gap:24px}
+.f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.f > label,.f > .lab{font-size:13px;font-weight:500;color:var(--muted)}
+.in{width:100%;min-height:46px;padding:11px 14px;background:var(--p2);border:1px solid #344456;border-bottom-color:var(--ctl);border-radius:2px;color:var(--ink);font:inherit;font-size:15px}
+.in::placeholder{color:#8592a0}
+.in.big{font-family:'Newsreader',Georgia,serif;font-size:22px;padding:9px 14px}
+.in.focus{background:#141d27;border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.pickbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;cursor:pointer}
+.pickbtn i{font-style:normal;color:var(--muted);font-size:12px}
+.row{display:grid;gap:12px}
+.what{background:var(--p2);border:1px solid #344456;border-bottom-color:var(--ctl);border-radius:2px;padding:14px 16px 12px}
+.what p{margin:0 0 12px;font-family:'Newsreader',Georgia,serif;font-size:17px;line-height:1.55}
+.what .acts{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.what .acts span{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.b{font:inherit;font-size:14px;font-weight:500;padding:9px 16px;border:1px solid var(--ctl);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer}
+.b.s{padding:6px 12px;font-size:13.5px}
+.b.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.b.q{border-color:transparent;color:var(--muted)}
+.menu{position:absolute;top:76px;left:0;width:200px;background:#202d3b;border:1px solid var(--ctl);border-radius:2px;box-shadow:0 14px 34px rgba(0,0,0,.55);padding:6px 0;z-index:2}
+.menu button{display:flex;justify-content:space-between;width:100%;padding:9px 14px;background:transparent;border:0;color:var(--ink);font:inherit;font-size:14.5px;text-align:left}
+.menu button.on{background:var(--accsoft);color:var(--acc)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.more{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:4px}
+.mr{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:52px;padding:0 4px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:left}
+.mr span{color:var(--muted);font-size:14px}
+.mr i{font-style:normal;color:var(--acc);font-size:18px}
+.foot{display:flex;align-items:center;gap:8px;padding:14px 20px;border-top:1px solid var(--line);background:#131c26}
+.foot .status{margin-right:auto;font-size:13px;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+<div style="position: relative; width: 780px; height: 1240px; background: #0b1117; overflow: hidden">
+<section class="st pop" aria-label="New meeting" style="position: absolute; left: 50px; top: 30px; width: 680px">
+<header class="head">
+<div class="glyph" aria-hidden="true">◎</div>
+<div style="min-width: 0"><div class="crumbs">November 2026 › <b>Meeting</b> in Lab work</div><h2 class="htitle">New meeting</h2></div>
+<div class="ctl"><button class="ib" aria-label="Back">←</button><button class="ib" aria-label="Close">×</button></div>
+</header>
+<div class="body">
+<div class="f"><label for="c-title">Title</label><input id="c-title" class="in big focus" value="Qi Gong and Alchemical Yogas"></div>
+<div class="f"><label for="c-why">Why come?</label><input id="c-why" class="in" placeholder="One line for listings and captions"></div>
+<div class="f">
+<span class="lab">What</span>
+<div class="what">
+<p>We meet daily at 11am est to practise alchemical yogas. All are welcome.</p>
+<div class="acts"><button class="b s">Edit</button><button class="b s q">Use blocks</button><span>Text · 14 words</span></div>
+</div>
+</div>
+<div class="row" style="grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); position: relative">
+<div class="f"><label for="c-date">Date</label><input id="c-date" class="in" value="Sun, Nov 15"></div>
+<div class="f"><label for="c-time">Starts</label><input id="c-time" class="in" value="11:00 AM"></div>
+<div class="f" style="position: relative">
+<span class="lab">Length</span>
+<button class="in pickbtn focus" aria-haspopup="listbox" aria-expanded="true">15 min <i>▾</i></button>
+<div class="menu" role="listbox" aria-label="Length">
+<button class="on" role="option" aria-selected="true">15 min <span>✓</span></button>
+<button role="option">30 min</button>
+<button role="option">45 min</button>
+<button role="option">1 hour</button>
+<button role="option">1½ hours</button>
+<button role="option">2 hours</button>
+<button role="option">3 hours</button>
+<hr>
+<button role="option">Other length…</button>
+</div>
+</div>
+</div>
+<div class="f"><span class="lab">Repeats</span><button class="in pickbtn">Every day · until stopped <i>▾</i></button></div>
+<div class="row" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr)">
+<div class="f"><span class="lab">Where</span><button class="in pickbtn">Talk room <i>▾</i></button></div>
+<div class="f"><label for="c-wd">Details</label><input id="c-wd" class="in" value="A room opens 10 min before" readonly=""></div>
+</div>
+<div class="more" aria-label="More">
+<button class="mr">Cover<span>None yet</span><i>+</i></button>
+<button class="mr">Hosts<span>Jason Ford aka sunjye</span><i>+</i></button>
+<button class="mr">Places &amp; RSVP<span>Taking RSVPs · no cap</span><i>+</i></button>
+<button class="mr">Emails<span>A reminder a day before</span><i>+</i></button>
+<button class="mr">Materials<span>None</span><i>+</i></button>
+<button class="mr">Shown to<span>Public · Lab work</span><i>+</i></button>
+</div>
+</div>
+<footer class="foot">
+<span class="status">Draft saved 1:52 AM</span>
+<button class="b q">Cancel</button>
+<button class="b">Save draft</button>
+<button class="b p">Publish</button>
+</footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":780,"height":1240}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

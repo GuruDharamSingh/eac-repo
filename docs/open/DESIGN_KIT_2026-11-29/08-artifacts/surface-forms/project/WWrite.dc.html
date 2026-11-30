@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Writing edited in the popup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0f1112}
+*{box-sizing:border-box}
+.sf{--bg:#24282A;--soft:#2C3134;--ground:#1B1E20;--fg:#E9E5DD;--muted:#A3A09A;--line:#373C3F;--input:#6B7478;--rule:#8E8B85;--kind:#C9AE79;--kind14:#3A372E;--on:#1B1E20;color:var(--fg);font:16px/1.4 'Spectral',Georgia,serif}
+.scrim{position:relative;width:1100px;height:900px;background:#0f1112;padding:30px 80px}
+.pop{background:var(--bg);border:1px solid var(--rule);border-radius:2px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:840px}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:16px 16px 14px 22px;border-bottom:1px solid var(--rule)}
+.glyph{display:grid;place-items:center;width:34px;height:34px;border-radius:2px;background:var(--kind14);color:var(--kind);font-size:16px}
+.kick{font-size:14px;color:var(--muted)}
+.kick b{color:var(--kind);font-weight:500}
+.tin{display:block;width:100%;margin-top:2px;background:transparent;border:0;border-bottom:1px dashed var(--input);color:var(--fg);font-family:'Fraunces',Georgia,serif;font-size:28px;font-weight:400;padding:0 0 4px}
+.ib{display:grid;place-items:center;height:40px;min-width:40px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--fg);font:inherit;font-size:15px}
+.ib.fx{color:var(--kind);border-color:var(--kind)}
+.bd{display:grid;grid-template-columns:minmax(0,1fr) 280px;min-height:0}
+.main{padding:18px 22px;min-width:0;overflow:hidden}
+.rail{padding:16px 14px;border-left:1px solid var(--line);background:var(--soft);display:flex;flex-direction:column;gap:14px}
+.cover{position:relative;height:200px;border-radius:2px;background:#d9d3c7;display:grid;place-items:center;overflow:hidden}
+.cover .arc{width:200px;height:200px;border-radius:50%;border:2px solid #5a5148;transform:translateY(60px)}
+.cover .tools{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.lede{display:block;width:100%;margin-top:14px;background:transparent;border:0;border-bottom:1px dashed var(--input);color:var(--fg);font-family:'Spectral',Georgia,serif;font-size:17px;padding:4px 0 6px}
+.lede::placeholder{color:var(--muted)}
+.ed{margin-top:14px;border:1px solid var(--line);border-bottom-color:var(--input);background:var(--ground);border-radius:2px}
+.tb{display:flex;align-items:center;gap:2px;padding:4px 6px;border-bottom:1px solid var(--line);font-size:13.5px}
+.tb button{font:inherit;background:transparent;border:0;color:var(--muted);padding:3px 7px}
+.tb .sp{flex:1}
+.mode{display:flex;border:1px solid var(--line);border-radius:2px}
+.mode button{font-size:13.5px;padding:3px 10px;color:var(--muted)}
+.mode button.on{background:var(--kind14);color:var(--fg)}
+.prose{padding:14px 16px;min-height:300px;font-size:17px;line-height:1.65}
+.prose p{margin:0 0 12px}
+.prose .ph{color:var(--muted)}
+.grp{background:var(--bg);border:1px solid var(--line);border-radius:2px}
+.ghead{font-size:14px;color:var(--muted);padding:0 4px 6px}
+.w{position:relative;border-top:1px solid var(--line)}
+.grp > .w:first-child{border-top:0}
+.r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;background:transparent;border:0;color:var(--fg);font:inherit;font-size:15.5px;text-align:left}
+.r .v{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .v.m{color:var(--muted)}
+.r i{font-style:normal;color:var(--muted);width:12px;text-align:center}
+.r.press{background:#33383B;box-shadow:inset 3px 0 0 var(--kind)}
+.r.press i{color:var(--kind)}
+.pn{position:absolute;top:42px;right:6px;z-index:3;background:#2F3437;border:1px solid var(--input);border-radius:2px;box-shadow:0 14px 30px rgba(0,0,0,.55);padding:4px 0}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:34px;padding:0 12px;background:transparent;border:0;color:#D6D2CA;font:inherit;font-size:15px;text-align:left}
+.pi.on{color:var(--fg);font-weight:500}
+.pi.on::after{content:"✓";color:var(--kind);font-weight:600}
+.tg{position:relative;width:34px;height:19px;border-radius:10px;background:var(--line)}
+.tg::after{content:"";position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:var(--muted)}
+.ft{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid var(--rule)}
+.st{font-size:14px;color:var(--muted);margin-right:auto}
+.b{font:inherit;font-size:14.5px;padding:8px 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--fg)}
+.b.p{background:var(--kind);border-color:var(--kind);color:var(--on)}
+.b.q{border-color:transparent;color:var(--muted);background:transparent}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+<div class="sf scrim">
+<section class="pop" role="dialog" aria-label="Edit writing">
+<header class="head">
+<div class="glyph" aria-hidden="true">✎</div>
+<div style="min-width: 0">
+<div class="kick"><b>Writing</b> in Publications · Editing</div>
+<label class="vh" for="ww-title">Title</label>
+<input id="ww-title" class="tin" value="[Title of the piece]">
+</div>
+<button class="ib fx" aria-label="Open in Focus">⤢ Focus</button>
+<button class="ib" aria-label="Close">×</button>
+</header>
+<div class="bd">
+<div class="main">
+<div class="cover"><div class="arc" aria-hidden="true"></div><div class="tools"><button class="b">Replace</button><button class="b">Frame</button></div></div>
+<label class="vh" for="ww-why">Why</label>
+<input id="ww-why" class="lede" placeholder="Why read it?">
+<div class="ed">
+<div class="tb"><button aria-label="Bold"><b>B</b></button><button aria-label="Italic"><i>I</i></button><button>H2</button><button>• List</button><button>Quote</button><button>Link</button><button>Picture</button><span class="sp"></span><div class="mode"><button class="on">Text</button><button>Blocks</button></div></div>
+<div class="prose" role="textbox" aria-label="What" aria-multiline="true"><p class="ph">[The body of the piece]</p></div>
+</div>
+</div>
+<aside class="rail" aria-label="Settings">
+<div class="grp">
+<div class="w"><button class="r">Goes on<span class="v">Publications</span><i>›</i></button></div>
+<div class="w">
+<button class="r press" aria-expanded="true">Shown to<span class="v">Public</span><i>˅</i></button>
+<div class="pn" role="listbox" aria-label="Shown to" style="width: 168px">
+<button class="pi on" role="option" aria-selected="true">Public</button><button class="pi" role="option">Members</button><button class="pi" role="option">Members only</button>
+</div>
+</div>
+</div>
+<div>
+<div class="ghead">More</div>
+<div class="grp">
+<div class="w"><button class="r">Also show on<span class="v m">None</span><i>›</i></button></div>
+<div class="w"><button class="r">Share to the network<span></span><span class="tg" aria-hidden="true"></span></button></div>
+</div>
+</div>
+</aside>
+</div>
+<footer class="ft">
+<span class="st">Draft · saved</span>
+<button class="b q">Cancel</button>
+<button class="b">Save draft</button>
+<button class="b p">Publish</button>
+</footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

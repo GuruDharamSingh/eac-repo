@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1c1c21}
+a{color:#2d55c8}a:hover{color:#1f3f99}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: rgba(28,28,33,0.46); position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #1c1c21">
+  <section aria-label="Library" style="position: absolute; left: 0; right: 0; top: 64px; bottom: 0; background: #ffffff; border-radius: 12px 12px 0 0; display: grid; grid-template-rows: auto auto auto 1fr; overflow: hidden">
+    <span aria-hidden="true" style="justify-self: center; width: 40px; height: 4px; border-radius: 2px; background: #c9c6bd; margin-top: 8px"></span>
+    <header style="display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px 16px 10px; border-bottom: 2px solid #2d55c8">
+      <span aria-hidden="true" style="width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(45,85,200,0.30); background: rgba(45,85,200,0.10); color: #2d55c8; border-radius: 4px; font-size: 15px">▤</span>
+      <div style="display: flex; flex-direction: column; gap: 1px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a6d1f">Hub</p>
+        <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 21px">Library</h2>
+      </div>
+      <button aria-label="Close" style="width: 44px; height: 44px; border: 1px solid #e2e0da; background: #ffffff; border-radius: 4px; color: #55555f; font-size: 16px; cursor: pointer">✕</button>
+    </header>
+    <div role="toolbar" aria-label="Library tools" style="display: flex; flex-direction: column; gap: 8px; padding: 10px 16px; background: #faf9f6; border-bottom: 1px solid #e2e0da">
+      <label style="display: flex; align-items: center; gap: 8px; border: 1px solid #e2e0da; background: #ffffff; border-radius: 4px; padding: 0 10px; height: 44px; font-size: 14px; color: #55555f">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input type="search" placeholder="Search" style="border: 0; background: transparent; font: inherit; color: #1c1c21; flex: 1; outline: none; min-width: 0">
+      </label>
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px">
+        <div role="group" aria-label="View" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #c9c6bd; border-radius: 4px; overflow: hidden; height: 44px">
+          <button aria-pressed="{{pubPressed}}" onClick="{{showPublished}}" style="border: 0; font: 500 13px Inter, sans-serif; cursor: pointer; background: {{pubBg}}; color: {{pubFg}}">Published</button>
+          <button aria-pressed="{{filesPressed}}" onClick="{{showFiles}}" style="border: 0; border-left: 1px solid #c9c6bd; font: 500 13px Inter, sans-serif; cursor: pointer; background: {{filesBg}}; color: {{filesFg}}">Files</button>
+          <button aria-pressed="{{allPressed}}" onClick="{{showAll}}" style="border: 0; border-left: 1px solid #c9c6bd; font: 500 13px Inter, sans-serif; cursor: pointer; background: {{allBg}}; color: {{allFg}}">All</button>
+        </div>
+        <button aria-label="Filters" style="height: 44px; padding: 0 12px; border: 1px solid #e2e0da; background: #ffffff; border-radius: 4px; font: 500 13px Inter, sans-serif; color: #1c1c21; cursor: pointer; display: flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Filters</button>
+      </div>
+    </div>
+    <div style="overflow: hidden; padding: 0 16px">
+      <sc-if value="{{notFiles}}" hint-placeholder-val="{{ true }}">
+        <h3 style="margin: 12px 0 2px; display: flex; align-items: baseline; gap: 8px; font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; font-weight: 600">{{groupTitle}} <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; color: #55555f">{{groupCount}}</span></h3>
+        <ul style="list-style: none; margin: 0; padding: 0">
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+            <li style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #e2e0da">
+              <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 3px; background: {{r.tone}}"></span>
+              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+                <span style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.title}}</span>
+                <span style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #55555f"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; border: 1px solid {{r.chipLine}}; color: {{r.chipFg}}; border-radius: 999px; padding: 1px 7px">{{r.sale}}</span>{{r.meta}}</span>
+              </span>
+            </li>
+          </sc-for>
+        </ul>
+      </sc-if>
+      <sc-if value="{{isFiles}}" hint-placeholder-val="{{ false }}">
+        <nav aria-label="Folder" style="display: flex; align-items: center; gap: 6px; margin: 12px 0 10px; font-size: 13px; color: #55555f"><button aria-label="Up" style="width: 44px; height: 36px; border: 1px solid #e2e0da; background: #ffffff; border-radius: 4px; cursor: pointer">↑</button>My files / Media / <strong style="color: #1c1c21; font-weight: 600">Images</strong></nav>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{files}}" as="f" hint-placeholder-count="9">
+            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+              <span aria-hidden="true" style="aspect-ratio: 1; border-radius: 3px; background: {{f.tone}}; border: 1px solid #e2e0da"></span>
+              <span style="font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.name}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'published' };
+  }
+  renderVals() {
+    const v = this.state.view;
+    const on = (k) => v === k;
+    const seg = (k) => ({ bg: on(k) ? '#2d55c8' : '#ffffff', fg: on(k) ? '#ffffff' : '#1c1c21', pressed: on(k) ? 'true' : 'false' });
+    const chip = { blue: ['#b9c7ee', '#2d55c8'], plain: ['#e2e0da', '#55555f'] };
+    const r = (title, sale, c, meta, tone) => ({ title, sale, chipLine: chip[c][0], chipFg: chip[c][1], meta, tone });
+    const published = [
+      r('Alien Goddess Moonstone Necklace', 'In auction', 'blue', 'Sep 8', '#1d1f24'),
+      r('Alien Goddess Jade Necklace', 'For sale', 'blue', 'Sep 8', '#24302a'),
+      r('Alien Goddess Lapis Lazuli Necklace', 'For sale', 'blue', 'Sep 8', '#1f2433'),
+      r('Healing Coral Uranium Glass Necklace', 'For sale', 'blue', 'Sep 8', '#2d2420'),
+      r('[Piece title]', 'Hidden', 'plain', '[date]', '#ece9e1')
+    ];
+    const all = [
+      r('Breaking Through', 'In auction', 'blue', 'Artwork · Nov 5', '#dfe4ee'),
+      r('Welcome to our circle of seers.', 'Draft', 'plain', 'Writing · Nov 15', '#ece9e1'),
+      r('moonstone-front.jpg', 'File', 'plain', 'Image · private', '#1d1f24'),
+      r('Alien Goddess Moonstone Necklace', 'In auction', 'blue', 'Artwork · Sep 8', '#1d1f24'),
+      r('price-list.pdf', 'File', 'plain', 'Document · org', '#f1efe9')
+    ];
+    const files = [
+      { name: 'moonstone-front.jpg', tone: '#1d1f24' }, { name: 'moonstone-back.jpg', tone: '#23252b' }, { name: 'jade-detail.jpg', tone: '#24302a' },
+      { name: 'lapis-on-linen.jpg', tone: '#1f2433' }, { name: 'coral-glow.jpg', tone: '#2d2420' }, { name: 'studio-light-01.jpg', tone: '#e9e2d2' },
+      { name: 'studio-light-02.jpg', tone: '#ece9e1' }, { name: 'kiln-day.mp4', tone: '#3a332c' }, { name: 'market-table.jpg', tone: '#dfe4ee' }
+    ];
+    const P = seg('published'), F = seg('files'), A = seg('all');
+    return {
+      isFiles: on('files'), notFiles: !on('files'),
+      showPublished: () => this.setState({ view: 'published' }),
+      showFiles: () => this.setState({ view: 'files' }),
+      showAll: () => this.setState({ view: 'all' }),
+      pubBg: P.bg, pubFg: P.fg, pubPressed: P.pressed,
+      filesBg: F.bg, filesFg: F.fg, filesPressed: F.pressed,
+      allBg: A.bg, allFg: A.fg, allPressed: A.pressed,
+      groupTitle: on('all') ? 'Pieces and files' : 'Dana McCool',
+      groupCount: on('all') ? 'newest first' : '4',
+      rows: on('all') ? all : published,
+      files
+    };
+  }
+}
+</script>
+</body>
+</html>
